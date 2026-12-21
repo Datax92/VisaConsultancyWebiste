@@ -5,7 +5,7 @@ import path from "node:path";
 
 const root = process.argv[2] || "out";
 const outFile = process.argv[3];
-const SITE = "https://visaconsultants.pk";
+const SITE = "https://www.visaconsultancy.pk";
 
 const files = [];
 (function walk(d) {

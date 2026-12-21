@@ -1,7 +1,7 @@
 // Google reviews shown on the site.
 //
 // Two ways to fill the review box, both using only REAL reviews from the Google Business Profile:
-//  1. Live: set NEXT_PUBLIC_GOOGLE_PLACES_KEY (a Places API (New) key restricted to visaconsultants.pk)
+//  1. Live: set NEXT_PUBLIC_GOOGLE_PLACES_KEY (a Places API (New) key restricted to www.visaconsultancy.pk)
 //     and SITE.gbp.placeId. The box then loads the rating, count and latest reviews from Google in the browser.
 //  2. Static: copy reviews from the profile into REVIEWS below (exact wording, first name, stars, date).
 //     Static reviews also feed the AggregateRating schema; never add a review that is not on Google.

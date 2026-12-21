@@ -7,7 +7,7 @@ export const SITE = {
   name: "Visa Consultants",
   shortName: "VisaConsultants.pk",
   // Domain confirmed by the owner (used for canonicals + sitemap)
-  url: "https://visaconsultants.pk",
+  url: "https://www.visaconsultancy.pk",
   tagline: "Visit visas for Pakistani passport holders — clear fees, honest advice, one team.",
   phone: "(051) 2120701",
   phoneHref: "tel:+92512120701",

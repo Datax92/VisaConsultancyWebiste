@@ -14,7 +14,7 @@ export function GET() {
   const u = (p: string) => `${SITE.url}${p}`;
   const popular = COUNTRIES.filter((c) => c.popular && !c.advisory);
   const lines = [
-    `# ${SITE.name} (visaconsultants.pk)`,
+    `# ${SITE.name} (www.visaconsultancy.pk)`,
     "",
     `> Visit-visa consultancy for Pakistani passport holders, based in Blue Area, Islamabad. Country-by-country visa requirements, official fees in PKR, processing times, document checklists and fixed, published service prices for ${COUNTRIES.length} destinations. Official fees last checked ${SITE.feesCheckedOn}.`,
     "",
