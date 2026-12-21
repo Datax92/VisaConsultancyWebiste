@@ -1,0 +1,55 @@
+// /llms.txt: a plain-text map of the site for AI assistants (llmstxt.org format).
+import { COUNTRIES, ROUTE_LABEL, feeText } from "@/lib/countries";
+import { ARTICLES } from "@/lib/pages";
+import { countryHref, articleHref } from "@/lib/routes";
+import { TOOLS } from "@/lib/tools";
+import { SITE, DROPBOX } from "@/lib/site";
+import { pkgFor } from "@/lib/prices";
+
+import { B2B_CITIES, SINCE } from "@/lib/b2b";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const u = (p: string) => `${SITE.url}${p}`;
+  const popular = COUNTRIES.filter((c) => c.popular && !c.advisory);
+  const lines = [
+    `# ${SITE.name} (visaconsultants.pk)`,
+    "",
+    `> Visit-visa consultancy for Pakistani passport holders, based in Blue Area, Islamabad. Country-by-country visa requirements, official fees in PKR, processing times, document checklists and fixed, published service prices for ${COUNTRIES.length} destinations. Official fees last checked ${SITE.feesCheckedOn}.`,
+    "",
+    "Key facts:",
+    `- Office: ${SITE.address.street}, ${SITE.address.city} ${SITE.address.postal}, Pakistan. Hours: ${SITE.hours}.`,
+    `- Google Business Profile: ${SITE.gbp.name} (${SITE.gbp.url}). Office map and directions: ${u("/visit-us")}.`,
+    `- Phone: ${SITE.phone}. WhatsApp: ${SITE.whatsapp}. Email: ${SITE.email}.`,
+    `- Services: tourist, family-visit and short business visas only. No work permits or study visas.`,
+    `- Authorised drop box via ${DROPBOX.company} for ${DROPBOX.countries.map((c) => c[0].toUpperCase() + c.slice(1)).join(", ")}.`,
+    "- Prices: official visa fees are shown separately from our service fee on every country page.",
+    "",
+    "## Most requested visas",
+    ...popular.map((c) => `- [${c.name} visa from Pakistan](${u(countryHref(c))}): ${ROUTE_LABEL[c.route]}; official fee ${feeText(c.fee)}; processing ${c.processing}; our service from PKR ${pkgFor(c).basic.toLocaleString("en-US")}`),
+    "",
+    "## Guides by region and visa type",
+    ...ARTICLES.filter((a) => a.kind === "hub" || a.kind === "compare").map((a) => `- [${a.h1}](${u(articleHref(a))}): ${a.description}`),
+    "",
+    "## Services",
+    ...ARTICLES.filter((a) => a.kind === "service").map((a) => `- [${a.h1}](${u(articleHref(a))}): ${a.description}`),
+    "",
+    "## B2B for travel agencies",
+    `- [B2B visa services for travel agents in Pakistan](${u("/b2b")}): Islamabad embassy submissions, drop box, appointments and attestation for agencies; net rates on request; working since ${SINCE}.`,
+    ...B2B_CITIES.map((c) => `- [Travel agents in ${c.name}, ${c.province}](${u(`/b2b/${c.slug}`)})`),
+    "",
+    "## Free tools",
+    ...TOOLS.map((t) => `- [${t.name}](${u(t.href)}): ${t.blurb}`),
+    "",
+    "## Step-by-step guides",
+    ...ARTICLES.filter((a) => a.kind === "guide").map((a) => `- [${a.h1}](${u(articleHref(a))}): ${a.description}`),
+    "",
+    "## Optional",
+    `- [All ${COUNTRIES.length} countries](${u("/countries")}) · [Full country facts for AI](${u("/llms-full.txt")})`,
+    `- [Pricing](${u("/pricing")})`,
+    `- [About us](${u("/about")}) · [Editorial policy](${u("/editorial-policy")}) · [Sources](${u("/sources")}) · [Contact](${u("/contact")})`,
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

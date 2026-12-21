@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 72" role="img" aria-label="VisaConsultants.pk">
+  <defs><linearGradient id="pk" x1="0" x2="1"><stop offset="0" stop-color="#12c6d6"/><stop offset="1" stop-color="#1856ff"/></linearGradient></defs>
+  <g transform="translate(4 4)"><defs>
+    <linearGradient id="m-bg" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a2a9c"/><stop offset=".55" stop-color="#1856ff"/><stop offset="1" stop-color="#12c6d6"/>
+    </linearGradient>
+    <linearGradient id="m-sheen" x1="32" y1="2" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="m-gold" x1="8" y1="50" x2="54" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffcf6e" stop-opacity=".15"/><stop offset="1" stop-color="#ffcf6e"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#m-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#m-sheen)"/>
+  <rect x="2.7" y="2.7" width="58.6" height="58.6" rx="16.3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.7">
+    <circle cx="30" cy="34" r="18"/>
+    <ellipse cx="30" cy="34" rx="8" ry="18"/>
+    <path d="M12.5 34h35M15 25h30M15 43h30" stroke-opacity=".16"/>
+  </g>
+  <path d="M7 47C19 58 42 53 48.5 27" fill="none" stroke="url(#m-gold)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+  <path d="M15.5 28.5 27.5 46.5 43 18" fill="none" stroke="#fff" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(42.5 12.5) rotate(-24) scale(.95)">
+    <path d="M0 5.2 13.5 0 9.2 11.8 6.6 7.4Z" fill="#ffcf6e"/>
+    <path d="M6.6 7.4 13.5 0 4.6 9.6Z" fill="#e39a1f"/>
+  </g>
+</g>
+  <text x="82" y="42" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="31" letter-spacing="-0.9" fill="#ffffff"><tspan font-weight="800">Visa</tspan><tspan font-weight="500">Consultants</tspan><tspan font-weight="800" fill="url(#pk)">.pk</tspan></text>
+  <text x="83" y="62" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#9fb3d9">VISIT VISA CONSULTANTS · ISLAMABAD</text>
+</svg>
