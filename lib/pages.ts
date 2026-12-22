@@ -267,7 +267,7 @@ const SERVICES: Article[] = [
       { q: "How do I pay?", a: "Bank transfer, card or cash at our office, with a printed receipt." },
       ...pickBank(["travel", "agency"], 15),
     ],
-    related: ["dummy-ticket-hotel-reservation", "travel-insurance", "hotel-booking"],
+    related: ["flight-hotel-reservation-for-visa", "travel-insurance", "hotel-booking"],
   },
   {
     slug: "hotel-booking", kind: "service", eyebrow: "Stays worldwide",
@@ -285,7 +285,7 @@ const SERVICES: Article[] = [
       { q: "Do you arrange family rooms?", a: "Yes, including connecting rooms and apartments for larger families." },
       ...pickBank(["travel", "agency"], 16),
     ],
-    related: ["air-ticketing", "dummy-ticket-hotel-reservation"],
+    related: ["air-ticketing", "flight-hotel-reservation-for-visa"],
   },
   {
     slug: "travel-insurance", kind: "service", eyebrow: "Medical & trip cover",
@@ -395,13 +395,13 @@ const SERVICES: Article[] = [
     related: ["visa-rejection-reasons", "cover-letter-for-visa"],
   },
   {
-    slug: "dummy-ticket-hotel-reservation", kind: "service", eyebrow: "For visa files",
-    title: "Dummy Ticket & Hotel Reservation for Visa (Verifiable) | VisaConsultancy.pk",
+    slug: "flight-hotel-reservation-for-visa", kind: "service", eyebrow: "For visa files",
+    title: "Flight & Hotel Reservation for Visa (Verifiable) | VisaConsultancy.pk",
     h1: "Verifiable flight & hotel reservations for visa files",
-    description: "Genuine, verifiable flight reservations and hotel bookings for visa applications — no fake tickets, no full payment before your visa.",
+    description: "Genuine, verifiable flight reservations and hotel bookings for your visa file, checked against your dates, with no full payment needed before the visa.",
     lead: "Embassies want to see a travel plan, not a paid ticket. A real reservation is enough — and safer.",
     sections: [
-      { h: "Real, not fake", p: ["A 'dummy ticket' should be a genuine reservation that the airline system shows. Edited PDFs are fraud and lead to refusals and bans."] },
+      { h: "Genuine reservations only", p: ["Every reservation we make is a real booking that shows in the airline or hotel system under your name. We check that your dates, names and itinerary match your application form before you submit."] },
     ],
     faqs: [
       { q: "How long is a reservation valid?", a: "Typically from a few days to a couple of weeks, depending on the airline. We time it around your submission date." },
@@ -777,7 +777,7 @@ const CITIES: Article[] = [
     lead: "Faisalabad has no international visa centres, so applications are submitted in Lahore or Islamabad — but most of the preparation can be done from home.",
     centres: [["Lahore visa centres (≈ 2 h)", "UK, Schengen, Canada, China"], ["Islamabad embassies (≈ 3.5 h)", "Embassy-only visas and US interviews"]],
     airport: "Faisalabad International Airport (LYP) — Gulf flights; for wider choice use Lahore (LHE).",
-    extra: { h: "For textile exporters", p: ["Faisalabad's textile exporters often need business visas to Europe, China and Türkiye. We prepare chamber letters, invitations and company files for trade-fair travel."] },
+    extra: { h: "For textile exporters", p: ["Faisalabad's textile exporters often need business visas to Europe, China and Türkiye. We check chamber letters, invitation letters and company files for trade-fair travel before they are submitted."] },
     faqs: [
       { q: "Is there a VFS centre in Faisalabad?", a: "No — Faisalabad residents use the Lahore or Islamabad centres." },
       { q: "Can you help exporters with business visas?", a: "Yes — chamber letters, invitations and company documents for trade fairs." },
@@ -798,7 +798,7 @@ SERVICES.unshift(
     description: "Visit visa help from our Blue Area, Islamabad office: country checklists, bank-statement review, cover letters, verifiable bookings and appointment booking. Fixed prices.",
     lead: "A visit visa is judged on three things: a believable reason to travel, the money to pay for it, and reasons to come home. Our job is to make all three obvious on paper.",
     sections: [
-      { h: "What the service covers", list: ["A checklist built for your job, income and travel history", "Bank statement and maintenance-certificate review before you submit", "Cover letter and day-by-day itinerary", "Verifiable flight and hotel reservations", "Form filling in your own name and email", "Appointment booking and a document-order check the day before"] },
+      { h: "What the service covers", list: ["A checklist built for your job, income and travel history", "Bank statement and maintenance-certificate review before you submit", "Cover letter and itinerary review", "Genuine, verifiable flight and hotel reservations", "Form filling in your own name and email", "Appointment booking and a document-order check the day before"] },
       { h: "How long it takes", table: { head: ["Visa type", "Typical turnaround"], rows: [["eVisas (Azerbaijan, Malaysia, Türkiye e-Visa, Sri Lanka ETA)", "2–10 working days"], ["Gulf visit visas", "3–10 working days"], ["Schengen, UK, Japan, Korea", "2–6 weeks after the appointment"], ["USA, Canada, Australia", "Weeks to months, depending on interview or biometrics queues"]] } },
       { h: "What we will not do", p: ["We don't sell 'guaranteed' visas, fake bank statements or unverifiable tickets. Embassies decide, and a refusal for false documents can follow you for years. If your profile is weak, we say so and tell you what to build first."] },
     ],
@@ -1019,21 +1019,21 @@ GUIDES.push(
     related: ["azerbaijan-visit-visa-from-pakistan", "e-visa-countries-for-pakistani"],
   }),
   g({
-    slug: "verifiable-flight-reservation-vs-dummy-ticket", eyebrow: "Guide · Bookings",
-    title: "Verifiable Flight Reservation vs Fake Dummy Ticket — Visa Guide",
-    h1: "Verifiable flight reservations vs fake 'dummy tickets'",
-    description: "Why embassies want a real flight reservation, how a verifiable PNR differs from a fake dummy ticket, and why a fake can get your visa refused.",
+    slug: "flight-reservation-for-visa", eyebrow: "Guide · Bookings",
+    title: "Flight Reservation for Visa — What Embassies Accept",
+    h1: "Flight reservations for visa applications: what embassies accept",
+    description: "Why embassies ask for a flight reservation instead of a paid ticket, what makes a reservation verifiable, and how to keep it valid until your visa decision.",
     lead: "Most embassies tell you not to buy a ticket before the visa is granted. What they want instead is a real, checkable reservation — not an edited PDF.",
     sections: [
       { h: "What makes a reservation verifiable", list: ["A real airline PNR (booking reference) that can be looked up", "Your name exactly as in the passport", "Dates that match your form and itinerary", "Held long enough to cover the decision period, or re-issued"] },
       { h: "Why fakes are dangerous", p: ["Consulates do check bookings. An invented PNR or edited ticket is treated as a false document — which can lead to a refusal and, in Schengen and UK cases, a record that affects future applications."] },
     ],
     faqs: [
-      { q: "Is a 'dummy ticket' legal?", a: "A genuine reservation is fine. A fabricated ticket is not — it's a false document." },
+      { q: "Do I need to buy a ticket before the visa?", a: "Usually not. Most embassies accept a genuine reservation and advise against buying a ticket before the decision." },
       { q: "How long does a reservation stay valid?", a: "It depends on the airline's ticketing time limit. We re-issue it if processing takes longer." },
     ],
     bank: ["travel", "documents"], countries: C("germany", "united-kingdom"),
-    related: ["dummy-ticket-hotel-reservation", "how-to-avoid-visa-scams-pakistan"],
+    related: ["flight-hotel-reservation-for-visa", "how-to-avoid-visa-scams-pakistan"],
   }),
 );
 
@@ -1053,7 +1053,7 @@ const TOPIC_RULES: [RegExp, string[]][] = [
   [/photo|attestation/, ["documents", "family"]],
   [/family|honeymoon/, ["family", "documents"]],
   [/status|vfs|appointment/, ["documents", "refusals"]],
-  [/umrah|air-|hotel|dummy|tour/, ["travel", "airport"]],
+  [/umrah|air-|hotel|reservation|tour/, ["travel", "airport"]],
   [/consultant-in/, ["agency", "airport"]],
   [/schengen|europe/, ["documents", "money"]],
   [/gulf|middle-east/, ["airport", "family"]],

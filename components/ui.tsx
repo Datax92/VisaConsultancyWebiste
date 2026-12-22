@@ -34,7 +34,7 @@ const SVC_ICON: Record<string, [string, string]> = {
   "visit-visa": ["plane", "#3b82f6"], "family-visit-visa": ["heart", "#ec4899"], "business-visa": ["briefcase", "#f59e0b"],
   "air-ticketing": ["plane", "#06b6d4"], "hotel-booking": ["home", "#8b5cf6"], "travel-insurance": ["shield", "#22c55e"],
   "embassy-appointment-booking": ["calendar", "#6366f1"], "umrah-packages": ["globe", "#10b981"], "holiday-tour-packages": ["sparkle", "#f97316"],
-  "document-attestation": ["checklist", "#64748b"], "visa-refusal-review": ["alert", "#f43f5e"], "dummy-ticket-hotel-reservation": ["mail", "#0ea5e9"],
+  "document-attestation": ["checklist", "#64748b"], "visa-refusal-review": ["alert", "#f43f5e"], "flight-hotel-reservation-for-visa": ["mail", "#0ea5e9"],
 };
 const SOCIAL: [string, string, string][] = [["facebook", "Facebook", SITE.socials.facebook], ["instagram", "Instagram", SITE.socials.instagram], ["youtube", "YouTube", SITE.socials.youtube]];
 

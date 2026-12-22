@@ -444,7 +444,7 @@ export function CountryPage({ c }: { c: Country }) {
                   <ul className="plain">
                     <li><Link href="/services/embassy-appointment-booking">Embassy & visa-centre appointments</Link></li>
                     <li><Link href="/services/travel-insurance">Travel insurance</Link></li>
-                    <li><Link href="/services/dummy-ticket-hotel-reservation">Flight & hotel reservations for visas</Link></li>
+                    <li><Link href="/services/flight-hotel-reservation-for-visa">Flight & hotel reservations for visas</Link></li>
                     <li><Link href="/services/document-attestation">Document attestation</Link></li>
                     <li><Link href="/locations/visa-consultant-in-islamabad">Our Islamabad office</Link></li>
                   </ul>

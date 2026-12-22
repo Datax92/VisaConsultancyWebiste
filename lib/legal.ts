@@ -12,7 +12,7 @@ export const LEGAL: Record<string, Doc> = {
     { h: "Contact", p: [`Privacy questions: ${SITE.email}.`] },
   ],
   "terms-and-conditions": [
-    { h: "Our service", p: ["We provide consultancy, document preparation, bookings and submission support. We do not decide visa applications and cannot guarantee any outcome."] },
+    { h: "Our service", p: ["We provide consultancy, document checking and review, bookings and submission support. We do not decide visa applications and cannot guarantee any outcome."] },
     { h: "Fees", p: ["Service fees are as published or quoted in writing. Official fees are paid at cost to the relevant authority and are non-refundable by them."] },
     { h: "Your responsibilities", p: ["You must provide true, complete information and genuine documents. We will not submit documents we believe to be false."] },
     { h: "Refunds", p: ["Service fees cover work already performed. If you cancel before we start work, the service fee is refunded in full."] },

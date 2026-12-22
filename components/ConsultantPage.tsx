@@ -72,7 +72,7 @@ function Local({ c }: { c: Country }) {
   ];
   const timeline: [string, string][] = [
     ["Day 1", "Send your passport's first page and travel dates on WhatsApp; get a personal checklist and written quote"],
-    [online(c) ? "Day 1–2" : "Days 2–5", online(c) ? "We check documents and file the application" : "We review documents, prepare the form, cover letter and bookings, and book the appointment"],
+    [online(c) ? "Day 1–2" : "Days 2–5", online(c) ? "We check documents and file the application" : "We check your documents and cover letter, fill in the form in your name, make genuine bookings and book the appointment"],
     ...(online(c) ? [] : [["Appointment", `Submission${c.biometrics ? " and biometrics" : ""} at ${lcFirst(c.applyAt)}`] as [string, string]]),
     ["Decision", `${c.processing} (set by ${n}, not by us)`],
   ];

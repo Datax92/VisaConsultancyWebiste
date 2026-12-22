@@ -273,7 +273,7 @@ export const FAQ_BANK: Record<string, QA[]> = {
     { q: "Do you serve clients outside Islamabad?", a: "Yes. Most work happens on WhatsApp and email, and documents can be couriered." },
   ],
   travel: [
-    { q: "Can I book a dummy ticket for my visa?", a: "Yes — a verifiable reservation, not a fake ticket. Embassies can check PNRs." },
+    { q: "Do I need a confirmed ticket for my visa?", a: "Usually not. A genuine, verifiable flight reservation is enough for most embassies, and they can check it." },
     { q: "Is travel insurance worth it?", a: "Yes. Schengen requires it, and medical costs abroad can be enormous everywhere." },
     { q: "Which Pakistani debit cards work abroad?", a: "Most work once you activate international usage in your banking app or by calling the bank." },
     { q: "Should I buy a local SIM or an eSIM?", a: "An eSIM bought before departure is usually cheapest and works on arrival — check your phone supports it." },

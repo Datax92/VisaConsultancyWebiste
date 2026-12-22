@@ -67,7 +67,7 @@ export default function Home() {
               </span>
             </div>
             <p className="lead">
-              France, Italy, Germany, Spain and all 29 Schengen states, the UK, and Asia&apos;s favourites: Malaysia, Thailand, Singapore, Indonesia, Vietnam, Japan and China, plus {COUNTRIES.length - 40}+ more destinations. We build complete, honest files: bank statements, cover letters, verifiable bookings and appointments, at a fixed, published price.
+              France, Italy, Germany, Spain and all 29 Schengen states, the UK, and Asia&apos;s favourites: Malaysia, Thailand, Singapore, Indonesia, Vietnam, Japan and China, plus {COUNTRIES.length - 40}+ more destinations. We check your bank statement and documents, review your cover letter, make genuine flight and hotel reservations and book your appointment, at a fixed, published price.
             </p>
             <div className="hero-cta">
               <Link className="cta-main" href="/schengen-visa-from-pakistan">
@@ -220,7 +220,7 @@ export default function Home() {
           <div className="steps">
             <div className="step glass"><b>Send your passport page</b><span>On WhatsApp, with your travel dates.</span></div>
             <div className="step glass"><b>Get a personal checklist</b><span>Built for your job, funds and travel history.</span></div>
-            <div className="step glass"><b>We build the file</b><span>Forms, cover letter, bookings, appointment.</span></div>
+            <div className="step glass"><b>We check and prepare</b><span>Document check, forms, genuine bookings, appointment.</span></div>
             <div className="step glass"><b>Submit & travel</b><span>Tracked to the decision, then tickets and insurance.</span></div>
           </div>
         </div>

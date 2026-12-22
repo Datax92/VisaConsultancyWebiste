@@ -109,8 +109,8 @@ export const PACKAGE_FEATURES = {
   ],
   standard: [
     "Everything in Basic",
-    "Cover letter & travel itinerary drafted",
-    "Dummy flight & hotel reservations",
+    "Cover letter & itinerary reviewed",
+    "Genuine, verifiable flight & hotel reservations",
     "Appointment booking (where required)",
     "File audit by a senior consultant",
   ],
