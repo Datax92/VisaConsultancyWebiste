@@ -238,6 +238,7 @@ export function Footer() {
             <ul>
               {HUBS.slice(0, 5).map((h) => <li key={h.slug}><Link href={articleHref(h)}>{h.h1.replace(/\s*[:—(].*$/, "").replace(/ for Pakistani.*$/i, "")}</Link></li>)}
               <li><Link href="/consultants">Consultants by country</Link></li>
+              <li><Link href="/requirements">Requirements by country</Link></li>
               <li><Link href="/tools">Free visa tools</Link></li>
               <li><Link href="/passport-index">Passport index</Link></li>
               <li><Link href="/official-links">Official portals</Link></li>

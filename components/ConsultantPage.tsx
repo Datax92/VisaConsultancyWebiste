@@ -10,6 +10,7 @@ import { Crumbs, FaqList, CtaBand, ContactCard, NetworkCard, JsonLd, flagUrl } f
 import { documents, refusals } from "./CountryPage";
 import { pick } from "./CountryExtras";
 import { pageLd } from "@/lib/schema";
+import { requirementsHref, hasRequirementsPage } from "@/lib/requirements";
 
 const online = (c: Country) => ["evisa", "eta", "voa", "visafree"].includes(c.route);
 const sch = (c: Country) => c.region === "schengen";
@@ -18,7 +19,7 @@ export function consultantTitles(c: Country, kind: ConsultantKind) {
   const n = c.name.replace(/ \(.*\)/, "");
   return kind === "local"
     ? { h1: `${n} visa consultant in Islamabad`, crumb: `${n} visa consultant`, raw: `${n} Visa Consultant in Islamabad` }
-    : { h1: `Best ${n} visa consultants in Pakistan: how to choose`, crumb: `Best ${n} visa consultants`, raw: `Best ${n} Visa Consultants in Pakistan` };
+    : { h1: `${n} visa consultant in Pakistan: how to choose the best one`, crumb: `${n} visa consultant in Pakistan`, raw: `${n} Visa Consultant in Pakistan` };
 }
 
 function QuickFacts({ c }: { c: Country }) {
@@ -46,11 +47,8 @@ function TripFacts({ c, title }: { c: Country; title: string }) {
       <h2 className="mt0">{title}</h2>
       <p>{c.intro}</p>
       <div className="tbl-wrap"><table className="tbl"><tbody>{rows.map(([a, b]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td></tr>)}</tbody></table></div>
-      {c.extraDocs && c.extraDocs.length > 0 && (
-        <>
-          <h3>Documents specific to {c.name}</h3>
-          <ul className="mb0">{c.extraDocs.map((d) => <li key={d}>{d}</li>)}</ul>
-        </>
+      {c.extraDocs && c.extraDocs.length > 0 && hasRequirementsPage(c) && (
+        <p className="small mb0">{c.name} also asks for {c.extraDocs.length} document{c.extraDocs.length > 1 ? "s" : ""} most countries don't: see the <Link href={requirementsHref(c)}>{c.name.replace(/ \(.*\)/, "")} visa requirements</Link>.</p>
       )}
     </div>
   );
@@ -59,7 +57,6 @@ function TripFacts({ c, title }: { c: Country; title: string }) {
 function Local({ c }: { c: Country }) {
   const n = c.name;
   const p = pkgFor(c);
-  const docs = documents(c).slice(0, 8);
   const services = [
     `${n} visa form filled in your own name and email`,
     online(c) ? `Online filing on ${new URL(c.portal).hostname}, with you on a video call if you prefer` : `Appointment booking at ${lcFirst(c.applyAt)}`,
@@ -96,9 +93,12 @@ function Local({ c }: { c: Country }) {
       </div>
 
       <div className="block glass">
-        <h2 className="mt0">{n} visa documents to bring to our office</h2>
-        <ul>{docs.map((d) => <li key={d}>{d}</li>)}</ul>
-        <p className="small mb0">Recommended funds: {c.funds}. Full list on the <Link href={countryHref(c)}>{n} {sch(c) ? "visa" : "visit visa"} requirements page</Link>.</p>
+        <h2 className="mt0">Your first visit to our office for {n}</h2>
+        <p>
+          You don't need a complete file to start. For the first meeting, bring your passport{online(c) ? "" : " (and old passports with visas)"}, your CNIC and whatever financial papers you already have{online(c) ? "" : ", such as your bank statement and job or business proof"}.
+          We read them in front of you, tell you what is missing and give you a written checklist for your profile, so nothing is collected twice.
+        </p>
+        <p className="small mb0">The full {n} checklist, by applicant type, is on our <Link href={hasRequirementsPage(c) ? requirementsHref(c) : countryHref(c)}>{n} visa requirements for Pakistanis</Link> page.</p>
       </div>
 
       <div className="block glass">
@@ -212,14 +212,14 @@ function Best({ c }: { c: Country }) {
           {" "}Ask us anything on the checklist above before you pay.
         </p>
         <p className="mb0">
-          <Link href={consultantHref(c, "local")}>{n} visa consultant in Islamabad →</Link> · <Link href={countryHref(c)}>{n} requirements, fees & documents →</Link>
+          <Link href={consultantHref(c, "local")}>{n} visa consultant in Islamabad →</Link> · <Link href={countryHref(c)}>{n} visa fee and process →</Link>
         </p>
       </div>
 
       {others.length > 0 && (
         <div className="block glass">
           <h2 className="mt0">Choosing a consultant for nearby destinations</h2>
-          <ul className="plain">{others.map((o) => <li key={o.slug}><Link href={consultantHref(o, "best")}>Best {o.name} visa consultants in Pakistan</Link></li>)}</ul>
+          <ul className="plain">{others.map((o) => <li key={o.slug}><Link href={consultantHref(o, "best")}>{o.name.replace(/ \(.*\)/, "")} visa consultant in Pakistan</Link></li>)}</ul>
         </div>
       )}
     </>
@@ -258,8 +258,9 @@ export function ConsultantPage({ c, kind }: { c: Country; kind: ConsultantKind }
             <div className="block glass">
               <h2 className="mt0">More about {n}</h2>
               <ul className="plain">
-                <li><Link href={countryHref(c)}>{n} {sch(c) ? "visa" : "visit visa"} from Pakistan: requirements, price & documents</Link></li>
-                <li><Link href={consultantHref(c, kind === "local" ? "best" : "local")}>{kind === "local" ? `Best ${n} visa consultants in Pakistan` : `${n} visa consultant in Islamabad`}</Link></li>
+                <li><Link href={countryHref(c)}>{n} {sch(c) ? "visa" : "visit visa"} from Pakistan: fee, processing and how to apply</Link></li>
+                {hasRequirementsPage(c) && <li><Link href={requirementsHref(c)}>{n} visa requirements for Pakistanis: documents by applicant type</Link></li>}
+                <li><Link href={consultantHref(c, kind === "local" ? "best" : "local")}>{kind === "local" ? `${n} visa consultant in Pakistan: how to choose` : `${n} visa consultant in Islamabad`}</Link></li>
                 <li><Link href="/locations/visa-consultant-in-islamabad">Visa consultant in Islamabad</Link> · <Link href="/locations/visa-consultant-in-rawalpindi">Rawalpindi</Link></li>
                 <li><Link href="/consultants">Visa consultants for every destination</Link></li>
               </ul>

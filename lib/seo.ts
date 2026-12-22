@@ -60,3 +60,15 @@ export const ogFor = (path: string, title?: string, description?: string) => ({
 export const twFor = (title?: string, description?: string) => ({
   card: "summary_large_image" as const, ...(title ? { title } : {}), ...(description ? { description } : {}), images: [OG_IMAGE.url],
 });
+
+/** "<Main keyword> | Visa Consultancy | 2026-27": the branded pattern for the per-country
+ *  consultant and requirements pages. Takes the first candidate that fits; shorter
+ *  candidates (short country name, fewer words) come later in the list. */
+const MAX_BRANDED = 70;
+export function brandedTitle(...candidates: string[]): string {
+  for (const m of candidates) {
+    const t = `${m} | Visa Consultancy | ${SEO_YEAR}`;
+    if (t.length <= MAX_BRANDED) return t;
+  }
+  return `${candidates[candidates.length - 1]} | ${SEO_YEAR}`;
+}

@@ -1422,3 +1422,6 @@ h3 { font-weight: 600; }
 .badge { color: #0b3fd1; }                          /* 4.42:1 -> 5.9:1 on #dbe7ff */
 .badge.amber { color: #8a4204; }
 img[src^="/flags/"] { object-fit: cover; }          /* crop flags to their box instead of stretching them */
+
+/* consultant + requirements links on country pages: 3 cards */
+@media (min-width: 900px) { .consult-links .help-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

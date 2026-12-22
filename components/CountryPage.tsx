@@ -12,12 +12,13 @@ import { usUkSchengen, validityStay, beforeYouFly, serpFaqs, ARRIVAL_CARD } from
 import { searchFaqs, hasConsultantPages, consultantHref } from "@/lib/consultants";
 import { VisaTypes, SchengenRule, DocGroups, FeesByAge, ProcessingByType, ProTips, HowWeHelp, Summary, RegionFees } from "./CountryExtras";
 import { GUIDES } from "@/lib/pages";
+import { hasRequirementsPage, requirementsHref } from "@/lib/requirements";
 import { articleHref } from "@/lib/routes";
 
 const STRICT = ["schengen", "europe", "americas", "oceania", "east-asia"];
 
 /** "Requirements at a glance" rows: the 8 parameters officers actually check. */
-function requirements(c: Country, pkr: number | null) {
+export function requirementsTable(c: Country, pkr: number | null) {
   const online = ["evisa", "eta", "sponsor"].includes(c.route);
   const onArrival = ["voa", "visafree"].includes(c.route);
   const statement = onArrival
@@ -170,6 +171,9 @@ export function CountryPage({ c }: { c: Country }) {
   const related = COUNTRIES.filter((x) => x.region === c.region && x.slug !== c.slug).slice(0, 4);
   const popularOther = COUNTRIES.filter((x) => x.popular && x.region !== c.region).slice(0, 4);
   const url = `${SITE.url}${countryHref(c)}`;
+  // Countries with a /requirements page: the full checklist lives there, this page keeps fee and process.
+  const req = hasRequirementsPage(c);
+  const nm = c.name.replace(/ \(.*\)/, "");
 
   return (
     <>
@@ -183,7 +187,7 @@ export function CountryPage({ c }: { c: Country }) {
               </span>
               <h1>
                 {c.advisory ? <>{c.name} visa from Pakistan: <span className="grad">travel advisory</span></> : c.region === "schengen"
-                  ? <>{c.name} visa from Pakistan: <span className="grad">price, requirements &amp; application</span> <span className="h1-year">2026-27</span></>
+                  ? <>{c.name} visa from Pakistan: <span className="grad">{req ? <>price &amp; how to apply</> : <>price, requirements &amp; application</>}</span> <span className="h1-year">2026-27</span></>
                   : <>{c.name} visit visa from <span className="grad">Pakistan</span> <span className="h1-year">2026-27</span></>}
               </h1>
               <p className="lead">{c.intro}</p>
@@ -191,7 +195,7 @@ export function CountryPage({ c }: { c: Country }) {
                 {c.advisory
                   ? <a className="btn btn-wa" href={`${SITE.whatsappHref}?text=${encodeURIComponent(`Hi, I have a question about travel to ${c.name}.`)}`}>Ask us before you plan</a>
                   : <a className="btn btn-wa" href={`${SITE.whatsappHref}?text=${encodeURIComponent(`Hi, I want a ${c.name} visit visa.`)}`}>Start my {c.name} visa</a>}
-                <a className="btn btn-ghost" href="#documents">See documents</a>
+                {req ? <Link className="btn btn-ghost" href={requirementsHref(c)}>See requirements</Link> : <a className="btn btn-ghost" href="#documents">See documents</a>}
                 <a className="btn btn-ghost" href="#faq">{faqs.length} FAQs</a>
               </div>
             </div>
@@ -251,15 +255,27 @@ export function CountryPage({ c }: { c: Country }) {
               <span className="qa-tag">Quick answer</span>
               <p className="mb0">{quickAnswer(c, p.basic)}</p>
             </div>
-            <div className="block glass" id="requirements">
-              <h2 className="mt0">{c.name} {c.region === "schengen" ? "visa" : "visit visa"} requirements for Pakistani citizens (2026-27)</h2>
-              <div className="tbl-wrap">
-                <table className="tbl">
-                  <thead><tr><th>Requirement</th><th>For Pakistani passport holders</th></tr></thead>
-                  <tbody>{requirements(c, pkr).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody>
-                </table>
+            {req ? (
+              <div className="block glass" id="requirements">
+                <h2 className="mt0">{c.name} {c.region === "schengen" ? "visa" : "visit visa"} at a glance (2026-27)</h2>
+                <div className="tbl-wrap">
+                  <table className="tbl">
+                    <tbody>{requirementsTable(c, pkr).slice(0, 5).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody>
+                  </table>
+                </div>
+                <p className="small mb0">Funds, bank statement period, passport and photo rules, and the documents for each type of applicant: <Link href={requirementsHref(c)}>{nm} visa requirements for Pakistanis →</Link></p>
               </div>
-            </div>
+            ) : (
+              <div className="block glass" id="requirements">
+                <h2 className="mt0">{c.name} {c.region === "schengen" ? "visa" : "visit visa"} requirements for Pakistani citizens (2026-27)</h2>
+                <div className="tbl-wrap">
+                  <table className="tbl">
+                    <thead><tr><th>Requirement</th><th>For Pakistani passport holders</th></tr></thead>
+                    <tbody>{requirementsTable(c, pkr).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              </div>
+            )}
 
             {!c.advisory && <VisaTypes c={c} />}
             <SchengenRule c={c} />
@@ -317,13 +333,24 @@ export function CountryPage({ c }: { c: Country }) {
               </div>
             )}
 
-            <div className="block glass" id="documents">
-              <h2 className="mt0">{c.name} {c.region === "schengen" ? "visa" : "tourist visa"} documents required from Pakistan</h2>
-              <ul>{documents(c).map((d) => <li key={d}>{d}</li>)}</ul>
-              <p className="small muted mb0">Recommended funds for a solo traveller: {c.funds}. Your exact checklist depends on your job, sponsor and travel history — we send a personal one on WhatsApp.</p>
-            </div>
-
-            <DocGroups c={c} />
+            {req ? (
+              <div className="block glass" id="documents">
+                <h2 className="mt0">{c.name} visa documents</h2>
+                <p className="mb0">
+                  The {nm} checklist has {documents(c).length} core documents{(() => { const k = (c.extraDocs ?? []).filter((d) => documents(c).includes(d)).length; return k ? `, including ${k} added for ${nm}` : ""; })()}, plus extra papers depending on whether you are employed, run a business, study, are retired or travel with children.
+                  It is kept on its own page so it can be updated the day a mission changes it: <Link href={requirementsHref(c)}>{nm} visa requirements and documents for Pakistanis →</Link>
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="block glass" id="documents">
+                  <h2 className="mt0">{c.name} {c.region === "schengen" ? "visa" : "tourist visa"} documents required from Pakistan</h2>
+                  <ul>{documents(c).map((d) => <li key={d}>{d}</li>)}</ul>
+                  <p className="small muted mb0">Recommended funds for a solo traveller: {c.funds}. Your exact checklist depends on your job, sponsor and travel history — we send a personal one on WhatsApp.</p>
+                </div>
+                <DocGroups c={c} />
+              </>
+            )}
 
             {!c.advisory && (() => { const s = usUkSchengen(c); return (
               <div className="block glass" id="us-uk-schengen">
@@ -424,10 +451,11 @@ export function CountryPage({ c }: { c: Country }) {
             <HowWeHelp c={c} />
             {hasConsultantPages(c) && (
               <div className="block glass consult-links">
-                <h2 className="mt0">Need {c.region === "schengen" ? "a" : "a"} {c.name} visa consultant?</h2>
+                <h2 className="mt0">Need a {nm} visa consultant?</h2>
                 <div className="help-grid">
-                  <Link className="help-card" href={consultantHref(c, "local")}><b>{c.name.replace(/ \(.*\)/, "")} visa consultant in Islamabad</b><span>Our Blue Area service: timeline, fees and what to bring.</span><em>See the service →</em></Link>
-                  <Link className="help-card" href={consultantHref(c, "best")}><b>Best {c.name.replace(/ \(.*\)/, "")} visa consultants in Pakistan</b><span>How to choose an agent: 8 checks, red flags and real costs.</span><em>Read the guide →</em></Link>
+                  <Link className="help-card" href={consultantHref(c, "local")}><b>{nm} visa consultant in Islamabad</b><span>Our Blue Area service: timeline, fees and your first visit.</span><em>See the service →</em></Link>
+                  <Link className="help-card" href={consultantHref(c, "best")}><b>{nm} visa consultant in Pakistan</b><span>How to choose an agent: 8 checks, red flags and real costs.</span><em>Read the guide →</em></Link>
+                  {req && <Link className="help-card" href={requirementsHref(c)}><b>{nm} visa requirements</b><span>Every document, by applicant type, with funds and photo rules.</span><em>See the checklist →</em></Link>}
                 </div>
               </div>
             )}

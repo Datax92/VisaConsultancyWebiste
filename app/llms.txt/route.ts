@@ -7,6 +7,7 @@ import { SITE, DROPBOX } from "@/lib/site";
 import { pkgFor } from "@/lib/prices";
 
 import { B2B_CITIES, SINCE } from "@/lib/b2b";
+import { REQUIREMENT_COUNTRIES, requirementsHref, plainName } from "@/lib/requirements";
 
 export const dynamic = "force-static";
 
@@ -28,6 +29,10 @@ export function GET() {
     "",
     "## Most requested visas",
     ...popular.map((c) => `- [${c.name} visa from Pakistan](${u(countryHref(c))}): ${ROUTE_LABEL[c.route]}; official fee ${feeText(c.fee)}; processing ${c.processing}; our service from PKR ${pkgFor(c).basic.toLocaleString("en-US")}`),
+    "",
+    "## Visa requirements (document checklists) by country",
+    `- [Visa requirements for Pakistanis by country](${u("/requirements")}): hub for ${REQUIREMENT_COUNTRIES.length} countries in Asia and Europe.`,
+    ...REQUIREMENT_COUNTRIES.filter((c) => c.popular).map((c) => `- [${plainName(c)} visa requirements for Pakistanis](${u(requirementsHref(c))})`),
     "",
     "## Guides by region and visa type",
     ...ARTICLES.filter((a) => a.kind === "hub").map((a) => `- [${a.h1}](${u(articleHref(a))}): ${a.description}`),

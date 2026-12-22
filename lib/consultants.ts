@@ -1,10 +1,12 @@
 // Two extra pages per country, for two different search intents:
-//   1. "<Country> visa consultant in Islamabad"    -> local service page (who helps me, where, how much)
-//   2. "Best <Country> visa consultants in Pakistan" -> buyer's guide (how to choose an agent, fees, red flags)
-// The requirements page (/countries/...) stays the information page.
+//   1. "<Country> visa consultant in Islamabad" -> local service page (who helps me, where, how much)
+//   2. "<Country> visa consultant in Pakistan"  -> buyer's guide (how to choose an agent, fees, red flags)
+// The country page (/countries/...) covers fees and process; /requirements/... owns the checklist.
 //
-// Rollout: first batch = all Schengen countries + the popular destinations, per the
-// programmatic-SEO guidance (publish in batches of 50–100 and watch indexing before expanding).
+// Rollout: Asia (Gulf, Middle East, Central, South, South-East and East Asia) and Europe
+// (Schengen and the rest of Europe), plus the popular long-haul destinations and the
+// drop-box countries. Africa, the Americas and Oceania follow in a later batch, per the
+// programmatic-SEO guidance (publish in batches and watch indexing before expanding).
 // To cover every country, set CONSULTANT_ROLLOUT to "all".
 import { COUNTRIES, Country, ROUTE_LABEL, feeText, feePKR, lcFirst } from "./countries";
 import { pkgFor, priceNote } from "./prices";
@@ -12,11 +14,14 @@ import { PACKAGES, SITE, fmtPKR, isDropbox, DROPBOX } from "./site";
 import { an, type QA } from "./faqs";
 import { schengenRatio, SCHENGEN_PK_TOTAL } from "./europe";
 
-export const CONSULTANT_ROLLOUT = "batch1" as "batch1" | "all";
+export const CONSULTANT_ROLLOUT = "asia-europe" as "asia-europe" | "all";
+const FOCUS_REGIONS = ["gulf", "middle-east", "central-asia", "south-asia", "southeast-asia", "east-asia", "schengen", "europe"];
 
-export const CONSULTANT_COUNTRIES: Country[] = COUNTRIES.filter((c) => !c.advisory).filter((c) =>
-  CONSULTANT_ROLLOUT === "all" ? true : c.region === "schengen" || c.popular || isDropbox(c.slug),
-);
+/** Countries covered by the consultant and requirements pages. */
+export const REGION_FOCUS = (c: Country) =>
+  CONSULTANT_ROLLOUT === "all" || FOCUS_REGIONS.includes(c.region) || !!c.popular || isDropbox(c.slug);
+
+export const CONSULTANT_COUNTRIES: Country[] = COUNTRIES.filter((c) => !c.advisory && REGION_FOCUS(c));
 
 export type ConsultantKind = "local" | "best";
 export const localSlug = (c: Country) => `${c.slug}-visa-consultant-in-islamabad`;
@@ -64,7 +69,7 @@ export function searchFaqs(c: Country): QA[] {
     },
     {
       q: `What are the ${n} ${visaWord(c)} requirements from Pakistan?`,
-      a: `A valid passport, photos, CNIC, ${online(c) ? "bookings and proof of funds" : "a 6-month bank statement with maintenance certificate, employment or business proof, flight and hotel reservations and a cover letter"}${sch ? ", plus EUR 30,000 travel medical insurance" : ""}. The full checklist is on our ${n} requirements page.`,
+      a: `A valid passport, photos, CNIC, ${online(c) ? "bookings and proof of funds" : "a 6-month bank statement with maintenance certificate, employment or business proof, flight and hotel reservations and a cover letter"}${sch ? ", plus EUR 30,000 travel medical insurance" : ""}. The full checklist by applicant type is on our ${n} visa requirements page.`,
     },
     {
       q: `What is the ${n} ${visaWord(c)} price from Pakistan?`,
