@@ -36,7 +36,7 @@ export function LogoImage({ height = 44, priority = false }: { height?: number; 
   return (
     <span className="logo-chip">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.png" alt="VisaConsultancy.pk" width={Math.round(height * 720 / 306)} height={height} fetchPriority={priority ? "high" : undefined} />
+      <img src="/logo.png" alt="VisaConsultancy.pk" width={Math.round(height * 738 / 306)} height={height} fetchPriority={priority ? "high" : undefined} />
     </span>
   );
 }

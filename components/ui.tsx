@@ -496,7 +496,7 @@ export function businessSchema() {
     name: SITE.name,
     alternateName: "VisaConsultancy.pk",
     url: SITE.url,
-    logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 720, height: 306 },
+    logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 738, height: 306 },
     image: `${SITE.url}/og-default.png`,
     description: "Visit-visa consultancy in Blue Area, Islamabad for Pakistani passport holders: requirements, official fees, document checks and appointments for 192 destinations.",
     telephone: SITE.phone,
