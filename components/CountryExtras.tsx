@@ -196,7 +196,7 @@ export function HowWeHelp({ c }: { c: Country }) {
   ];
   return (
     <div className="block glass" id="services">
-      <h2 className="mt0">How Visa Consultants helps with your {n} visa</h2>
+      <h2 className="mt0">How Visa Consultancy helps with your {n} visa</h2>
       <p>
         Form filling, appointment booking, document review and a cover letter in your own name: everything in one file, with a fixed fee.
         {isDropbox(c.slug) && <> For {n}, files are lodged through {DROPBOX.company}, an authorised drop box.</>}

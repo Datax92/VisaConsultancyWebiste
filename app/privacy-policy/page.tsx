@@ -4,7 +4,7 @@ import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
 import { LEGAL } from "@/lib/legal";
 
-export const metadata = { title: "Privacy Policy | VisaConsultancy.pk", description: "How Visa Consultants in Islamabad collects, uses, stores and deletes your personal data, passport copies and bank statements, and who we share them with.", alternates: { canonical: "/privacy-policy" },
+export const metadata = { title: "Privacy Policy | VisaConsultancy.pk", description: "How Visa Consultancy in Islamabad collects, uses, stores and deletes your personal data, passport copies and bank statements, and who we share them with.", alternates: { canonical: "/privacy-policy" },
   openGraph: ogFor("/privacy-policy"),
   twitter: twFor(), robots: { index: false, follow: true } };
 

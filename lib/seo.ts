@@ -50,10 +50,10 @@ export function seoDescription(raw: string): string {
 }
 
 /** Default social share image (public/og-default.png, 1200×630). */
-export const OG_IMAGE = { url: "/og-default.png", width: 1200, height: 630, alt: "Visa Consultants: visit visa consultants in Islamabad, Pakistan" };
+export const OG_IMAGE = { url: "/og-default.png", width: 1200, height: 630, alt: "Visa Consultancy: visit visa consultants in Islamabad, Pakistan" };
 /** Full Open Graph block for a page (Next replaces, not merges, the layout's openGraph, so every field is set here). */
 export const ogFor = (path: string, title?: string, description?: string) => ({
-  siteName: "Visa Consultants", type: "website" as const, locale: "en_PK", url: path,
+  siteName: "Visa Consultancy", type: "website" as const, locale: "en_PK", url: path,
   ...(title ? { title } : {}), ...(description ? { description } : {}),
   images: [OG_IMAGE],
 });

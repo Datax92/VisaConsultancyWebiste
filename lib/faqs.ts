@@ -42,7 +42,7 @@ function specific(c: Country): QA[] {
         : `No visa is needed in advance — ${n} lets Pakistani passport holders in visa-free (${c.stay.toLowerCase()}). A valid passport, return ticket and proof of funds are still checked at the border.`,
     },
     { q: `What is the ${n} visit visa fee for Pakistanis in 2026?`, a: feeLine(c) },
-    { q: `How much does Visa Consultants charge for ${an(n)} visa?`, a: c.advisory
+    { q: `How much does Visa Consultancy charge for ${an(n)} visa?`, a: c.advisory
       ? `Nothing: we don't file leisure visas for ${n} while the travel advisory applies. If you have an urgent family or official reason to travel, message us and we'll point you to the right official channel.`
       : `For ${n} (our "${p.label}" band): Basic ${fmtPKR(p.basic)}, Standard ${fmtPKR(p.standard)}, Premium ${fmtPKR(p.premium)}. These are our fees only; the official ${c.fee ? (c.fee.cur === "VAR" ? "fee (set by the embassy)" : `fee of about ${feeText(c.fee)}`) : "entry costs"} is paid separately.` },
     { q: `How long does ${an(n)} visa take from Pakistan?`, a: `Typical processing: ${c.processing}. For ${n} we suggest starting ${c.tier === "D" ? "10–12 weeks" : c.tier === "C" ? "6–8 weeks" : c.tier === "B" ? "4–5 weeks" : "2–3 weeks"} before your flight${c.bestTime ? `, earlier for the busy ${c.bestTime.split(/[;,(]/)[0].trim()} season` : ""}.` },
@@ -163,7 +163,7 @@ function generic(c: Country): QA[] {
       ], s + "guar"),
     },
     {
-      q: `How do I start my ${n} visa with Visa Consultants?`,
+      q: `How do I start my ${n} visa with Visa Consultancy?`,
       a: c.advisory ? `We are not taking leisure applications for ${n} while the advisory applies. For any other destination, send your passport's first page and travel dates on WhatsApp (${SITE.whatsapp}).` : `Send your passport's first page and travel dates on WhatsApp (${SITE.whatsapp}) or visit ${SITE.address.street}, ${SITE.address.city}. You'll get a personal ${n} checklist and a written quote.`,
     },
     {

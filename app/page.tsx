@@ -27,7 +27,7 @@ export const metadata = {
 const homeFaqs: QA[] = [
   { q: "Which Schengen country is easiest for Pakistanis?", a: `By the EU's own 2025 figures for consulates in Pakistan, Germany refused ${SCHENGEN_PK_2025.germany.refusal}% of applications against an average of ${SCHENGEN_PK_TOTAL.refusal}%. But you must apply to the country where you spend the most nights, so the right file matters more than the "easiest" embassy.` },
   { q: "Which countries can Pakistanis visit most easily?", a: "Countries with online visas or arrival visas — Azerbaijan, Malaysia, Sri Lanka, Uzbekistan, the Maldives, Nepal and Qatar — are the simplest. See our easiest-visa list." },
-  { q: "How much does Visa Consultants charge?", a: `Our service starts at ${fmtPKR(PACKAGES.A.basic)} for eVisa countries and goes up to ${fmtPKR(PACKAGES.D.premium)} for a full USA/Canada/Australia premium file. Official fees are always separate.` },
+  { q: "How much does Visa Consultancy charge?", a: `Our service starts at ${fmtPKR(PACKAGES.A.basic)} for eVisa countries and goes up to ${fmtPKR(PACKAGES.D.premium)} for a full USA/Canada/Australia premium file. Official fees are always separate.` },
   { q: "Are your official fees accurate?", a: `They're checked regularly (last: ${SITE.feesCheckedOn}) but embassies change them without notice. Every country page links the official portal so you can confirm.` },
   { q: "Where is your office?", a: `${SITE.address.street}, ${SITE.address.city}. We also serve clients across Pakistan on WhatsApp.` },
   ...pickBank(["general", "agency", "money", "travel"], 22),

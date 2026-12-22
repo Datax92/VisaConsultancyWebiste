@@ -12,7 +12,7 @@ export const metadata = {
 };
 
 const faqs = [
-  { q: "Are OS Consultants, OS Travels and Visa Consultants the same company?", a: "They're part of the same OS group, each focused on a different service, with the same team standards." },
+  { q: "Are OS Consultants, OS Travels and Visa Consultancy the same company?", a: "They're part of the same OS group, each focused on a different service, with the same team standards." },
   { q: "Which site should I use for air tickets?", a: "OS Travels (ostravels.com / ostravel.pk) for tickets, hotels, tours and Umrah, or bookmyflight.pk to book flights online." },
   { q: "Which site handles study or immigration?", a: "OS Consultants (osconsultants.pk) offers wider consultancy including profile assessment." },
   ...pickBank(["travel", "agency"], 20, "our-websites"),

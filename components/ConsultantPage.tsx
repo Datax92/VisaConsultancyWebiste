@@ -205,7 +205,7 @@ function Best({ c }: { c: Country }) {
       </div>
 
       <div className="block glass">
-        <h2 className="mt0">Where Visa Consultants fits</h2>
+        <h2 className="mt0">Where Visa Consultancy fits</h2>
         <p>
           We're a Blue Area, Islamabad consultancy with published prices (from {fmtPKR(pkgFor(c).basic)} for {n}), applications filed in your own name, and no guarantees.
           {isDropbox(c.slug) && <> For {n}, files go through {DROPBOX.company}, an authorised drop box.</>}

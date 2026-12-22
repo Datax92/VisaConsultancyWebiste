@@ -10,7 +10,7 @@ export function GET() {
   const head = [
     `# ${SITE.name}: visa facts for Pakistani passport holders (all ${COUNTRIES.length} countries)`,
     "",
-    `> Official fees last checked ${SITE.feesCheckedOn}. Official fees are paid to the embassy or portal; "Our service" is the Visa Consultants fee for handling the file. Contact: WhatsApp ${SITE.whatsapp}, ${SITE.address.street}, Islamabad. Short index: ${SITE.url}/llms.txt`,
+    `> Official fees last checked ${SITE.feesCheckedOn}. Official fees are paid to the embassy or portal; "Our service" is the Visa Consultancy fee for handling the file. Contact: WhatsApp ${SITE.whatsapp}, ${SITE.address.street}, Islamabad. Short index: ${SITE.url}/llms.txt`,
     "",
   ];
   const body = COUNTRIES.map((c) => [

@@ -1,4 +1,4 @@
-# Visa Consultants — Next.js static site
+# Visa Consultancy — Next.js static site
 
 ~156 pages: 98 country visit-visa pages, 15 hubs, 9 services, 18 guides, 6 city pages,
 and core pages. Each country page has 24–30 FAQs.

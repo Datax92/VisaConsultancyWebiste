@@ -27,8 +27,8 @@ export function B2BPage({ city, faqs, path, title, description }: { city?: B2BCi
   const others = B2B_CITIES.filter((c) => c.slug !== city?.slug);
   const provinces = [...new Set(B2B_CITIES.map((c) => c.province))];
   const answer = city
-    ? `${embassyLine(city)} Visa Consultants is ${city.name} agents' partner in Islamabad: we submit and collect files at embassies, run our authorised drop box for Malaysia, Indonesia, Vietnam and Singapore, and handle attestations. Net agent rates are shared after registration; working since ${SINCE}.`
-    : `Visa Consultants is a B2B visa partner in Islamabad for travel agencies across Pakistan. We submit and collect files at embassies, run an authorised drop box for Malaysia, Indonesia, Vietnam and Singapore, book appointments and review files. Net agent rates are shared privately after registration; we have worked since ${SINCE}.`;
+    ? `${embassyLine(city)} Visa Consultancy is ${city.name} agents' partner in Islamabad: we submit and collect files at embassies, run our authorised drop box for Malaysia, Indonesia, Vietnam and Singapore, and handle attestations. Net agent rates are shared after registration; working since ${SINCE}.`
+    : `Visa Consultancy is a B2B visa partner in Islamabad for travel agencies across Pakistan. We submit and collect files at embassies, run an authorised drop box for Malaysia, Indonesia, Vietnam and Singapore, book appointments and review files. Net agent rates are shared privately after registration; we have worked since ${SINCE}.`;
 
   return (
     <CorePage

@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const SITE = {
-  name: "Visa Consultants",
+  name: "Visa Consultancy",
   shortName: "VisaConsultancy.pk",
   // Domain confirmed by the owner (used for canonicals + sitemap)
   url: "https://www.visaconsultancy.pk",

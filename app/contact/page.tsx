@@ -9,7 +9,7 @@ import { QuickEnquiry } from "@/components/QuickEnquiry";
 import { COUNTRIES } from "@/lib/countries";
 
 export const metadata = {
-  title: seoTitle("Contact Visa Consultants — Blue Area Islamabad, WhatsApp & Phone"),
+  title: seoTitle("Contact Visa Consultancy — Blue Area Islamabad, WhatsApp & Phone"),
   description: seoDescription(`Visit us at ${SITE.address.street}, Islamabad, call ${SITE.phone} or WhatsApp ${SITE.whatsapp}. ${SITE.hours}.`),
   alternates: { canonical: "/contact" },
   openGraph: ogFor("/contact"),
@@ -26,7 +26,7 @@ const faqs = [
 export default function Contact() {
   const q = encodeURIComponent(`${SITE.gbp.name}, Blue Area, Islamabad`);
   return (
-    <CorePage answer="The fastest way to reach Visa Consultants is WhatsApp on +92 334 5500277, answered Monday to Saturday, 10 AM to 7 PM. You can also call (051) 2120701, email info@visaconsultancy.pk, or visit Office 3, Aaly Plaza, Fazal-e-Haq Road, G-6/2 Blue Area, Islamabad. Clients outside Islamabad are served fully on WhatsApp." crumb="Contact" eyebrow="We reply fast" h1="Contact Visa Consultants" lead="Message us on WhatsApp, call, or visit our office in Blue Area, Islamabad." faqs={faqs}>
+    <CorePage answer="The fastest way to reach Visa Consultancy is WhatsApp on +92 334 5500277, answered Monday to Saturday, 10 AM to 7 PM. You can also call (051) 2120701, email info@visaconsultancy.pk, or visit Office 3, Aaly Plaza, Fazal-e-Haq Road, G-6/2 Blue Area, Islamabad. Clients outside Islamabad are served fully on WhatsApp." crumb="Contact" eyebrow="We reply fast" h1="Contact Visa Consultancy" lead="Message us on WhatsApp, call, or visit our office in Blue Area, Islamabad." faqs={faqs}>
       <div className="block glass">
         <h2 className="mt0">Send us a quick message</h2>
         <p className="muted">Only your name and destination. We reply on WhatsApp with your document list and our fixed price.</p>

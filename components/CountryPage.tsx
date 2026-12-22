@@ -341,9 +341,9 @@ export function CountryPage({ c }: { c: Country }) {
                     <tr><td>Official visa fee — {c.fee?.label ?? "entry"}</td><td>{feeText(c.fee)}{pkr ? ` (≈ ${fmtPKR(pkr)})` : ""}</td><td>{c.name} authorities</td></tr>
                     {c.feeExtra && <tr><td>Other official / centre charges</td><td colSpan={2}>{c.feeExtra}</td></tr>}
 {!c.advisory && (<>
-                    <tr><td>Visa Consultants — Basic</td><td>{fmtPKR(p.basic)}</td><td>Us (service)</td></tr>
-                    <tr><td>Visa Consultants — Standard</td><td>{fmtPKR(p.standard)}</td><td>Us (service)</td></tr>
-                    <tr><td>Visa Consultants — Premium</td><td>{fmtPKR(p.premium)}</td><td>Us (service)</td></tr>
+                    <tr><td>Visa Consultancy — Basic</td><td>{fmtPKR(p.basic)}</td><td>Us (service)</td></tr>
+                    <tr><td>Visa Consultancy — Standard</td><td>{fmtPKR(p.standard)}</td><td>Us (service)</td></tr>
+                    <tr><td>Visa Consultancy — Premium</td><td>{fmtPKR(p.premium)}</td><td>Us (service)</td></tr>
                     </>)}
                   </tbody>
                 </table>
@@ -407,7 +407,7 @@ export function CountryPage({ c }: { c: Country }) {
 
 {!c.advisory && (
             <div className="block glass">
-              <h2 className="mt0">Why travellers choose Visa Consultants for {c.name}</h2>
+              <h2 className="mt0">Why travellers choose Visa Consultancy for {c.name}</h2>
               <p>
                 {c.route === "evisa" || c.route === "eta" || c.route === "voa" || c.route === "visafree"
                   ? `${c.name} is a ${ROUTE_LABEL[c.route].toLowerCase()} destination, so many travellers can manage alone — we'll say so honestly. Where we add value is consistency: bookings, funds and dates that match exactly, checked by someone who files these every week.`

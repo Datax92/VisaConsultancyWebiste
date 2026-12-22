@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/ui";
 import { pageLd } from "@/lib/schema";
 
 const title = "Visit Our Office in Blue Area, Islamabad | Map & Directions";
-const description = seoDescription(`Visit Visa Consultants at ${SITE.address.street}, Islamabad. Map, directions, opening hours (${SITE.hours}), what to bring and Google reviews.`);
+const description = seoDescription(`Visit Visa Consultancy at ${SITE.address.street}, Islamabad. Map, directions, opening hours (${SITE.hours}), what to bring and Google reviews.`);
 
 export const metadata = { title, description, alternates: { canonical: "/visit-us" }, openGraph: ogFor("/visit-us", title, description), twitter: twFor(title, description) };
 
@@ -36,7 +36,7 @@ export default function VisitUs() {
     <CorePage
       crumb="Visit us" eyebrow="Blue Area, Islamabad" h1="Visit our office in Islamabad"
       lead="Come in for a document check, hand over a passport, or just talk your plan through with a consultant."
-      answer={`Visa Consultants is at ${SITE.address.street}, Islamabad ${SITE.address.postal}. We are open ${SITE.hours.replace("·", "from")}. Walk-ins are welcome; WhatsApp ${SITE.whatsapp} before you come so we can tell you which documents to bring.`}
+      answer={`Visa Consultancy is at ${SITE.address.street}, Islamabad ${SITE.address.postal}. We are open ${SITE.hours.replace("·", "from")}. Walk-ins are welcome; WhatsApp ${SITE.whatsapp} before you come so we can tell you which documents to bring.`}
       faqs={faqs}
     >
       <div className="visit-grid">

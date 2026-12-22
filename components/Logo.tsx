@@ -1,4 +1,4 @@
-// Visa Consultants mark: a check-shaped "V" (visa approved) over a globe,
+// Visa Consultancy mark: a check-shaped "V" (visa approved) over a globe,
 // with a paper plane leaving on a dotted flight path. Same artwork as public/logo-mark.svg.
 export function LogoMark({ size = 38, id = "vc" }: { size?: number; id?: string }) {
   return (

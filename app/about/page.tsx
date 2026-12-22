@@ -6,15 +6,15 @@ import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
 
 export const metadata = {
-  title: seoTitle("About Visa Consultants — Islamabad Visa & Travel Team"),
-  description: seoDescription("Who we are: the Visa Consultants team in Blue Area, Islamabad — visit visas, ticketing and travel services for Pakistani travellers, with fixed prices and honest advice."),
+  title: seoTitle("About Visa Consultancy — Islamabad Visa & Travel Team"),
+  description: seoDescription("Who we are: the Visa Consultancy team in Blue Area, Islamabad — visit visas, ticketing and travel services for Pakistani travellers, with fixed prices and honest advice."),
   alternates: { canonical: "/about" },
   openGraph: ogFor("/about"),
   twitter: twFor(),
 };
 
 const faqs = [
-  { q: "Who runs Visa Consultants?", a: "Visa Consultants is part of the OS group, alongside OS Consultants and OS Travels, operating from Blue Area, Islamabad." },
+  { q: "Who runs Visa Consultancy?", a: "Visa Consultancy is part of the OS group, alongside OS Consultants and OS Travels, operating from Blue Area, Islamabad." },
   { q: "Are you a government office?", a: "No. We are a private consultancy. Visa decisions are made only by embassies and immigration authorities." },
   { q: "Do you handle work or immigration visas?", a: "This site focuses on visit visas. For study, work and immigration, our sister site osconsultants.pk can help." },
   ...pickBank(["agency", "general"], 20, "about"),
@@ -22,7 +22,7 @@ const faqs = [
 
 export default function About() {
   return (
-    <CorePage crumb="About" eyebrow="Our story" h1="A visa team that tells you the truth" lead="We started Visa Consultants to give Pakistani travellers what we wished existed: published prices, official sources, and advice that isn't afraid to say 'you don't need us for this one'." faqs={faqs}>
+    <CorePage crumb="About" eyebrow="Our story" h1="A visa team that tells you the truth" lead="We started Visa Consultancy to give Pakistani travellers what we wished existed: published prices, official sources, and advice that isn't afraid to say 'you don't need us for this one'." faqs={faqs}>
       <div className="block glass">
         <h2 className="mt0">What we believe</h2>
         <ul>
