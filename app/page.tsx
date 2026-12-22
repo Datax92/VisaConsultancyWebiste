@@ -61,7 +61,7 @@ export default function Home() {
               <span className="ha-flags">
                 {authorised.map((c) => (
                   <Link key={c.slug} href={countryHref(c)} title={`${c.name} visit visa`}>
-                    <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" />{c.name.replace(/ \(.*\)/, "")}
+                    <img src={`/flags/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" />{c.name.replace(/ \(.*\)/, "")}
                   </Link>
                 ))}
               </span>
@@ -83,7 +83,7 @@ export default function Home() {
             <div className="dest-chips" aria-label="Popular destinations in Europe and Asia">
               {chips.map((c) => (
                 <Link key={c.slug} className="dest-chip" href={countryHref(c)}>
-                  <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" />
+                  <img src={`/flags/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" />
                   {c.code === "gb" ? "UK" : c.name}
                 </Link>
               ))}
@@ -132,7 +132,7 @@ export default function Home() {
             {ranked.slice(0, 8).map(({ c, refusal, applications }) => (
               <Link key={c.slug} href={countryHref(c)} className="eu-card glass">
                 <div className="eu-top">
-                  <img src={`https://flagcdn.com/w80/${c.code}.png`} alt="" width={40} height={28} loading="lazy" />
+                  <img src={`/flags/w80/${c.code}.png`} alt="" width={40} height={28} loading="lazy" />
                   <div><b>{c.name}</b><small>{applications.toLocaleString("en-US")} applications</small></div>
                 </div>
                 <div className="eu-bar" aria-hidden="true"><span style={{ width: `${100 - refusal}%` }} /></div>
@@ -183,7 +183,7 @@ export default function Home() {
             <div className="db-flags">
               {DROPBOX.countries.map((s) => COUNTRIES.find((c) => c.slug === s)!).map((c) => (
                 <Link key={c.slug} href={countryHref(c)} className="db-flag">
-                  <img src={`https://flagcdn.com/w80/${c.code}.png`} alt="" width={36} height={26} loading="lazy" />
+                  <img src={`/flags/w80/${c.code}.png`} alt="" width={36} height={26} loading="lazy" />
                   <span>{c.name.replace(/ \(.*\)/, "")} visit visa</span>
                 </Link>
               ))}
@@ -203,7 +203,7 @@ export default function Home() {
                   <div className="eq-head"><h3 className="mt0">{label}</h3><span className="badge">{list.length}</span></div>
                   <ul className="flag-list">
                     {list.slice(0, 6).map((c) => (
-                      <li key={c.slug}><Link href={countryHref(c)}><img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" /><span>{c.name}</span></Link></li>
+                      <li key={c.slug}><Link href={countryHref(c)}><img src={`/flags/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" /><span>{c.name}</span></Link></li>
                     ))}
                   </ul>
                   <Link className="eq-more" href="/countries">All {list.length} {label} countries →</Link>

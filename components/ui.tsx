@@ -12,7 +12,7 @@ import { COUNTRIES, Country, feeText, pageSlug, ROUTE_LABEL, ROUTE_SHORT, shortS
 import { HUBS, SERVICES, GUIDES, CITIES } from "@/lib/pages";
 import type { QA } from "@/lib/faqs";
 
-export const flagUrl = (code: string, w = 80) => `https://flagcdn.com/w${w}/${code}.png`;
+export const flagUrl = (code: string, w: 40 | 80 = 80) => `/flags/w${w}/${code}.png`;
 
 export function JsonLd({ data }: { data: object | object[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
@@ -225,7 +225,7 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <h4 className="ft-h">Popular <em>visas</em></h4>
+            <h2 className="ft-h">Popular <em>visas</em></h2>
             <ul className="ft-flags">
               {popular.slice(0, 8).map((c) => (
                 <li key={c.slug}><Link href={countryHref(c)}><img src={flagUrl(c.code, 40)} alt="" width={18} height={13} loading="lazy" />{c.name.replace(/ \(.*\)/, "")}</Link></li>
@@ -234,7 +234,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="ft-h">Explore <em>&amp; tools</em></h4>
+            <h2 className="ft-h">Explore <em>&amp; tools</em></h2>
             <ul>
               {HUBS.slice(0, 5).map((h) => <li key={h.slug}><Link href={articleHref(h)}>{h.h1.replace(/\s*[:—(].*$/, "").replace(/ for Pakistani.*$/i, "")}</Link></li>)}
               <li><Link href="/consultants">Consultants by country</Link></li>
@@ -245,7 +245,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="ft-h">The <em>company</em></h4>
+            <h2 className="ft-h">The <em>company</em></h2>
             <ul>
               <li><Link href="/about">About us</Link></li>
               <li><Link href="/services">Services</Link></li>

@@ -36,7 +36,7 @@ export function CountryExplorer({ items, regions }: { items: Lite[]; regions: [s
         {list.map((c) => (
           <Link key={c.slug} href={c.href} className="ccard glass">
             <div className="top">
-              <img className="flag" src={`https://flagcdn.com/w80/${c.code}.png`} alt="" loading="lazy" width={40} height={28} />
+              <img className="flag" src={`/flags/w80/${c.code}.png`} alt="" loading="lazy" width={40} height={28} />
               <div>
                 <b>{c.name}</b>
                 <div className="muted small">{c.processing}</div>

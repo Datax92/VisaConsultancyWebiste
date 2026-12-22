@@ -14,7 +14,7 @@ function CountryPick({ list, value, onChange, label = "Destination" }: { list: L
     <label className="t2-field">
       <span>{label}</span>
       <div className="t2-country">
-        {c && <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={22} height={15} />}
+        {c && <img src={`/flags/w40/${c.code}.png`} alt="" width={22} height={15} />}
         <select className="field" value={value} onChange={(e) => onChange(e.target.value)} aria-label={label}>
           {list.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}
         </select>

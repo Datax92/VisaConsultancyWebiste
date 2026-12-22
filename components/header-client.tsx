@@ -153,7 +153,7 @@ export function SearchPalette() {
               {items && results.length === 0 && <li className="muted small">No match — WhatsApp us and we'll check any country.</li>}
               {results.map((r, i) => (
                 <li key={r.h} role="option" aria-selected={i === sel} className={i === sel ? "sel" : ""} onMouseEnter={() => setSel(i)} onMouseDown={() => go(r.h)}>
-                  {r.f ? <img src={`https://flagcdn.com/w40/${r.f}.png`} alt="" width={22} height={15} /> : <span className="pi"><Icon name="book" size={14} /></span>}
+                  {r.f ? <img src={`/flags/w40/${r.f}.png`} alt="" width={22} height={15} /> : <span className="pi"><Icon name="book" size={14} /></span>}
                   <span className="pt">{r.t}</span>
                   <span className="pg">{r.s ?? r.g}</span>
                 </li>

@@ -7,7 +7,7 @@ import { Icon } from "./Icon";
 type Live = { rating: number; count: number; reviews: Review[]; mapsUri?: string };
 
 const Stars = ({ n, size = 16 }: { n: number; size?: number }) => (
-  <span className="rv-stars" aria-label={`${n} out of 5 stars`}>
+  <span className="rv-stars" role="img" aria-label={`${n} out of 5 stars`}>
     {[1, 2, 3, 4, 5].map((i) => (
       <svg key={i} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path fill={i <= Math.round(n) ? "#fbbc04" : "rgba(148,163,184,.35)"} d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
     ))}

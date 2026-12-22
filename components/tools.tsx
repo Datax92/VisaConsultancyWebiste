@@ -33,7 +33,7 @@ export function VisaChecker({ list, whatsapp }: { list: LiteCountry[]; whatsapp:
       {c && (
         <div className={`result r-${tone}`}>
           <div className="result-head">
-            <img src={`https://flagcdn.com/w80/${c.code}.png`} alt="" width={40} height={28} />
+            <img src={`/flags/w80/${c.code}.png`} alt="" width={40} height={28} />
             <div><b>{c.name}</b><span>{c.advisory ? "Travel advisory in force" : c.routeLabel}</span></div>
           </div>
           {c.advisory ? (
