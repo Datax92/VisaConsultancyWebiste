@@ -1,4 +1,6 @@
-import { COUNTRIES, Country } from "./countries";
+import { COUNTRIES, Country, feeText } from "./countries";
+import { DROPBOX, dropboxList, fmtPKR } from "./site";
+import { pkgFor } from "./prices";
 import { EU_GUIDES } from "./europe";
 import { QA, hubFaqs, pickBank, FAQ_BANK } from "./faqs";
 
@@ -61,11 +63,12 @@ const HUBS: Article[] = [
     lead: "One Schengen visa opens 29 European countries for up to 90 days. The trick is applying to the right country, with a file that tells one consistent story.",
     countries: by((c) => c.region === "schengen"),
     sections: [
-      { h: "Which country should I apply to?", p: ["Apply to the country where you will spend the most nights. If nights are equal, apply to the country you'll enter first. Applying to an 'easier' country you barely visit is a well-known refusal reason, and can cause problems at the border."] },
+      { h: "Which country should I apply to?", p: ["Apply to the country where you will spend the most nights. If nights are equal, apply to the country you'll enter first. Applying to an 'easier' country you barely visit is a well-known refusal reason, and can cause problems at the border.", "Our easiest Schengen visa and success-rate guides, linked at the end of this page, compare the countries with real EU figures."] },
       { h: "What the Schengen file looks like", list: ["Passport (6 months validity, issued within 10 years) and old passports", "Application form and 35×45 mm photos", "Travel medical insurance — minimum €30,000 cover", "6-month bank statement + maintenance certificate", "Employment letter, leave approval / business documents", "Flight reservation and hotel bookings for every night", "Cover letter and day-by-day itinerary"] },
       { h: "Fees at a glance", table: { head: ["Applicant", "Embassy fee", "Notes"], rows: [["Adult", "€90", "Paid in PKR at the mission's rate"], ["Child 6–11", "€45", "Own application needed"], ["Child under 6", "Free", "Own application needed"], ["Visa-centre fee", "≈ €20–40", "Charged by VFS / TLS / BLS"]] } },
     ],
     faqs: [],
+    related: ["easiest-schengen-visa-for-pakistani", "schengen-visa-success-rate-pakistan", "schengen-visa-bank-balance-pakistan", "schengen-visa-appointment-pakistan"],
   },
   {
     slug: "gulf-visit-visa-from-pakistan", kind: "hub", eyebrow: "UAE · Saudi · Qatar · Oman · Bahrain · Kuwait",
@@ -697,27 +700,39 @@ const GUIDES: Article[] = [
 ];
 
 // ═════════════════════════════ CITIES ═════════════════════════════
-const city = (o: { slug: string; city: string; lead: string; centres: string[][]; airport: string; extra: Section; faqs: QA[] }): Article => ({
+const city = (o: { title?: string; h1?: string; description?: string; more?: Section[]; related?: string[]; slug: string; city: string; lead: string; centres: string[][]; airport: string; extra: Section; faqs: QA[] }): Article => ({
   slug: o.slug,
   kind: "city",
   eyebrow: `Visa consultant · ${o.city}`,
-  title: `Visa Consultant in ${o.city} — Visit Visas, Fees & Appointments`,
-  h1: `Visa consultant in ${o.city}`,
-  description: `Visit-visa help for ${o.city} residents: which visa centres and embassies serve ${o.city}, fixed service prices, and WhatsApp support.`,
+  title: o.title ?? `Visa Consultant in ${o.city} — Visit Visas, Fees & Appointments`,
+  h1: o.h1 ?? `Visa consultant in ${o.city}`,
+  description: o.description ?? `Visit-visa help for ${o.city} residents: which visa centres and embassies serve ${o.city}, fixed service prices, and WhatsApp support.`,
   lead: o.lead,
   sections: [
     { h: `Visa centres & missions serving ${o.city}`, table: { head: ["Centre / mission", "What it handles"], rows: o.centres } },
     { h: "Nearest international airport", p: [o.airport] },
     o.extra,
+    ...(o.more ?? []),
     { h: `How we serve ${o.city} clients`, steps: [{ t: "WhatsApp first", d: "Send your passport page and travel dates." }, { t: "Personal checklist", d: "Made for your profile and destination." }, { t: "File review", d: "Online or at our Islamabad office." }, { t: "Submission", d: `At the centre that serves ${o.city}.` }] },
   ],
   faqs: [...o.faqs, ...pickBank(["agency", "general"], 22 - o.faqs.length)],
-  related: ["embassy-appointment-booking", "vfs-global-pakistan-guide"],
+  related: o.related ?? ["embassy-appointment-booking", "vfs-global-pakistan-guide"],
 });
 
 const CITIES: Article[] = [
   city({
     slug: "visa-consultant-in-islamabad", city: "Islamabad",
+    title: "Best Visa Consultants in Islamabad — Blue Area",
+    h1: "Best visa consultants in Islamabad: Blue Area office, published prices",
+    description: `Visa consultants and agents in Blue Area, Islamabad: published PKR fees, walk-ins welcome, authorised drop box for ${DROPBOX.countries.length} countries.`,
+    more: [
+      { h: "Our visa consultancy fees in Islamabad", p: ["Our service fee is published and the official embassy fee is always shown separately. These are the starting prices for our most requested destinations:"],
+        table: { head: ["Destination", "Our fee from", "Official fee"], rows: ["malaysia", "thailand", "japan", "germany", "italy", "united-kingdom", "united-states", "canada"].map((s) => COUNTRIES.find((c) => c.slug === s)!).map((c) => [c.name, fmtPKR(pkgFor(c).basic), feeText(c.fee)]) } },
+      { h: "Authorised drop box in Islamabad", p: [`Through our sister company ${DROPBOX.company} we work as an authorised visa drop box for ${dropboxList()}. We check the file at our Blue Area office before it is lodged. For other countries you submit at the visa centre or embassy yourself, and we book the appointment.`] },
+      { h: "How to find us", p: ["We are on Fazal-e-Haq Road in Blue Area, in Aaly Plaza, Block E, Office # 3. Our Visit us page has the map and a button for turn-by-turn directions from wherever you are. Message us on WhatsApp before you leave so a consultant is free when you arrive."] },
+      { h: "How to choose the best visa agent in Islamabad", list: ["Visit the office before paying anything", "Ask for the service fee and the embassy fee in writing, separately", "Check that forms are filed in your own name and email", "Read the agency's reviews on Google Maps", "Walk away from anyone who guarantees a visa or offers to arrange a bank statement"] },
+    ],
+    related: ["embassy-appointment-booking", "vfs-global-pakistan-guide", "how-to-avoid-visa-scams-pakistan", "schengen-visa-from-pakistan"],
     lead: "Islamabad is where the embassies are. Our office is in the Blue Area, minutes from the Diplomatic Enclave and the main visa centres.",
     centres: [["Diplomatic Enclave embassies", "Most countries' visa sections, incl. US Embassy interviews"], ["VFS Global Islamabad", "UK, Canada and several European countries"], ["TLScontact Islamabad", "France"], ["BLS International Islamabad", "Spain"], ["CVASC Islamabad", "China"]],
     airport: "Islamabad International Airport (ISB), about 30–40 minutes from Blue Area — direct flights to the Gulf, UK, Türkiye, China, Baku and Tashkent.",

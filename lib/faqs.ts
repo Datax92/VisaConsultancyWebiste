@@ -88,7 +88,8 @@ function specific(c: Country): QA[] {
 
 /** Generic questions, each with several phrasings — rotated per country. */
 /** "a Germany" / "an Italy" */
-export const an = (n: string) => (/^[AEIOU]/i.test(n) ? `an ${n}` : `a ${n}`);
+// "a United Kingdom / UAE / Ukraine / Uganda / Uruguay visa": vowel letter, consonant sound
+export const an = (n: string) => (/^[AEIOU]/i.test(n) && !/^(Uni|UAE|UK|US|Ukr|Uga|Uru|Eu)/.test(n) ? `an ${n}` : `a ${n}`);
 
 function generic(c: Country): QA[] {
   const n = c.name;

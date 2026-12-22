@@ -323,7 +323,7 @@ export function Crumbs({ items }: { items: { name: string; href?: string }[] }) 
         data={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
-          itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: SITE.url + (c.href ?? "") })),
+          itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, ...(c.href ? { item: SITE.url + c.href } : {}) })), // current page: no item (Google then uses the page URL)
         }}
       />
     </>
@@ -490,6 +490,12 @@ export function NetworkCard() {
   );
 }
 
+/** Lowest and highest published service fee, e.g. "PKR 4,500 - PKR 105,000". */
+function priceRange() {
+  const p = COUNTRIES.filter((c) => !c.advisory).map((c) => pkgFor(c));
+  return `${fmtPKR(Math.min(...p.map((x) => x.basic)))} - ${fmtPKR(Math.max(...p.map((x) => x.premium)))}`;
+}
+
 export function businessSchema() {
   return {
     "@context": "https://schema.org",
@@ -501,9 +507,9 @@ export function businessSchema() {
     logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 738, height: 306 },
     image: `${SITE.url}/og-default.png`,
     description: "Visit-visa consultancy in Blue Area, Islamabad for Pakistani passport holders: requirements, official fees, document checks and appointments for 192 destinations.",
-    telephone: SITE.phone,
+    telephone: SITE.phoneHref.replace("tel:", ""), // international format
     email: SITE.email,
-    priceRange: "PKR",
+    priceRange: priceRange(),
     currenciesAccepted: "PKR",
     paymentAccepted: "Cash, Bank transfer",
     contactPoint: [{ "@type": "ContactPoint", telephone: SITE.whatsapp, contactType: "customer service", availableLanguage: ["English", "Urdu"], areaServed: "PK" }],
