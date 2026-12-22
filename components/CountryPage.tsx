@@ -13,6 +13,7 @@ import { searchFaqs, hasConsultantPages, consultantHref } from "@/lib/consultant
 import { VisaTypes, SchengenRule, DocGroups, FeesByAge, ProcessingByType, ProTips, HowWeHelp, Summary, RegionFees } from "./CountryExtras";
 import { GUIDES } from "@/lib/pages";
 import { hasRequirementsPage, requirementsHref } from "@/lib/requirements";
+import { VISA_STATUS, STATUS_CHECKED } from "@/lib/status";
 import { articleHref } from "@/lib/routes";
 
 const STRICT = ["schengen", "europe", "americas", "oceania", "east-asia"];
@@ -179,7 +180,7 @@ export function CountryPage({ c }: { c: Country }) {
     <>
       <section className="hero">
         <div className="wrap">
-          <Crumbs items={[{ name: "Countries", href: "/countries" }, { name: c.region === "schengen" ? `${c.name} visa from Pakistan` : `${c.name} visit visa from Pakistan` }]} />
+          <Crumbs items={[{ name: "Countries", href: "/countries" }, { name: `${c.name} visit visa from Pakistan` }]} />
           <div className="hero-grid" style={{ gridTemplateColumns: "1fr", maxWidth: 900 }}>
             <div>
               <span className="eyebrow">
@@ -187,7 +188,7 @@ export function CountryPage({ c }: { c: Country }) {
               </span>
               <h1>
                 {c.advisory ? <>{c.name} visa from Pakistan: <span className="grad">travel advisory</span></> : c.region === "schengen"
-                  ? <>{c.name} visa from Pakistan: <span className="grad">{req ? <>price &amp; how to apply</> : <>price, requirements &amp; application</>}</span> <span className="h1-year">2026-27</span></>
+                  ? <>{c.name} visit visa from Pakistan: <span className="grad">{req ? <>price, ratio &amp; how to apply</> : <>price, requirements &amp; application</>}</span> <span className="h1-year">2026-27</span></>
                   : <>{c.name} visit visa from <span className="grad">Pakistan</span> <span className="h1-year">2026-27</span></>}
               </h1>
               <p className="lead">{c.intro}</p>
@@ -255,6 +256,13 @@ export function CountryPage({ c }: { c: Country }) {
               <span className="qa-tag">Quick answer</span>
               <p className="mb0">{quickAnswer(c, p.basic)}</p>
             </div>
+            {VISA_STATUS[c.slug] && (
+              <div className="block glass" id="status">
+                <h2 className="mt0">Is the {nm} visa open or not for Pakistanis?</h2>
+                <p><b>{VISA_STATUS[c.slug].short}.</b> {VISA_STATUS[c.slug].detail}</p>
+                <p className="small mb0">{VISA_STATUS[c.slug].confirm} Status checked {STATUS_CHECKED}.</p>
+              </div>
+            )}
             {req ? (
               <div className="block glass" id="requirements">
                 <h2 className="mt0">{c.name} {c.region === "schengen" ? "visa" : "visit visa"} at a glance (2026-27)</h2>
@@ -389,7 +397,7 @@ export function CountryPage({ c }: { c: Country }) {
 
             {schengenRatio(c) && (
               <div className="block glass" id="success-rate">
-                <h2 className="mt0">{c.name} visa success rate from Pakistan (2025)</h2>
+                <h2 className="mt0">{c.name} visa ratio from Pakistan: success and refusal rate (latest data, 2025)</h2>
                 <p>{schengenRatio(c)}</p>
                 <p className="small muted mb0">Source: {SCHENGEN_SOURCE}. <Link href="/blog/schengen-visa-success-rate-pakistan">Compare all Schengen countries →</Link></p>
               </div>
@@ -489,7 +497,7 @@ export function CountryPage({ c }: { c: Country }) {
               </div>
             </div>
 
-            <FaqList faqs={faqs} title={c.region === "schengen" ? `FAQs: ${c.name} visa from Pakistan` : `FAQs: ${c.name} visit visa from Pakistan`} />
+            <FaqList faqs={faqs} title={`FAQs: ${c.name} visit visa from Pakistan`} />
             <Summary c={c} />
             <RegionFees c={c} />
           </article>
@@ -512,7 +520,7 @@ export function CountryPage({ c }: { c: Country }) {
       </section>
 
       <CtaBand title={c.advisory ? `Planning travel in the region?` : `Ready to apply for ${c.name}?`} seed={c.slug} />
-      <JsonLd data={pageLd({ path: countryHref(c), name: c.region === "schengen" ? `${c.name} visa from Pakistan` : `${c.name} visit visa from Pakistan`, description: quickAnswer(c, p.basic) })} />
+      <JsonLd data={pageLd({ path: countryHref(c), name: `${c.name} visit visa from Pakistan`, description: quickAnswer(c, p.basic) })} />
 
       <JsonLd
         data={{

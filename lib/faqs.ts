@@ -41,7 +41,7 @@ function specific(c: Country): QA[] {
         ? `Yes. Pakistani passport holders need a ${ROUTE_LABEL[c.route].toLowerCase()} for ${n}. ${c.shortcut ?? ""}`.trim()
         : `No visa is needed in advance — ${n} lets Pakistani passport holders in visa-free (${c.stay.toLowerCase()}). A valid passport, return ticket and proof of funds are still checked at the border.`,
     },
-    { q: `What is the ${n} visit visa fee for Pakistanis in 2026?`, a: feeLine(c) },
+    { q: `What is the ${n} visit visa price (fee) from Pakistan in 2026-27?`, a: feeLine(c) },
     { q: `How much does Visa Consultancy charge for ${an(n)} visa?`, a: c.advisory
       ? `Nothing: we don't file leisure visas for ${n} while the travel advisory applies. If you have an urgent family or official reason to travel, message us and we'll point you to the right official channel.`
       : `For ${n} (our "${p.label}" band): Basic ${fmtPKR(p.basic)}, Standard ${fmtPKR(p.standard)}, Premium ${fmtPKR(p.premium)}. These are our fees only; the official ${c.fee ? (c.fee.cur === "VAR" ? "fee (set by the embassy)" : `fee of about ${feeText(c.fee)}`) : "entry costs"} is paid separately.` },

@@ -4,6 +4,7 @@
 import { Country, ROUTE_LABEL, lcFirst } from "./countries";
 import type { QA } from "./faqs";
 import { an } from "./faqs";
+import { VISA_STATUS, STATUS_CHECKED } from "./status";
 
 /** Digital arrival cards Pakistani visitors must (or should) file before landing. */
 export const ARRIVAL_CARD: Record<string, { name: string; when: string; url: string; required: boolean }> = {
@@ -59,9 +60,11 @@ export function serpFaqs(c: Country): QA[] {
   const card = ARRIVAL_CARD[c.slug];
   const out: QA[] = [
     {
-      q: `Is the ${n} visa open for Pakistani citizens in 2026?`,
+      q: VISA_STATUS[c.slug] ? `Is the ${n} visa open or not for Pakistanis?` : `Is the ${n} visa open for Pakistani citizens in 2026?`,
       a: c.advisory
         ? `There is an official travel advisory for ${n}; leisure travel is not advised for Pakistani citizens at the moment.`
+        : VISA_STATUS[c.slug]
+        ? `${VISA_STATUS[c.slug].short} (checked ${STATUS_CHECKED}). ${VISA_STATUS[c.slug].detail} ${VISA_STATUS[c.slug].confirm}`
         : `Yes. Pakistani passport holders can apply now: the route is ${ROUTE_LABEL[c.route].toLowerCase()}, through ${lcFirst(c.applyAt)}, with processing of ${c.processing.toLowerCase()}.`,
     },
     {

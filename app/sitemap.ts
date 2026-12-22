@@ -6,6 +6,7 @@ import { ARTICLES } from "@/lib/pages";
 import { SITE } from "@/lib/site";
 import { CONSULTANT_COUNTRIES, consultantHref } from "@/lib/consultants";
 import { REQUIREMENT_COUNTRIES, requirementsHref } from "@/lib/requirements";
+import { PAIR_CODES, pairHref } from "@/lib/currency";
 
 export const dynamic = "force-static";
 
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...CORE.map((p) => ({ url: `${SITE.url}/${p}`, lastModified, priority: p === "" ? 1 : 0.6 })),
     ...COUNTRIES.map((c) => ({ url: `${SITE.url}${countryHref(c)}`, lastModified, priority: c.popular ? 0.9 : 0.7 })),
+    ...PAIR_CODES.map((c) => ({ url: `${SITE.url}${pairHref(c)}`, lastModified, priority: 0.5 })),
     ...REQUIREMENT_COUNTRIES.map((c) => ({ url: `${SITE.url}${requirementsHref(c)}`, lastModified, priority: 0.8 })),
     ...CONSULTANT_COUNTRIES.flatMap((c) => (["local", "best"] as const).map((k) => ({ url: `${SITE.url}${consultantHref(c, k)}`, lastModified, priority: 0.7 }))),
     ...B2B_CITIES.map((c) => ({ url: `${SITE.url}/b2b/${c.slug}`, lastModified, priority: 0.7 })),

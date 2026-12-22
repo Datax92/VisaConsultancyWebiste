@@ -52,7 +52,7 @@ export function schengenRatio(c: Country): string | null {
   if (!s) return null;
   const pos = ranked.findIndex(([k]) => k === c.slug) + 1;
   const cmp = s.refusal < SCHENGEN_PK_TOTAL.refusal ? "below" : "above";
-  return `In 2025, ${s.applications.toLocaleString("en-US")} short-stay ${c.name} visa applications lodged in Pakistan were decided, and ${pct(s.refusal)} were refused, so roughly ${pct(100 - s.refusal)} were approved. That is ${cmp} the Pakistan average of ${pct(SCHENGEN_PK_TOTAL.refusal)} and ranks ${c.name} ${pos} of ${ranked.length} Schengen states by lowest refusal rate.`;
+  return `In 2025, ${s.applications.toLocaleString("en-US")} short-stay ${c.name} visa applications lodged in Pakistan were decided, and ${pct(s.refusal)} were refused, so roughly ${pct(100 - s.refusal)} were approved. The refusal rate is ${cmp} the all-Schengen average for Pakistan of ${pct(SCHENGEN_PK_TOTAL.refusal)} and ranks ${c.name} ${pos} of ${ranked.length} Schengen states by lowest refusal rate.`;
 }
 
 const art = (o: Omit<Article, "kind"> & { faqs: QA[] }): Article => ({ ...o, kind: "guide" });

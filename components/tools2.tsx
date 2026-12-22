@@ -255,39 +255,90 @@ export function TimelinePlanner({ list, whatsapp }: { list: LiteCountry[]; whats
 /* ── Currency converter ─────────────────── */
 // Same official fees as the country pages (lib/countries.ts).
 const COMMON: [string, number, string][] = [["EUR", 90, "Schengen visa"], ["GBP", 135, "UK visit visa"], ["USD", 185, "US B1/B2"], ["CAD", 185, "Canada visitor + biometrics"], ["AUD", 250, "Australia subclass 600"], ["SAR", 535, "Saudi tourist eVisa"]];
-export function CurrencyConverter({ rates }: { rates: Record<string, number> }) {
-  const curs = Object.keys(rates).filter((k) => k !== "PKR").sort();
-  const [cur, setCur] = useState("EUR");
-  const [amt, setAmt] = useState("90");
-  const [dir, setDir] = useState<"to" | "from">("to");
+const MARGINS = [0, 2, 4] as const;
+type Live = { rates: Record<string, number>; updated: string } | null;
+
+/** Daily rates in PKR per unit, loaded once per page view; null if the feed is unavailable. */
+function useLiveRates(url: string): Live {
+  const [live, setLive] = useState<Live>(null);
+  useEffect(() => {
+    let off = false;
+    fetch(url).then((r) => r.json()).then((d) => {
+      if (off || d?.result !== "success" || !d.rates) return;
+      const out: Record<string, number> = { PKR: 1 };
+      for (const [k, v] of Object.entries(d.rates as Record<string, number>)) if (v > 0) out[k] = 1 / v;
+      setLive({ rates: out, updated: new Date(d.time_last_update_unix * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) });
+    }).catch(() => {});
+    return () => { off = true; };
+  }, [url]);
+  return live;
+}
+
+export function CurrencyConverter({ rates, names, liveUrl, credit, from: from0 = "EUR", to: to0 = "PKR", amount = "90", builtInLabel = "December 2026", showCommon = true }: {
+  rates: Record<string, number>; names: Record<string, string>; liveUrl: string; credit: { label: string; url: string };
+  from?: string; to?: string; amount?: string; builtInLabel?: string; showCommon?: boolean;
+}) {
+  const live = useLiveRates(liveUrl);
+  const all = useMemo(() => ({ PKR: 1, ...rates, ...(live?.rates ?? {}) }) as Record<string, number>, [rates, live]);
+  const curs = useMemo(() => Object.keys(names).filter((k) => all[k]).sort((a, b) => (a === "PKR" ? -1 : b === "PKR" ? 1 : a.localeCompare(b))), [names, all]);
+  const [from, setFrom] = useState(from0);
+  const [to, setTo] = useState(to0);
+  const [amt, setAmt] = useState(amount);
+  const [margin, setMargin] = useState<number>(0);
   const n = parseFloat(amt.replace(/,/g, "")) || 0;
-  const r = rates[cur] ?? 1;
-  const out = dir === "to" ? n * r : n / r;
-  const fmt = (v: number, c: string) => `${c} ${v.toLocaleString("en-US", { maximumFractionDigits: v < 100 ? 2 : 0 })}`;
+  const rate = (all[from] ?? 0) / (all[to] || 1); // 1 FROM = rate TO
+  const out = n * rate * (1 + margin / 100);
+  const dp = (v: number) => (v === 0 ? 0 : v < 1 ? 4 : v < 100 ? 2 : 0);
+  const fmt = (v: number, c: string) => `${c} ${v.toLocaleString("en-US", { maximumFractionDigits: dp(v) })}`;
+  const steps = [1, 10, 50, 100, 500, 1000];
+  const pick = (label: string, value: string, set: (v: string) => void) => (
+    <label className="t2-field"><span>{label}</span>
+      <select className="field" value={value} onChange={(e) => set(e.target.value)} aria-label={label}>
+        {curs.map((c) => <option key={c} value={c}>{c} · {names[c]}</option>)}
+      </select>
+    </label>
+  );
   return (
     <div className="t2 glass">
-      <div className="t2-conv">
-        <label className="t2-field"><span>{dir === "to" ? "Amount" : "Amount in PKR"}</span>
-          <input className="field t2-amt" inputMode="decimal" value={amt} onChange={(e) => setAmt(e.target.value)} />
+      <div className="t2-conv t2-conv4">
+        <label className="t2-field"><span>Amount</span>
+          <input className="field t2-amt" inputMode="decimal" value={amt} onChange={(e) => setAmt(e.target.value)} aria-label="Amount" />
         </label>
-        <label className="t2-field"><span>Currency</span>
-          <select className="field" value={cur} onChange={(e) => setCur(e.target.value)}>{curs.map((c) => <option key={c}>{c}</option>)}</select>
-        </label>
-        <button type="button" className="t2-swap" onClick={() => { setDir(dir === "to" ? "from" : "to"); setAmt(String(Math.round(out * 100) / 100)); }} aria-label="Swap direction"><Icon name="exchange" size={18} /></button>
+        {pick("From", from, setFrom)}
+        <button type="button" className="t2-swap" onClick={() => { setFrom(to); setTo(from); }} aria-label="Swap currencies"><Icon name="exchange" size={18} /></button>
+        {pick("To", to, setTo)}
       </div>
-      <div className="t2-big">
-        <small>{dir === "to" ? `${fmt(n, cur)} is about` : `PKR ${n.toLocaleString("en-US")} is about`}</small>
-        <b>{dir === "to" ? fmt(out, "PKR") : fmt(out, cur)}</b>
-        <span>Indicative rate: 1 {cur} ≈ PKR {r.toLocaleString("en-US")} (December 2026). Visa centres use their own daily rate.</span>
+      <div className="t2-margin" role="radiogroup" aria-label="Bank or card margin">
+        <span>Add bank / card margin:</span>
+        {MARGINS.map((m) => <button type="button" key={m} role="radio" aria-checked={margin === m} className={margin === m ? "on" : ""} onClick={() => setMargin(m)}>{m === 0 ? "None" : `+${m}%`}</button>)}
       </div>
-      <h2 className="t2-h">Common visa fees in rupees</h2>
-      <div className="t2-chips">
-        {COMMON.filter(([, a]) => a).map(([c, a, l]) => (
-          <button type="button" key={l} onClick={() => { setCur(c); setAmt(String(a)); setDir("to"); }}>
-            <b>{l}</b><span>{c} {a} ≈ {pkr(a * (rates[c] ?? 0))}</span>
-          </button>
-        ))}
+      <div className="t2-big" aria-live="polite">
+        <small>{fmt(n, from)} is about</small>
+        <b>{fmt(out, to)}</b>
+        <span>
+          1 {from} = {rate.toLocaleString("en-US", { maximumFractionDigits: dp(rate) || 2 })} {to}
+          {live ? <> · live rate, updated {live.updated} · <a href={credit.url} target="_blank" rel="noopener">{credit.label}</a></> : <> · indicative rate ({builtInLabel})</>}
+          {margin ? ` · includes ${margin}% margin` : ""}. Visa centres and banks use their own rate.
+        </span>
       </div>
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead><tr><th>{from}</th><th>{to}</th><th>{to}</th><th>{from}</th></tr></thead>
+          <tbody>{steps.map((s) => (
+            <tr key={s}><td>{fmt(s, from)}</td><td>{fmt(s * rate, to)}</td><td>{fmt(s, to)}</td><td>{fmt(s / (rate || 1), from)}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+      {showCommon && (<>
+        <h2 className="t2-h">Common visa fees in rupees</h2>
+        <div className="t2-chips">
+          {COMMON.filter(([c]) => all[c]).map(([c, a, l]) => (
+            <button type="button" key={l} onClick={() => { setFrom(c); setTo("PKR"); setAmt(String(a)); }}>
+              <b>{l}</b><span>{c} {a} ≈ {pkr(a * all[c])}</span>
+            </button>
+          ))}
+        </div>
+      </>)}
     </div>
   );
 }

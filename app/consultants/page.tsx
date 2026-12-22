@@ -17,7 +17,9 @@ export const metadata = {
 };
 
 export default function Page() {
-  const regions = [...new Set(CONSULTANT_COUNTRIES.map((c) => c.region))] as Region[];
+  // Asia first, then Europe, then the UK/US/Canada-style long-haul destinations
+  const ORDER: Region[] = ["southeast-asia", "east-asia", "south-asia", "central-asia", "middle-east", "gulf", "schengen", "europe", "americas", "oceania", "africa"];
+  const regions = ORDER.filter((r) => CONSULTANT_COUNTRIES.some((c) => c.region === r));
   return (
     <CorePage answer="A good visa consultant shows the official fee and their own fee separately, puts the price in writing, never promises a guaranteed visa and never asks you to submit fake bank statements or bookings. Each country below has a page about our Islamabad service and an honest checklist for choosing any consultant in Pakistan." crumb="Consultants" eyebrow={`${CONSULTANT_COUNTRIES.length} destinations`} h1="Visa consultants by country" lead="For each destination: the requirements page, our Islamabad consultant page, and an honest guide to choosing a visa consultant in Pakistan." faqs={pickBank(["agency", "general"], 20, "consultants-index")}>
       {regions.map((r) => (
