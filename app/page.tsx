@@ -16,8 +16,8 @@ import { Icon } from "@/components/Icon";
 const shortTitle = (t: string) => t.replace(/\s*[:—(].*$/, "").replace(/ for Pakistani.*$/i, "").trim();
 
 export const metadata = {
-  title: seoTitle("Schengen & Europe Visa Consultants in Pakistan — Fees & Documents | VisaConsultancy.pk"),
-  description: seoDescription("Schengen and Europe visa consultants in Islamabad for Pakistani passport holders: France, Italy, Germany, Spain and all 29 Schengen states, plus 190+ destinations, with official fees, documents, fixed prices and WhatsApp support."),
+  title: seoTitle("Best Visa Agents in Pakistan for Europe, Schengen & Asia — Fees & Documents | VisaConsultancy.pk"),
+  description: seoDescription("Visa agents in Islamabad for Europe, Schengen and Asia: France, Italy, Germany, Spain, the UK, Malaysia, Thailand, Singapore and more. Authorised drop box for Malaysia, Indonesia, Vietnam and Singapore. Fixed prices, WhatsApp support."),
   alternates: { canonical: "/" },
   openGraph: ogFor("/"),
   twitter: twFor(),
@@ -43,7 +43,8 @@ export default function Home() {
     .flatMap(([s, v]) => { const c = bySlug(s); return c ? [{ c, ...v }] : []; });
   const schengen = COUNTRIES.filter((c) => c.region === "schengen" && !c.advisory).sort((a, b) => a.name.localeCompare(b.name));
   const uk = COUNTRIES.find((c) => c.code === "gb");
-  const chips = ["france", "italy", "germany", "spain", "netherlands", "greece", "switzerland"].map(bySlug).filter((c) => c !== undefined);
+  const chips = ["france", "italy", "germany", "spain", "united-kingdom", "malaysia", "thailand", "singapore", "japan"].map(bySlug).filter((c) => c !== undefined);
+  const authorised = DROPBOX.countries.map(bySlug).filter((c) => c !== undefined);
   const europeOpts = ["Schengen (not sure which country)", ...schengen.map((c) => c.name), ...(uk ? [uk.name] : [])];
   const otherOpts = popular.filter((c) => c.region !== "schengen" && c !== uk).map((c) => c.name).concat("Somewhere else");
   return (
@@ -52,10 +53,21 @@ export default function Home() {
         <div className="hero-sky" aria-hidden="true" />
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <span className="hero-eyebrow"><i aria-hidden /> Schengen &amp; Europe specialists · Blue Area, Islamabad</span>
-            <h1 className="h-xl">Europe &amp; Schengen <span className="hl">Visa Consultants</span> in Pakistan</h1>
+            <span className="hero-eyebrow"><i aria-hidden /> Europe, Schengen &amp; Asia specialists · Blue Area, Islamabad</span>
+            <h1 className="h-xl">Best Visa Agents in Pakistan for <span className="hl">Europe, Schengen &amp; Asia</span></h1>
+            <div className="hero-auth">
+              <span className="ha-seal" aria-hidden="true">✓</span>
+              <span className="ha-text"><b>Authorised drop box</b> through our sister company {DROPBOX.company}</span>
+              <span className="ha-flags">
+                {authorised.map((c) => (
+                  <Link key={c.slug} href={countryHref(c)} title={`${c.name} visit visa`}>
+                    <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" />{c.name.replace(/ \(.*\)/, "")}
+                  </Link>
+                ))}
+              </span>
+            </div>
             <p className="lead">
-              France, Italy, Germany, Spain and all 29 Schengen states, plus the UK and {COUNTRIES.length - 30}+ other destinations. We build complete, honest files: bank statements, cover letters, verifiable bookings and appointments, at a fixed, published price.
+              France, Italy, Germany, Spain and all 29 Schengen states, the UK, and Asia&apos;s favourites: Malaysia, Thailand, Singapore, Indonesia, Vietnam, Japan and China, plus {COUNTRIES.length - 40}+ more destinations. We build complete, honest files: bank statements, cover letters, verifiable bookings and appointments, at a fixed, published price.
             </p>
             <div className="hero-cta">
               <Link className="cta-main" href="/schengen-visa-from-pakistan">
@@ -68,14 +80,13 @@ export default function Home() {
               </a>
               <Link className="cta-soft" href="/tools/visa-checker">Check any country</Link>
             </div>
-            <div className="dest-chips" aria-label="Popular European destinations">
+            <div className="dest-chips" aria-label="Popular destinations in Europe and Asia">
               {chips.map((c) => (
                 <Link key={c.slug} className="dest-chip" href={countryHref(c)}>
                   <img src={`https://flagcdn.com/w40/${c.code}.png`} alt="" width={20} height={14} loading="lazy" />
-                  {c.name}
+                  {c.code === "gb" ? "UK" : c.name}
                 </Link>
               ))}
-              {uk && <Link className="dest-chip" href={countryHref(uk)}><img src={`https://flagcdn.com/w40/gb.png`} alt="" width={20} height={14} loading="lazy" />UK</Link>}
               <Link className="dest-chip dest-all" href="/countries">All {COUNTRIES.length} →</Link>
             </div>
             <div className="feat-row">

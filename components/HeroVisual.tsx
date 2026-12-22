@@ -1,5 +1,5 @@
-// Hero artwork: a passport visa page collecting Schengen entry stamps, a boarding pass whose
-// destination flips through European airports, and a plane on a dotted route from Islamabad.
+// Hero artwork: a passport visa page collecting Europe and Asia entry stamps, a boarding pass whose
+// destination flips through European and Asian airports, and a plane on a dotted route from Islamabad.
 // Pure HTML/CSS/SVG, server-rendered, no client JS. Every animation uses only transform/opacity,
 // so it stays smooth on phones, and it all switches off under prefers-reduced-motion.
 
@@ -7,19 +7,19 @@ const STAMPS: { cls: string; top: string; mid: string; low: string }[] = [
   { cls: "st st-round st-red s1", top: "FRANCE", mid: "PARIS CDG", low: "ENTRY · 14 MAY" },
   { cls: "st st-rect st-blue s2", top: "ITALIA", mid: "ROMA FCO", low: "ENTRATA · 22 JUN" },
   { cls: "st st-oval st-green s3", top: "DEUTSCHLAND", mid: "FRANKFURT", low: "EINREISE · 03 AUG" },
-  { cls: "st st-rect st-violet s4", top: "ESPAÑA", mid: "MADRID MAD", low: "ENTRADA · 19 SEP" },
+  { cls: "st st-rect st-violet s4", top: "MALAYSIA", mid: "KLIA", low: "ENTRY · 19 SEP" },
   { cls: "st st-round st-blue s5", top: "SCHWEIZ", mid: "ZÜRICH", low: "ENTRY · 07 OCT" },
-  { cls: "st st-oval st-red s6", top: "NEDERLAND", mid: "AMSTERDAM", low: "AANKOMST · 11 NOV" },
+  { cls: "st st-oval st-red s6", top: "THAILAND", mid: "BANGKOK BKK", low: "ARRIVAL · 11 NOV" },
 ];
 
 // Must stay in step with the 6-row "flip" keyframes in globals.css.
 const ROUTES: [string, string][] = [
-  ["CDG", "Paris"], ["FCO", "Rome"], ["FRA", "Frankfurt"], ["MAD", "Madrid"], ["AMS", "Amsterdam"], ["ZRH", "Zürich"],
+  ["CDG", "Paris"], ["KUL", "Kuala Lumpur"], ["FCO", "Rome"], ["BKK", "Bangkok"], ["FRA", "Frankfurt"], ["SIN", "Singapore"],
 ];
 
 export function HeroVisual() {
   return (
-    <div className="tv" role="img" aria-label="A passport page with Schengen entry stamps for France, Italy, Germany, Spain, Switzerland and the Netherlands, and a boarding pass from Islamabad to Europe">
+    <div className="tv" role="img" aria-label="A passport page with entry stamps for France, Italy, Germany, Switzerland, Malaysia and Thailand, and a boarding pass from Islamabad to Europe and Asia">
       <svg className="tv-route" viewBox="0 0 400 400" aria-hidden="true">
         <path id="tv-arc" d="M30 370 C 90 170, 250 120, 370 40" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
         <circle cx="30" cy="370" r="6" className="tv-dot-home" />
