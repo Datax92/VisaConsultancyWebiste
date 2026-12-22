@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
 export const metadata = {
-  title: seoTitle("Free Visa Profile Assessment — How Strong Is Your File? | VisaConsultants.pk"),
+  title: seoTitle("Free Visa Profile Assessment — How Strong Is Your File? | VisaConsultancy.pk"),
   description: seoDescription("Free visit-visa profile assessment for Pakistanis: 7 quick steps on job, tax, income, savings, travel history and ties. Score out of 100 with fixes."),
   alternates: { canonical: "/tools/profile-assessment" },
   openGraph: ogFor("/tools/profile-assessment"),

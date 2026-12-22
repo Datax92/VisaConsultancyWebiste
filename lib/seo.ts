@@ -4,11 +4,11 @@
 
 export const SEO_YEAR = "2026-27";
 const MAX_TITLE = 62;
-const BRAND = "VisaConsultants.pk";
+const BRAND = "VisaConsultancy.pk";
 const CTA = " Free advice on WhatsApp.";
 
 const stripYear = (t: string) =>
-  t.replace(/\s*\|\s*VisaConsultants\.pk/gi, "")
+  t.replace(/\s*\|\s*VisaConsultancy\.pk/gi, "")
     .replace(/\s*\((?:in )?2026\)/gi, "")
     .replace(/\s+in 2026\b/gi, "")
     .replace(/\s+2026\b/g, "")

@@ -8,7 +8,7 @@ import { CorePage } from "@/components/CorePage";
 import { Prices } from "@/components/ui";
 
 export const metadata = {
-  title: seoTitle("Visa Consultant Fees in Pakistan — Fixed Prices by Country | VisaConsultants.pk"),
+  title: seoTitle("Visa Consultant Fees in Pakistan — Fixed Prices by Country | VisaConsultancy.pk"),
   description: seoDescription("Our fixed visa service prices for every country, from PKR 4,500 for eVisas to full USA, Canada and Australia files. Official fees shown separately."),
   alternates: { canonical: "/pricing" },
   openGraph: ogFor("/pricing"),

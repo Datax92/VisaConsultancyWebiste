@@ -1,5 +1,5 @@
 // Sections and questions that the top Google results for "<country> visit visa for Pakistani"
-// all cover (Apricot, EasyVisa, 3Musafir, eVisas, VisaHQ): validity vs stay, US/UK/Schengen holders,
+// all cover: validity vs stay, US/UK/Schengen holders,
 // airport checks before flying, arrival cards, rejection and re-applying. Written from our own data.
 import { Country, ROUTE_LABEL, lcFirst } from "./countries";
 import type { QA } from "./faqs";

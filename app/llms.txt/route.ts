@@ -30,7 +30,7 @@ export function GET() {
     ...popular.map((c) => `- [${c.name} visa from Pakistan](${u(countryHref(c))}): ${ROUTE_LABEL[c.route]}; official fee ${feeText(c.fee)}; processing ${c.processing}; our service from PKR ${pkgFor(c).basic.toLocaleString("en-US")}`),
     "",
     "## Guides by region and visa type",
-    ...ARTICLES.filter((a) => a.kind === "hub" || a.kind === "compare").map((a) => `- [${a.h1}](${u(articleHref(a))}): ${a.description}`),
+    ...ARTICLES.filter((a) => a.kind === "hub").map((a) => `- [${a.h1}](${u(articleHref(a))}): ${a.description}`),
     "",
     "## Services",
     ...ARTICLES.filter((a) => a.kind === "service").map((a) => `- [${a.h1}](${u(articleHref(a))}): ${a.description}`),

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CorePage } from "@/components/CorePage";
 
 export const metadata = {
-  title: seoTitle("Visa FAQs for Pakistani Travellers — 30+ Answers | VisaConsultants.pk"),
+  title: seoTitle("Visa FAQs for Pakistani Travellers — 30+ Answers | VisaConsultancy.pk"),
   description: seoDescription("Answers to the most common visit-visa questions from Pakistani travellers: documents, bank statements, refusals, insurance, tickets and choosing an agency."),
   alternates: { canonical: "/faq" },
   openGraph: ogFor("/faq"),

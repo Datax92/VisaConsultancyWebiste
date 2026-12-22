@@ -4,7 +4,7 @@ import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
 
 export const metadata = {
-  title: "Our Websites: OS Consultants, OS Travels & VisaConsultants.pk",
+  title: "Our Websites: OS Consultants, OS Travels & VisaConsultancy.pk",
   description: seoDescription("Our network: osconsultants.pk for consultancy, ostravels.com and ostravels.pk for tickets, hotels, tours and Umrah — one team, one standard."),
   alternates: { canonical: "/our-websites" },
   openGraph: ogFor("/our-websites"),
@@ -20,7 +20,7 @@ const faqs = [
 
 export default function Network() {
   return (
-    <CorePage answer="VisaConsultants.pk handles visit visas. Our sister websites, OS Consultants and OS Travels (ostravels.com and ostravels.pk), cover consultancy, air tickets and holiday tours. All three are run by the same Islamabad team, so one WhatsApp conversation can cover your visa, ticket and hotel together." crumb="Our websites" eyebrow="Our network" h1="One team, three websites" lead={`${SITE.name} focuses on visit visas. Our sister websites cover consultancy, ticketing and tours.`} faqs={faqs}>
+    <CorePage answer="VisaConsultancy.pk handles visit visas. Our sister websites, OS Consultants and OS Travels (ostravels.com and ostravels.pk), cover consultancy, air tickets and holiday tours. All three are run by the same Islamabad team, so one WhatsApp conversation can cover your visa, ticket and hotel together." crumb="Our websites" eyebrow="Our network" h1="One team, three websites" lead={`${SITE.name} focuses on visit visas. Our sister websites cover consultancy, ticketing and tours.`} faqs={faqs}>
       {NETWORK.map((n) => (
         <div key={n.url} className="block glass">
           <h2 className="mt0">{n.name}</h2>

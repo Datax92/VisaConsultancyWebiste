@@ -297,7 +297,6 @@ export function Footer() {
             <Link href="/terms-and-conditions">Terms</Link>
             <Link href="/disclaimer">Disclaimer</Link>
             <Link href="/our-websites">Our websites</Link>
-            <Link href="/best-visa-consultants-in-pakistan">Compare agencies</Link>
           </nav>
         </div>
       </div>
@@ -495,7 +494,7 @@ export function businessSchema() {
     "@type": ["TravelAgency", "LocalBusiness"],
     "@id": `${SITE.url}/#business`,
     name: SITE.name,
-    alternateName: "VisaConsultants.pk",
+    alternateName: "VisaConsultancy.pk",
     url: SITE.url,
     logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 720, height: 306 },
     image: `${SITE.url}/og-default.png`,

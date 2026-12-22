@@ -5,7 +5,7 @@
 
 export const SITE = {
   name: "Visa Consultants",
-  shortName: "VisaConsultants.pk",
+  shortName: "VisaConsultancy.pk",
   // Domain confirmed by the owner (used for canonicals + sitemap)
   url: "https://www.visaconsultancy.pk",
   tagline: "Visit visas for Pakistani passport holders — clear fees, honest advice, one team.",
@@ -15,7 +15,7 @@ export const SITE = {
   whatsapp: "+92 334 5500277",
   whatsappHref: "https://wa.me/923345500277",
   mobileHref: "tel:+923335542877",
-  email: "info@visaconsultants.pk",
+  email: "info@visaconsultancy.pk",
   address: {
     building: "Aaly Plaza",
     street: "Office # 3, Aaly Plaza, Fazal-e-Haq Road, Block E, G-6/2 Blue Area",

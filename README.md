@@ -1,7 +1,7 @@
 # Visa Consultants — Next.js static site
 
 ~156 pages: 98 country visit-visa pages, 15 hubs, 9 services, 18 guides, 6 city pages,
-an agency-comparison page and core pages. Each country page has 24–30 FAQs.
+and core pages. Each country page has 24–30 FAQs.
 
 ## Commands
 - `npm run dev` — local dev server
@@ -15,13 +15,13 @@ an agency-comparison page and core pages. Each country page has 24–30 FAQs.
 | **Our service prices** (packages A–D) | `lib/site.ts` → `PACKAGES` |
 | Country data: official fees, routes, processing, tips | `lib/countries.ts` |
 | Exchange rates for the ≈ PKR figures | `lib/countries.ts` → `RATES` |
-| Hubs, services, guides, city pages, competitor list | `lib/pages.ts` |
+| Hubs, services, guides, city pages | `lib/pages.ts` |
 | FAQ wording | `lib/faqs.ts` |
 | Privacy / terms / disclaimer | `lib/legal.ts` |
 | Design | `app/globals.css` |
 
 ## Before launch (REVIEW)
-1. Domain visaconsultants.pk and email info@visaconsultants.pk are confirmed — make sure the mailbox is set up.
+1. Domain visaconsultancy.pk and email info@visaconsultancy.pk are confirmed — make sure the mailbox is set up.
 2. `NETWORK` domains — confirm osconsultants.pk, ostravels.com, ostravels.pk.
 3. `PACKAGES` prices — the current figures are suggested starting prices.
 4. Official fees in `lib/countries.ts` — approximate, last checked December 2026; re-check monthly.

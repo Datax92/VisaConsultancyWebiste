@@ -16,7 +16,7 @@ import { articleHref } from "@/lib/routes";
 
 const STRICT = ["schengen", "europe", "americas", "oceania", "east-asia"];
 
-/** AMG-style "requirements at a glance" rows: the 8 parameters officers actually check. */
+/** "Requirements at a glance" rows: the 8 parameters officers actually check. */
 function requirements(c: Country, pkr: number | null) {
   const online = ["evisa", "eta", "sponsor"].includes(c.route);
   const onArrival = ["voa", "visafree"].includes(c.route);
@@ -414,7 +414,7 @@ export function CountryPage({ c }: { c: Country }) {
                   : `For a ${ROUTE_LABEL[c.route].toLowerCase()} like ${c.name}, the file is judged as a whole. Our service fee is fixed and published (${fmtPKR(p.basic)}–${fmtPKR(p.premium)}), the official fee is shown separately, and every application is filed in your own name and email from our Blue Area office.`}
               </p>
               <p className="small mb0">
-                Comparing agencies? Read our neutral <Link href="/best-visa-consultants-in-pakistan">guide to choosing a visa consultant</Link>. Our sister sites{" "}
+                Our sister sites{" "}
                 <a href="https://osconsultants.pk" target="_blank" rel="noopener">osconsultants.pk</a> and{" "}
                 <a href="https://ostravels.com" target="_blank" rel="noopener">ostravels.com</a> handle consultancy and ticketing for the same team.
               </p>

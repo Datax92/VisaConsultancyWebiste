@@ -5,6 +5,8 @@ import { SITE } from "@/lib/site";
 import { CITIES } from "@/lib/pages";
 import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
+import { QuickEnquiry } from "@/components/QuickEnquiry";
+import { COUNTRIES } from "@/lib/countries";
 
 export const metadata = {
   title: seoTitle("Contact Visa Consultants — Blue Area Islamabad, WhatsApp & Phone"),
@@ -24,7 +26,17 @@ const faqs = [
 export default function Contact() {
   const q = encodeURIComponent(`${SITE.gbp.name}, Blue Area, Islamabad`);
   return (
-    <CorePage answer="The fastest way to reach Visa Consultants is WhatsApp on +92 334 5500277, answered Monday to Saturday, 10 AM to 7 PM. You can also call (051) 2120701, email info@visaconsultants.pk, or visit Office 3, Aaly Plaza, Fazal-e-Haq Road, G-6/2 Blue Area, Islamabad. Clients outside Islamabad are served fully on WhatsApp." crumb="Contact" eyebrow="We reply fast" h1="Contact Visa Consultants" lead="Message us on WhatsApp, call, or visit our office in Blue Area, Islamabad." faqs={faqs}>
+    <CorePage answer="The fastest way to reach Visa Consultants is WhatsApp on +92 334 5500277, answered Monday to Saturday, 10 AM to 7 PM. You can also call (051) 2120701, email info@visaconsultancy.pk, or visit Office 3, Aaly Plaza, Fazal-e-Haq Road, G-6/2 Blue Area, Islamabad. Clients outside Islamabad are served fully on WhatsApp." crumb="Contact" eyebrow="We reply fast" h1="Contact Visa Consultants" lead="Message us on WhatsApp, call, or visit our office in Blue Area, Islamabad." faqs={faqs}>
+      <div className="block glass">
+        <h2 className="mt0">Send us a quick message</h2>
+        <p className="muted">Only your name and destination. We reply on WhatsApp with your document list and our fixed price.</p>
+        <QuickEnquiry
+          compact
+          whatsapp={SITE.whatsappHref}
+          europe={["Schengen (not sure which country)", ...COUNTRIES.filter((c) => c.region === "schengen" && !c.advisory).map((c) => c.name).sort(), "United Kingdom"]}
+          other={COUNTRIES.filter((c) => c.popular && c.region !== "schengen" && c.code !== "gb").map((c) => c.name).concat("Somewhere else")}
+        />
+      </div>
       <div className="block glass">
         <h2 className="mt0">Office</h2>
         <p>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>

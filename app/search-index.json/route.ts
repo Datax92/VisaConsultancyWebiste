@@ -6,7 +6,7 @@ import { CONSULTANT_COUNTRIES, consultantHref } from "@/lib/consultants";
 
 export const dynamic = "force-static";
 
-const KIND: Record<string, string> = { hub: "Visa guide", service: "Service", guide: "Blog", city: "Location", compare: "Guide" };
+const KIND: Record<string, string> = { hub: "Visa guide", service: "Service", guide: "Blog", city: "Location" };
 
 export function GET() {
   const items = [

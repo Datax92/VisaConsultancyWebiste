@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Article } from "@/lib/pages";
 import { articleHref } from "@/lib/routes";
 
-const CTA: Record<string, string> = { service: "View service", guide: "Read guide", city: "See location", hub: "Open hub", compare: "Compare" };
+const CTA: Record<string, string> = { service: "View service", guide: "Read guide", city: "See location", hub: "Open hub" };
 
 /** Equal-height card grid for /services, /blog and /locations. */
 export function ArticleIndex({ items }: { items: Article[] }) {

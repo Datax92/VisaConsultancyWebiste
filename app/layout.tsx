@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <JsonLd data={[businessSchema(), { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, alternateName: "VisaConsultants.pk", url: SITE.url, inLanguage: "en-PK", publisher: { "@id": `${SITE.url}/#business` } }]} />
+        <JsonLd data={[businessSchema(), { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, alternateName: "VisaConsultancy.pk", url: SITE.url, inLanguage: "en-PK", publisher: { "@id": `${SITE.url}/#business` } }]} />
       </body>
     </html>
   );

@@ -13,7 +13,6 @@ const KIND_CRUMB: Record<Article["kind"], { name: string; href: string }> = {
   service: { name: "Services", href: "/services" },
   guide: { name: "Blog", href: "/blog" },
   city: { name: "Locations", href: "/locations" },
-  compare: { name: "About", href: "/about" },
 };
 
 function relatedLink(slug: string) {
@@ -125,7 +124,7 @@ export function ArticlePage({ a }: { a: Article }) {
         </div>
       </section>
       <CtaBand seed={a.slug} />
-      <JsonLd data={pageLd({ path: articleHref(a), name: a.h1, description: a.description, type: a.kind === "guide" ? "Article" : a.kind === "hub" || a.kind === "compare" ? "CollectionPage" : "WebPage", speakable: ["h1", ".quick-answer"] })} />
+      <JsonLd data={pageLd({ path: articleHref(a), name: a.h1, description: a.description, type: a.kind === "guide" ? "Article" : a.kind === "hub" ? "CollectionPage" : "WebPage", speakable: ["h1", ".quick-answer"] })} />
     </>
   );
 }

@@ -4,7 +4,7 @@ import { CorePage } from "@/components/CorePage";
 import { pickBank } from "@/lib/faqs";
 import { COUNTRIES } from "@/lib/countries";
 
-export const metadata = { title: seoTitle("Sources — Official Portals Behind Our Visa Data | VisaConsultants.pk"), description: seoDescription("The official government portals, embassy pages and references used to build VisaConsultants.pk's country visa data for Pakistani passport holders."), alternates: { canonical: "/sources" },
+export const metadata = { title: seoTitle("Sources — Official Portals Behind Our Visa Data | VisaConsultancy.pk"), description: seoDescription("The official government portals, embassy pages and references used to build VisaConsultancy.pk's country visa data for Pakistani passport holders."), alternates: { canonical: "/sources" },
   openGraph: ogFor("/sources"),
   twitter: twFor(), };
 

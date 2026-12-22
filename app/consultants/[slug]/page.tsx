@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!hit) return {};
   const { c, kind } = hit;
   const n = c.name.replace(/ \(.*\)/, "");
-  const title = seoTitle(consultantTitles(c, kind).raw, "VisaConsultants.pk", "Visa Consultants");
+  const title = seoTitle(consultantTitles(c, kind).raw, "VisaConsultancy.pk", "Visa Consultants");
   const description = seoDescription(kind === "local"
     ? `${n} visa consultant in Islamabad ${SEO_YEAR}: file preparation, appointments and bookings from Blue Area. Official fee ${feeText(c.fee)}, our fee from ${fmtPKR(pkgFor(c).basic)}.`
     : `Best ${n} visa consultants in Pakistan ${SEO_YEAR}: 8 checks before you pay an agent, red flags, real costs (official fee ${feeText(c.fee)}) and questions to ask.`);

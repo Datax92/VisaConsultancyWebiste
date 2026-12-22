@@ -4,7 +4,7 @@ import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
 import { LEGAL } from "@/lib/legal";
 
-export const metadata = { title: "Disclaimer | VisaConsultants.pk", description: "Important limits on the visa information on VisaConsultants.pk: fees and rules change, embassies decide every visa, and no consultant can guarantee approval.", alternates: { canonical: "/disclaimer" },
+export const metadata = { title: "Disclaimer | VisaConsultancy.pk", description: "Important limits on the visa information on VisaConsultancy.pk: fees and rules change, embassies decide every visa, and no consultant can guarantee approval.", alternates: { canonical: "/disclaimer" },
   openGraph: ogFor("/disclaimer"),
   twitter: twFor(), robots: { index: false, follow: true } };
 

@@ -209,7 +209,7 @@ function Best({ c }: { c: Country }) {
         <p>
           We're a Blue Area, Islamabad consultancy with published prices (from {fmtPKR(pkgFor(c).basic)} for {n}), applications filed in your own name, and no guarantees.
           {isDropbox(c.slug) && <> For {n}, files go through {DROPBOX.company}, an authorised drop box.</>}
-          {" "}Judge us with the same checklist as anyone else. If you're comparing several agencies, our neutral <Link href="/best-visa-consultants-in-pakistan">guide to choosing a visa consultant in Pakistan</Link> covers the wider market.
+          {" "}Ask us anything on the checklist above before you pay.
         </p>
         <p className="mb0">
           <Link href={consultantHref(c, "local")}>{n} visa consultant in Islamabad →</Link> · <Link href={countryHref(c)}>{n} requirements, fees & documents →</Link>

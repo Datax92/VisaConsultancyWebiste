@@ -153,7 +153,7 @@ export function ProfileAssessment({ whatsapp }: { whatsapp: string }) {
   const easier = Object.entries(DEST).filter(([, d]) => total >= d.bar).map(([k]) => k);
   const suggest = DEST[easier[easier.length - 1] ?? "easy"];
   const summary = [
-    `Hi, I did the profile assessment on VisaConsultants.pk${name ? ` (${name})` : ""}.`,
+    `Hi, I did the profile assessment on VisaConsultancy.pk${name ? ` (${name})` : ""}.`,
     `Score: ${total}/100 for ${dest.name}: ${band.t}.`,
     ...cats.map((c) => `${c.name}: ${Math.round(c.pct * 100)}%`),
     ...ALL_QS.map((q) => `${q.label}: ${q.opts.filter((o) => ans[q.id]?.includes(o.v)).map((o) => o.label).join(", ") || "-"}`),
@@ -188,6 +188,9 @@ export function ProfileAssessment({ whatsapp }: { whatsapp: string }) {
       {!done ? (
         <div className="pa-body" key={step}>
           <p className="pa-sub"><Icon name={cur.icon} size={18} /> {cur.sub}</p>
+          {step === 0 && (
+            <p className="pa-skip small">In a hurry? <a href={`${whatsapp}?text=${encodeURIComponent("Hi, I'd like a quick visa profile check.")}`}>Skip the quiz and message a consultant</a>.</p>
+          )}
           {step === 0 && (
             <label className="pa-q">
               <span className="pa-label">Your name <em>(optional, only used in your WhatsApp message)</em></span>

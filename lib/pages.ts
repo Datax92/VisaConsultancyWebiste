@@ -32,7 +32,7 @@ export function articleAnswer(a: { lead: string; sections: Section[] }): string 
   return end(out);
 }
 
-export type Kind = "hub" | "service" | "guide" | "city" | "compare";
+export type Kind = "hub" | "service" | "guide" | "city";
 
 export interface Article {
   slug: string;
@@ -251,7 +251,7 @@ for (const h of HUBS) {
 const SERVICES: Article[] = [
   {
     slug: "air-ticketing", kind: "service", eyebrow: "IATA ticketing",
-    title: "Air Tickets from Pakistan — Cheap International Flights | VisaConsultants.pk",
+    title: "Air Tickets from Pakistan — Cheap International Flights | VisaConsultancy.pk",
     h1: "International air tickets at agency rates",
     description: "Book international flights from Islamabad, Lahore, Karachi and Peshawar with fare checks across airlines, flexible dates and visa-friendly reservations.",
     lead: "We compare fares across PIA, Emirates, Qatar Airways, Turkish, Saudia, flydubai and more — and hold verifiable reservations for your visa file before you pay for a ticket.",
@@ -271,7 +271,7 @@ const SERVICES: Article[] = [
   },
   {
     slug: "hotel-booking", kind: "service", eyebrow: "Stays worldwide",
-    title: "Hotel Booking for Visa & Holidays — Worldwide | VisaConsultants.pk",
+    title: "Hotel Booking for Visa & Holidays — Worldwide | VisaConsultancy.pk",
     h1: "Hotel bookings that work for your visa and your trip",
     description: "Confirmed hotel bookings for visa applications and holidays — flexible, cancellable reservations that match your itinerary.",
     lead: "Visa officers check that hotel dates match your itinerary. We book flexible, cancellable stays so your file is consistent and your money is safe.",
@@ -289,7 +289,7 @@ const SERVICES: Article[] = [
   },
   {
     slug: "travel-insurance", kind: "service", eyebrow: "Medical & trip cover",
-    title: "Travel Insurance from Pakistan — Schengen €30,000 Cover | VisaConsultants.pk",
+    title: "Travel Insurance from Pakistan — Schengen €30,000 Cover | VisaConsultancy.pk",
     h1: "Travel insurance that meets embassy rules",
     description: "Schengen-compliant travel medical insurance (€30,000+) and worldwide cover for Pakistani travellers, issued the same day.",
     lead: "Schengen requires at least €30,000 medical cover. Other countries don't always require it — but hospital bills abroad can ruin a trip.",
@@ -307,7 +307,7 @@ const SERVICES: Article[] = [
   },
   {
     slug: "embassy-appointment-booking", kind: "service", eyebrow: "VFS · TLS · BLS · Embassies",
-    title: "Embassy & VFS Appointment Booking in Pakistan | VisaConsultants.pk",
+    title: "Embassy & VFS Appointment Booking in Pakistan | VisaConsultancy.pk",
     h1: "Embassy and visa-centre appointments, handled",
     description: "We book visa appointments at VFS Global, TLScontact, BLS and embassies in Islamabad, Lahore and Karachi — and prepare you for the day.",
     lead: "Appointment slots are the bottleneck for Schengen, UK and US visas. We monitor slots, book within the rules and prepare your file for the day.",
@@ -344,7 +344,7 @@ const SERVICES: Article[] = [
   },
   {
     slug: "holiday-tour-packages", kind: "service", eyebrow: "Visa + flights + hotels",
-    title: "International Tour Packages from Pakistan 2026 | VisaConsultants.pk",
+    title: "International Tour Packages from Pakistan 2026 | VisaConsultancy.pk",
     h1: "Holiday packages with the visa built in",
     description: "Turkey, Dubai, Malaysia, Thailand, Bali, Baku, Europe and Maldives tour packages from Pakistan — visa, flights, hotels and transfers.",
     lead: "A package where the visa is planned first and the itinerary second — so your bookings always match your file.",
@@ -361,7 +361,7 @@ const SERVICES: Article[] = [
   },
   {
     slug: "document-attestation", kind: "service", eyebrow: "MOFA · HEC · IBCC",
-    title: "Document Attestation in Pakistan — MOFA, HEC, Embassy | VisaConsultants.pk",
+    title: "Document Attestation in Pakistan — MOFA, HEC, Embassy | VisaConsultancy.pk",
     h1: "Document attestation for travel and residence",
     description: "MOFA, HEC, IBCC, notary and embassy attestation for degrees, Nikah nama, birth certificates and FRCs — for visas and overseas use.",
     lead: "Family visas, residence permits and some visit visas need attested documents. We handle the queue at each office.",
@@ -378,7 +378,7 @@ const SERVICES: Article[] = [
   },
   {
     slug: "visa-refusal-review", kind: "service", eyebrow: "Second opinion",
-    title: "Visa Refused? Refusal Letter Review & Re-application | VisaConsultants.pk",
+    title: "Visa Refused? Refusal Letter Review & Re-application | VisaConsultancy.pk",
     h1: "Visa refused? Let's read the letter together",
     description: "Free first look at your visa refusal letter on WhatsApp, then a fixed-price re-application plan that addresses every reason.",
     lead: "A refusal letter tells you exactly what the officer wasn't convinced about. Re-applying without fixing those points usually ends the same way.",
@@ -396,7 +396,7 @@ const SERVICES: Article[] = [
   },
   {
     slug: "dummy-ticket-hotel-reservation", kind: "service", eyebrow: "For visa files",
-    title: "Dummy Ticket & Hotel Reservation for Visa (Verifiable) | VisaConsultants.pk",
+    title: "Dummy Ticket & Hotel Reservation for Visa (Verifiable) | VisaConsultancy.pk",
     h1: "Verifiable flight & hotel reservations for visa files",
     description: "Genuine, verifiable flight reservations and hotel bookings for visa applications — no fake tickets, no full payment before your visa.",
     lead: "Embassies want to see a travel plan, not a paid ticket. A real reservation is enough — and safer.",
@@ -692,7 +692,7 @@ const GUIDES: Article[] = [
       { q: "How do I verify an agency?", a: "Visit the office, check registrations, ask for written prices and receipts, and read long-term reviews." },
     ],
     bank: ["agency", "general"],
-    related: ["best-visa-consultants-in-pakistan", "visa-rejection-reasons"],
+    related: ["visa-rejection-reasons"],
   }),
 ];
 
@@ -785,38 +785,6 @@ const CITIES: Article[] = [
   }),
 ];
 
-// ═════════════════════════════ COMPARE ═════════════════════════════
-export const COMPETITORS = [
-  { name: "AMG Visa", note: "Visa consultancy serving Pakistani travellers." },
-  { name: "RS Travels", note: "Travel and visa agency serving Pakistani travellers." },
-  { name: "KPK Travels", note: "Travel and visa agency serving Pakistani travellers." },
-  { name: "Rehman Travels", note: "Islamabad-based travel group; its website states it has operated since 1995." },
-  { name: "Akhtar Travels", note: "Travel and visa agency serving Pakistani travellers." },
-  { name: "Trips.pk", note: "Online travel portal that publishes visa-fee pages." },
-  { name: "Apricot Tours", note: "Tour operator that publishes visa guides." },
-  { name: "Travel Ustaad", note: "Travel agency that publishes visa price lists." },
-  { name: "Mosafir.pk", note: "Online booking platform with visa listings." },
-];
-
-const COMPARE: Article = {
-  slug: "best-visa-consultants-in-pakistan", kind: "compare", eyebrow: "Choosing an agency",
-  title: "Best Visa Consultants in Pakistan (2026) — How to Compare Agencies",
-  h1: "Choosing a visa consultant in Pakistan: an honest comparison",
-  description: "Compare visa consultants and travel agencies in Pakistan — AMG Visa, RS Travels, KPK Travels, Rehman Travels, Akhtar Travels and others — with a checklist of what to verify.",
-  lead: "Pakistan has many visa agencies. Rather than tell you who's 'best', here's what we publish about ourselves — and the questions to ask any agency, including us.",
-  sections: [
-    { h: "Agencies Pakistani travellers often compare", table: { head: ["Agency", "About"], rows: COMPETITORS.map((c) => [c.name, c.note]) } },
-    { h: "What Visa Consultants publishes", list: ["Fixed service prices for every country, online", "Official fees shown separately, with the date we last checked them", "A physical office in Blue Area, Islamabad", "Links to every official government portal", "No 'guaranteed visa' promises"] },
-    { h: "Questions to ask any agency", table: { head: ["Question", "Why it matters"], rows: [["Is your service fee written down?", "Avoids surprise charges later"], ["Which part is the embassy fee?", "Official fees are fixed and non-refundable"], ["Do you have a physical office?", "Accountability if things go wrong"], ["Will I get a receipt for every payment?", "Your protection if there's a dispute"], ["Do you promise approval?", "A 'yes' is a red flag"], ["Will the application be in my own name and email?", "You must control your own accounts"]] } },
-    { h: "A note on this page", p: ["Agency descriptions above are neutral and based on public information; we don't publish claims about other agencies' prices or results. Please check each agency's own website for its current services."] },
-  ],
-  faqs: [
-    { q: "Which is the best visa consultant in Pakistan?", a: "The best agency for you is transparent about fees, has a real office, gives receipts and never promises guaranteed visas. Compare using the checklist on this page." },
-    { q: "How much do visa consultants charge in Pakistan?", a: "It varies widely by agency and destination. Our own fixed prices are published on our pricing page; ask any agency for theirs in writing." },
-    ...pickBank(["agency", "general"], 20),
-  ],
-  related: ["how-to-avoid-visa-scams-pakistan", "pricing"],
-};
 
 
 // ── Added to mirror a full agency structure: visa-type services, Oceania hub, more guides ──
@@ -825,7 +793,7 @@ const C = (...slugs: string[]) => slugs.map((s) => COUNTRIES.find((c) => c.slug 
 SERVICES.unshift(
   {
     slug: "visit-visa", kind: "service", eyebrow: "Tourist & visit visas",
-    title: "Visit Visa & Tourist Visa Services in Islamabad | VisaConsultants.pk",
+    title: "Visit Visa & Tourist Visa Services in Islamabad | VisaConsultancy.pk",
     h1: "Visit and tourist visa services for Pakistani passport holders",
     description: "Visit visa help from our Blue Area, Islamabad office: country checklists, bank-statement review, cover letters, verifiable bookings and appointment booking. Fixed prices.",
     lead: "A visit visa is judged on three things: a believable reason to travel, the money to pay for it, and reasons to come home. Our job is to make all three obvious on paper.",
@@ -843,7 +811,7 @@ SERVICES.unshift(
   },
   {
     slug: "family-visit-visa", kind: "service", eyebrow: "Visiting relatives",
-    title: "Family Visit Visa from Pakistan — Invitation & Sponsor Help | VisaConsultants.pk",
+    title: "Family Visit Visa from Pakistan — Invitation & Sponsor Help | VisaConsultancy.pk",
     h1: "Family visit visas: visiting children, parents and relatives abroad",
     description: "Visiting family in the UK, Gulf, Europe, USA or Canada from Pakistan: invitation letters, sponsor documents, proof of relationship and what officers check.",
     lead: "Visiting a son in Dubai or a daughter in Manchester is one of the most common reasons Pakistanis travel. These files succeed when the host's paperwork is as strong as yours.",
@@ -861,7 +829,7 @@ SERVICES.unshift(
   },
   {
     slug: "business-visa", kind: "service", eyebrow: "Meetings, fairs & trade",
-    title: "Business Visa from Pakistan — Invitation Letters & Trade Fairs | VisaConsultants.pk",
+    title: "Business Visa from Pakistan — Invitation Letters & Trade Fairs | VisaConsultancy.pk",
     h1: "Business visas for Pakistani traders, exporters and professionals",
     description: "Short business visas from Pakistan for meetings, trade fairs and client visits: invitation letters, company documents, chamber letters and tax records.",
     lead: "Business visas are usually easier than tourist visas when the paperwork is right — because a foreign company is vouching for you. We make sure both companies' documents tell the same story.",
@@ -879,7 +847,7 @@ SERVICES.unshift(
 
 HUBS.push({
   slug: "oceania-visa-from-pakistan", kind: "hub", eyebrow: "Australia · New Zealand · Pacific islands",
-  title: "Australia, New Zealand & Pacific Visa from Pakistan (2026) | VisaConsultants.pk",
+  title: "Australia, New Zealand & Pacific Visa from Pakistan (2026) | VisaConsultancy.pk",
   h1: "Australia, New Zealand and Pacific island visas from Pakistan",
   description: "Australia subclass 600, New Zealand visitor visas and Pacific islands (Fiji, Vanuatu, Samoa, Palau, Micronesia) for Pakistani passport holders: fees, routes and tips.",
   lead: "Oceania splits into two very different groups: Australia and New Zealand, which run strict online visitor visas, and the Pacific islands, several of which let Pakistanis in on arrival — if you can find a legal route there.",
@@ -1070,7 +1038,7 @@ GUIDES.push(
 );
 
 GUIDES.push(...EU_GUIDES);
-export const ARTICLES: Article[] = [...HUBS, ...SERVICES, ...GUIDES, ...CITIES, COMPARE];
+export const ARTICLES: Article[] = [...HUBS, ...SERVICES, ...GUIDES, ...CITIES];
 
 // ── FAQ refill: keep each page's own questions, then top up from the bank
 //    using topics that match the page subject, rotated per page so no two

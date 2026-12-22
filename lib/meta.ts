@@ -10,8 +10,8 @@ export const articlesOf = (...kinds: Kind[]) => ARTICLES.filter((a) => kinds.inc
 export function articleMeta(a: Article | undefined): Metadata {
   if (!a) return {};
   const path = articleHref(a);
-  const KIND_TAIL: Record<Kind, string> = { hub: "Full Guide", service: "Our Service", guide: "Step-by-Step Guide", city: "Fees & Contact", compare: "Compared" };
-  const title = seoTitle(a.title, KIND_TAIL[a.kind], "VisaConsultants.pk");
+  const KIND_TAIL: Record<Kind, string> = { hub: "Full Guide", service: "Our Service", guide: "Step-by-Step Guide", city: "Fees & Contact" };
+  const title = seoTitle(a.title, KIND_TAIL[a.kind], "VisaConsultancy.pk");
   const description = seoDescription(a.description);
   return { title, description, alternates: { canonical: path }, openGraph: ogFor(path, title, description), twitter: twFor(title, description) };
 }
