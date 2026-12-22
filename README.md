@@ -22,7 +22,7 @@ and core pages. Each country page has 24–30 FAQs.
 
 ## Before launch (REVIEW)
 1. Domain visaconsultancy.pk and email info@visaconsultancy.pk are confirmed — make sure the mailbox is set up.
-2. `NETWORK` domains — confirm osconsultants.pk, ostravels.com, ostravels.pk.
+2. `NETWORK` domains — confirm osconsultants.pk, ostravels.com, ostravel.pk, bookmyflight.pk.
 3. `PACKAGES` prices — the current figures are suggested starting prices.
 4. Official fees in `lib/countries.ts` — approximate, last checked December 2026; re-check monthly.
 5. Have `lib/legal.ts` reviewed by your legal adviser.

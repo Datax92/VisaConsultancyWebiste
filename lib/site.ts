@@ -47,7 +47,7 @@ export const SITE = {
 /** O.S Travels & Tours (sister company) is an authorised visa drop box for these embassies. Confirmed by the owner, Dec 2026. */
 export const DROPBOX = {
   company: "O.S Travels & Tours",
-  url: "https://ostravels.pk",
+  url: "https://www.ostravel.pk/",
   countries: ["malaysia", "indonesia", "vietnam", "singapore"],
 };
 export const isDropbox = (slug: string) => DROPBOX.countries.includes(slug);
@@ -66,10 +66,16 @@ export const NETWORK = [
     blurb: "Air tickets, hotel bookings and holiday packages for travellers worldwide.",
   },
   {
-    name: "OS Travels Pakistan",
-    url: "https://ostravels.pk",
-    label: "ostravels.pk",
+    name: "OS Travel Pakistan",
+    url: "https://www.ostravel.pk/",
+    label: "ostravel.pk",
     blurb: "Domestic and international ticketing, Umrah packages and tours for Pakistan.",
+  },
+  {
+    name: "Book My Flight",
+    url: "https://bookmyflight.pk/",
+    label: "bookmyflight.pk",
+    blurb: "Search and book domestic and international flights online.",
   },
 ];
 

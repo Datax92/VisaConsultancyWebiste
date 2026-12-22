@@ -729,7 +729,8 @@ footer.ft::before { content: ""; position: absolute; left: 0; right: 0; top: 0; 
 .ft-all { color: var(--teal) !important; font-weight: 600; }
 
 .ft-network { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: start; }
-.ft-network > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ft-network > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1200px) and (min-width: 0px) { .ft-network > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ft-network a { display: grid; gap: 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--ink); transition: border-color var(--motion-fast), background var(--motion-fast); }
 .ft-network a:hover { text-decoration: none; border-color: rgba(79,140,255,.5); background: rgba(79,140,255,.08); }
 .ft-network b { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; }
