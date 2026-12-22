@@ -5,7 +5,7 @@ import { countryHref, articleHref } from "@/lib/routes";
 import { COUNTRIES, pageSlug, REGION_LABEL, Region } from "@/lib/countries";
 import { HUBS, GUIDES, SERVICES } from "@/lib/pages";
 import { pickBank, QA } from "@/lib/faqs";
-import { SITE, PACKAGES, fmtPKR, DROPBOX } from "@/lib/site";
+import { SITE, PACKAGES, fmtPKR, DROPBOX, dropboxList } from "@/lib/site";
 import { CountryCard, FaqList, CtaBand, JsonLd } from "@/components/ui";
 import { HeroVisual } from "@/components/HeroVisual";
 import { QuickEnquiry } from "@/components/QuickEnquiry";
@@ -17,7 +17,7 @@ const shortTitle = (t: string) => t.replace(/\s*[:—(].*$/, "").replace(/ for P
 
 export const metadata = {
   title: seoTitle("Best Visa Agents in Pakistan for Europe, Schengen & Asia — Fees & Documents | VisaConsultancy.pk"),
-  description: seoDescription("Visa agents in Islamabad for Europe, Schengen and Asia: France, Italy, Germany, Spain, the UK, Malaysia, Thailand, Singapore and more. Authorised drop box for Malaysia, Indonesia, Vietnam and Singapore. Fixed prices, WhatsApp support."),
+  description: seoDescription("Visa agents in Islamabad for Europe, Schengen and Asia: France, Italy, Germany, Spain, the UK, Malaysia, Thailand, Singapore and more. Authorised drop box for Malaysia, Thailand, Indonesia, Vietnam and Singapore. Fixed prices, WhatsApp support."),
   alternates: { canonical: "/" },
   openGraph: ogFor("/"),
   twitter: twFor(),
@@ -176,7 +176,7 @@ export default function Home() {
               <span className="db-seal" aria-hidden="true">✓</span>
               <div>
                 <span className="eyebrow" style={{ marginBottom: 4 }}>Authorised drop box</span>
-                <h2 className="mt0" style={{ margin: 0 }}>Malaysia, Indonesia, Vietnam &amp; Singapore visas through an authorised channel</h2>
+                <h2 className="mt0" style={{ margin: 0 }}>{dropboxList("&")} visas through an authorised channel</h2>
                 <p className="muted mb0">Our sister company <a href={DROPBOX.url} target="_blank" rel="noopener">{DROPBOX.company}</a> is an authorised visa drop box for these destinations, so your file goes straight into the official channel.</p>
               </div>
             </div>

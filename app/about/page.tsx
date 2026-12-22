@@ -1,6 +1,6 @@
 import { seoTitle, seoDescription, ogFor, twFor } from "@/lib/seo";
 import Link from "next/link";
-import { SITE, NETWORK, DROPBOX } from "@/lib/site";
+import { SITE, NETWORK, DROPBOX, dropboxList } from "@/lib/site";
 import { COUNTRIES } from "@/lib/countries";
 import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
@@ -35,7 +35,7 @@ export default function About() {
       </div>
       <div className="block glass">
         <h2 className="mt0">Our network</h2>
-        <p><b>Authorised drop box:</b> our sister company <a href={DROPBOX.url} target="_blank" rel="noopener">{DROPBOX.company}</a> is an authorised visa drop box for Malaysia, Indonesia, Vietnam and Singapore. Applications for these countries go through that authorised channel.</p>
+        <p><b>Authorised drop box:</b> our sister company <a href={DROPBOX.url} target="_blank" rel="noopener">{DROPBOX.company}</a> is an authorised visa drop box for {dropboxList()}. Applications for these countries go through that authorised channel.</p>
         {NETWORK.map((n) => <p key={n.url}><a href={n.url} target="_blank" rel="noopener"><b>{n.name}</b> ({n.label})</a> — {n.blurb}</p>)}
       </div>
       <div className="block glass">

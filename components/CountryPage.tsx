@@ -232,7 +232,7 @@ export function CountryPage({ c }: { c: Country }) {
               <span className="db-seal" aria-hidden="true">✓</span>
               <div>
                 <b>Authorised drop box for {c.name} visas</b>
-                <span>Applications are lodged through our sister company <a href={DROPBOX.url} target="_blank" rel="noopener">{DROPBOX.company}</a>, an authorised visa drop box for {c.name}. No sub-agents and no middlemen between your file and the embassy channel.</span>
+                <span>Applications are lodged through our sister company <a href={DROPBOX.url} target="_blank" rel="noopener">{DROPBOX.company}</a>, an authorised visa drop box for {c.name}. No sub-agents and no middlemen between your file and the embassy channel.{DROPBOX.proof[c.slug] && <> <a href={DROPBOX.proof[c.slug].url} target="_blank" rel="noopener">See the {DROPBOX.proof[c.slug].label} list of authorised agents ↗</a></>}</span>
               </div>
             </div>
           )}

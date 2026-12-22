@@ -44,13 +44,25 @@ export const SITE = {
 
 // Our other websites — linked from every page footer and the /our-websites page.
 // REVIEW: confirm each domain is live and spelled correctly.
-/** O.S Travels & Tours (sister company) is an authorised visa drop box for these embassies. Confirmed by the owner, Dec 2026. */
+/** O.S Travels & Tours (sister company) is an authorised visa drop box for these embassies. Confirmed by the owner, Dec 2026.
+ *  Thailand: listed as "O.S. Travel and Tours" on the Royal Thai Embassy Islamabad's list of visa processing
+ *  companies (12 Oct 2023 – 11 Oct 2025). REVIEW: update `proof` when the embassy publishes a newer list. */
 export const DROPBOX = {
   company: "O.S Travels & Tours",
   url: "https://www.ostravel.pk/",
-  countries: ["malaysia", "indonesia", "vietnam", "singapore"],
+  countries: ["malaysia", "thailand", "indonesia", "vietnam", "singapore"],
+  names: { malaysia: "Malaysia", thailand: "Thailand", indonesia: "Indonesia", vietnam: "Vietnam", singapore: "Singapore" } as Record<string, string>,
+  /** Official pages that list the company, shown as a "verify" link on that country's page. */
+  proof: {
+    thailand: { label: "Royal Thai Embassy, Islamabad", url: "https://islamabad.thaiembassy.org/en/page/96399-authorized-visa-drop-box-agents?menu=5d7615e015e39c4934002f92" },
+  } as Record<string, { label: string; url: string }>,
 };
 export const isDropbox = (slug: string) => DROPBOX.countries.includes(slug);
+/** "Malaysia, Thailand, Indonesia, Vietnam and Singapore" */
+export const dropboxList = (and = "and") => {
+  const n = DROPBOX.countries.map((c) => DROPBOX.names[c] ?? c);
+  return n.length > 1 ? `${n.slice(0, -1).join(", ")} ${and} ${n[n.length - 1]}` : n.join("");
+};
 
 export const NETWORK = [
   {

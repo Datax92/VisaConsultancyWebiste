@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, DROPBOX, dropboxList } from "@/lib/site";
 import { GBP_RATING } from "@/lib/reviews";
 import { COUNTRIES } from "@/lib/countries";
 import { B2B_CITIES, B2B_SERVICES, B2B_LIMITS, SINCE, YEARS, b2bHref, embassyLine, type B2BCity } from "@/lib/b2b";
@@ -16,7 +16,7 @@ function TrackRecord() {
     <div className="b2b-proof">
       <div><b>Since {SINCE}</b><span>{YEARS}+ years in Islamabad</span></div>
       {GBP_RATING && <div><b>{GBP_RATING.rating}★ Google</b><span>{GBP_RATING.count} reviews</span></div>}
-      <div><b>Authorised</b><span>drop box for 4 countries</span></div>
+      <div><b>Authorised</b><span>drop box for {DROPBOX.countries.length} countries</span></div>
       <div><b>{COUNTRIES.length}</b><span>destinations covered</span></div>
     </div>
   );
@@ -27,8 +27,8 @@ export function B2BPage({ city, faqs, path, title, description }: { city?: B2BCi
   const others = B2B_CITIES.filter((c) => c.slug !== city?.slug);
   const provinces = [...new Set(B2B_CITIES.map((c) => c.province))];
   const answer = city
-    ? `${embassyLine(city)} Visa Consultancy is ${city.name} agents' partner in Islamabad: we submit and collect files at embassies, run our authorised drop box for Malaysia, Indonesia, Vietnam and Singapore, and handle attestations. Net agent rates are shared after registration; working since ${SINCE}.`
-    : `Visa Consultancy is a B2B visa partner in Islamabad for travel agencies across Pakistan. We submit and collect files at embassies, run an authorised drop box for Malaysia, Indonesia, Vietnam and Singapore, book appointments and review files. Net agent rates are shared privately after registration; we have worked since ${SINCE}.`;
+    ? `${embassyLine(city)} Visa Consultancy is ${city.name} agents' partner in Islamabad: we submit and collect files at embassies, run our authorised drop box for ${dropboxList()}, and handle attestations. Net agent rates are shared after registration; working since ${SINCE}.`
+    : `Visa Consultancy is a B2B visa partner in Islamabad for travel agencies across Pakistan. We submit and collect files at embassies, run an authorised drop box for ${dropboxList()}, book appointments and review files. Net agent rates are shared privately after registration; we have worked since ${SINCE}.`;
 
   return (
     <CorePage

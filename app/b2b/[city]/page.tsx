@@ -9,7 +9,7 @@ export function generateStaticParams() { return B2B_CITIES.map((c) => ({ city: c
 const meta = (slug: string) => {
   const c = b2bCity(slug)!;
   const title = `B2B Visa Services for Travel Agents in ${c.name} | 2026-27`;
-  const description = seoDescription(`${c.name} travel agents: your Islamabad B2B visa partner since ${SINCE}. Embassy submissions, drop box for Malaysia & Indonesia, attestation and file checks. Net agent rates.`);
+  const description = seoDescription(`${c.name} travel agents: your Islamabad B2B visa partner since ${SINCE}. Embassy submissions, drop box for Malaysia, Thailand & Indonesia, attestation and file checks. Net agent rates.`);
   return { c, title, description, path: `/b2b/${c.slug}` };
 };
 
