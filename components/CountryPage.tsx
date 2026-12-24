@@ -6,6 +6,7 @@ import { countryFaqs, hash } from "@/lib/faqs";
 import { SITE, fmtPKR, DROPBOX, isDropbox } from "@/lib/site";
 import { Crumbs, FaqList, CountryCard, Prices, CtaBand, ContactCard, NetworkCard, JsonLd, flagUrl } from "./ui";
 import { CostCalculator } from "./client";
+import { PAIR_CODES, pairHref, CURRENCY_NAMES } from "@/lib/currency";
 import { pageLd } from "@/lib/schema";
 import { schengenRatio, SCHENGEN_SOURCE } from "@/lib/europe";
 import { usUkSchengen, validityStay, beforeYouFly, serpFaqs, ARRIVAL_CARD } from "@/lib/serp";
@@ -381,6 +382,9 @@ export function CountryPage({ c }: { c: Country }) {
                   </tbody>
                 </table>
               </div>
+              {c.fee && (PAIR_CODES as readonly string[]).includes(c.fee.cur) && (
+                <p className="small mb0" style={{ marginTop: 10 }}>Convert the fee at today's rate: <Link href={pairHref(c.fee.cur)}>{c.fee.cur} to PKR ({CURRENCY_NAMES[c.fee.cur]}) converter</Link>.</p>
+              )}
             </div>
 
             <FeesByAge c={c} />

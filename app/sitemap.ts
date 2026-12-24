@@ -10,7 +10,7 @@ import { PAIR_CODES, pairHref } from "@/lib/currency";
 
 export const dynamic = "force-static";
 
-const CORE = ["", "countries", "pricing", "about", "contact", "faq", "our-websites", "services", "blog", "locations", "tools", "tools/visa-checker", "tools/profile-assessment", "tools/rejection-assessment", "tools/schengen-calculator", "tools/visa-cost-calculator", "tools/bank-balance-calculator", "tools/document-checklist", "tools/visa-timeline-planner", "tools/currency-converter", "passport-index", "official-links", "visa-trends-report", "editorial-policy", "sources", "consultants", "requirements", "visit-us", "b2b"];
+const CORE = ["", "countries", "pricing", "about", "contact", "faq", "our-websites", "services", "blog", "locations", "tools", "tools/visa-checker", "tools/profile-assessment", "tools/rejection-assessment", "tools/schengen-calculator", "tools/visa-cost-calculator", "tools/bank-balance-calculator", "tools/document-checklist", "tools/visa-timeline-planner", "tools/currency-converter", "passport-index", "official-links", "visa-trends-report", "editorial-policy", "sources", "consultants", "requirements", "visit-us", "b2b", "privacy-policy", "terms-and-conditions", "disclaimer"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-19");

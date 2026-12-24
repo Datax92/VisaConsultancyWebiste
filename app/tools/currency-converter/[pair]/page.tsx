@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ pair: string 
   const fees = feesIn(code).sort((a, b) => (b.fee!.amount - a.fee!.amount) || a.name.localeCompare(b.name));
   const users = countriesUsing(code);
   const typical = fees.length ? String(fees.map((c) => c.fee!.amount).sort((a, b) => a - b)[Math.floor(fees.length / 2)]) : "100";
-  const others = PAIR_CODES.filter((c) => c !== code).slice(0, 8);
+  const others = PAIR_CODES.filter((c) => c !== code);
   const answer = `1 ${code} is about PKR ${num(r)} and PKR 1,000 is about ${code} ${num(1000 / r)} at our December 2026 check; the converter loads the latest daily rate. ${fees.length ? `${fees.length} ${fees.length > 1 ? "countries charge" : "country charges"} Pakistani visa applicants in ${code}. ` : ""}${users.length ? `${users.map(plainName).slice(0, 3).join(", ")}${users.length > 3 ? " and others" : ""} ${users.length > 1 ? "use" : "uses"} the ${name}.` : ""}`;
 
   const faqs: QA[] = [

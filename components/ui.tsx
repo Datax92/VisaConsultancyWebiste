@@ -41,7 +41,7 @@ const SOCIAL: [string, string, string][] = [["facebook", "Facebook", SITE.social
 export function Header() {
   const hubsBy = (slugs: string[]) => slugs.map((s) => HUBS.find((h) => h.slug === s)).filter(Boolean) as typeof HUBS;
   const regionHubs = hubsBy(["schengen-visa-from-pakistan", "gulf-visit-visa-from-pakistan", "uk-and-non-schengen-europe-visa", "middle-east-visa-from-pakistan", "asia-visa-from-pakistan", "central-asia-visa-from-pakistan", "africa-visa-from-pakistan", "americas-visa-from-pakistan", "oceania-visa-from-pakistan"]);
-  const typeHubs = hubsBy(["e-visa-countries-for-pakistani", "visa-on-arrival-countries-for-pakistani", "visa-free-countries-for-pakistani-passport", "easiest-visa-countries-for-pakistani", "cheapest-countries-to-visit-from-pakistan", "countries-visa-free-with-us-uk-schengen-visa"]);
+  const typeHubs = hubsBy(["e-visa-countries-for-pakistani", "visa-on-arrival-countries-for-pakistani", "visa-free-countries-for-pakistani-passport", "easiest-visa-countries-for-pakistani", "cheapest-countries-to-visit-from-pakistan", "honeymoon-destinations-from-pakistan", "countries-visa-free-with-us-uk-schengen-visa"]);
   const short = (t: string) => t.replace(/ (from|for) Pakistan.*$/i, "").replace(/ —.*$/, "").replace(/:.*$/, "");
   return (
     <>
