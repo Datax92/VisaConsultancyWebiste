@@ -5,12 +5,13 @@ import { countryHref, articleHref } from "@/lib/routes";
 import { COUNTRIES, pageSlug, REGION_LABEL, Region } from "@/lib/countries";
 import { HUBS, GUIDES, SERVICES } from "@/lib/pages";
 import { pickBank, QA } from "@/lib/faqs";
-import { SITE, PACKAGES, fmtPKR, DROPBOX, dropboxList } from "@/lib/site";
+import { SITE, DROPBOX, dropboxList } from "@/lib/site";
 import { CountryCard, FaqList, CtaBand, JsonLd } from "@/components/ui";
 import { HeroVisual } from "@/components/HeroVisual";
 import { QuickEnquiry } from "@/components/QuickEnquiry";
 import { SCHENGEN_PK_2025, SCHENGEN_PK_TOTAL } from "@/lib/europe";
 import { Icon } from "@/components/Icon";
+import { priceFor, priceText, priceNote } from "@/lib/prices";
 
 /** Trim long H1s to the topic so every card row reads at the same length. */
 const shortTitle = (t: string) => t.replace(/\s*[:—(].*$/, "").replace(/ for Pakistani.*$/i, "").trim();
@@ -27,7 +28,7 @@ export const metadata = {
 const homeFaqs: QA[] = [
   { q: "Which Schengen country is easiest for Pakistanis?", a: `By the EU's own 2025 figures for consulates in Pakistan, Germany refused ${SCHENGEN_PK_2025.germany.refusal}% of applications against an average of ${SCHENGEN_PK_TOTAL.refusal}%. But you must apply to the country where you spend the most nights, so the right file matters more than the "easiest" embassy.` },
   { q: "Which countries can Pakistanis visit most easily?", a: "Countries with online visas or arrival visas — Azerbaijan, Malaysia, Sri Lanka, Uzbekistan, the Maldives, Nepal and Qatar — are the simplest. See our easiest-visa list." },
-  { q: "How much does Visa Consultancy charge?", a: `Our service starts at ${fmtPKR(PACKAGES.A.basic)} for eVisa countries and goes up to ${fmtPKR(PACKAGES.D.premium)} for a full USA/Canada/Australia premium file. Official fees are always separate.` },
+  { q: "How much does Visa Consultancy charge?", a: `One fixed price per country, with no packages. Visa prices include the embassy fee and our processing fee: Thailand ${priceText(priceFor({ slug: "thailand", tier: "A" }))}, Malaysia ${priceText(priceFor({ slug: "malaysia", tier: "A" }))}, Vietnam ${priceText(priceFor({ slug: "vietnam", tier: "A" }))}. Schengen, UK, USA and Canada files are file-processing prices, and the embassy fee is paid separately. Every country page shows its price.` },
   { q: "Are your official fees accurate?", a: `They're checked regularly (last: ${SITE.feesCheckedOn}) but embassies change them without notice. Every country page links the official portal so you can confirm.` },
   { q: "Where is your office?", a: `${SITE.address.street}, ${SITE.address.city}. We also serve clients across Pakistan on WhatsApp.` },
   ...pickBank(["general", "agency", "money", "travel"], 22),
@@ -92,7 +93,7 @@ export default function Home() {
             <div className="feat-row">
               <div className="feat glass"><span className="fi"><Icon name="users" /></span><span><b>One consultant, start to finish</b><small>The same person checks, files and follows up</small></span></div>
               <div className="feat glass"><span className="fi"><Icon name="shield" /></span><span><b>Verifiable bookings</b><small>Real, cancellable flight and hotel reservations</small></span></div>
-              <div className="feat glass"><span className="fi"><Icon name="briefcase" /></span><span><b>Fixed, published prices</b><small>From {fmtPKR(PACKAGES.A.basic)} · official fees shown separately</small></span></div>
+              <div className="feat glass"><span className="fi"><Icon name="briefcase" /></span><span><b>Fixed, published prices</b><small>One price per country · embassy fee included for most visas</small></span></div>
             </div>
           </div>
           <div className="hero-art">
@@ -229,15 +230,15 @@ export default function Home() {
       <section>
         <div className="wrap">
           <h2>Transparent pricing</h2>
-          <p className="muted">Our fee is fixed and published. The official embassy fee is shown separately on every country page.</p>
+          <p className="muted">One fixed price per country, with no packages. For most visa countries the price already includes the embassy fee and our processing fee.</p>
           <div className="grid g4">
-            {Object.entries(PACKAGES).map(([k, p]) => (
-              <div key={k} className="glass card eq-card">
-                <span className="tag" style={{ alignSelf: "flex-start" }}>{p.label}</span>
-                <h3 style={{ marginTop: 10 }}>from {fmtPKR(p.basic)}</h3>
-                <p className="small mb0">{p.note}. Standard {fmtPKR(p.standard)} · Premium {fmtPKR(p.premium)}.</p>
-              </div>
-            ))}
+            {["thailand", "malaysia", "singapore", "vietnam", "indonesia", "azerbaijan", "united-kingdom", "germany"].map((s) => COUNTRIES.find((c) => c.slug === s)!).map((c) => { const p = priceFor(c); return (
+              <Link key={c.slug} href={countryHref(c)} className="glass card eq-card">
+                <span className="tag" style={{ alignSelf: "flex-start" }}>{c.name}</span>
+                <h3 style={{ marginTop: 10 }}>{priceText(p)}</h3>
+                <p className="small mb0">{priceNote(p)}.</p>
+              </Link>
+            ); })}
           </div>
           <p style={{ marginTop: 14 }}><Link href="/pricing">See full pricing →</Link></p>
         </div>

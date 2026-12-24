@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { pkgFor, priceNote, type Pkg } from "@/lib/prices";
+import { priceFor, priceText, priceKind, includesOfficial } from "@/lib/prices";
 import type { Country } from "@/lib/countries";
 import { ROUTE_LABEL, feeText, feePKR, COUNTRIES, lcFirst } from "@/lib/countries";
 import { countryHref } from "@/lib/routes";
-import { SITE, PACKAGES, fmtPKR, DROPBOX, isDropbox } from "@/lib/site";
+import { SITE, fmtPKR, DROPBOX, isDropbox } from "@/lib/site";
 import { pickBank, an, type QA } from "@/lib/faqs";
 import { ConsultantKind, consultantHref, localFaqs, bestFaqs, CONSULTANT_COUNTRIES } from "@/lib/consultants";
 import { Crumbs, FaqList, CtaBand, ContactCard, NetworkCard, JsonLd, flagUrl } from "./ui";
@@ -29,7 +29,7 @@ function QuickFacts({ c }: { c: Country }) {
       <div><small>Visa route</small><b>{ROUTE_LABEL[c.route]}</b></div>
       <div><small>Official fee</small><b>{feeText(c.fee)}{pkr ? ` ≈ ${fmtPKR(pkr)}` : ""}</b></div>
       <div><small>Processing</small><b>{c.processing}</b></div>
-      <div><small>Our fee from</small><b>{fmtPKR(pkgFor(c).basic)}</b></div>
+      <div><small>{priceKind(priceFor(c))}</small><b>{priceText(priceFor(c))}</b></div>
     </div>
   );
 }
@@ -56,7 +56,7 @@ function TripFacts({ c, title }: { c: Country; title: string }) {
 
 function Local({ c }: { c: Country }) {
   const n = c.name;
-  const p = pkgFor(c);
+  const p = priceFor(c);
   const services = [
     `${n} visa form filled in your own name and email`,
     online(c) ? `Online filing on ${new URL(c.portal).hostname}, with you on a video call if you prefer` : `Appointment booking at ${lcFirst(c.applyAt)}`,
@@ -104,12 +104,11 @@ function Local({ c }: { c: Country }) {
       <div className="block glass">
         <h2 className="mt0">{n} visa consultancy fees in Islamabad</h2>
         <div className="tbl-wrap"><table className="tbl">
-          <thead><tr><th>Package</th><th>Our fee</th><th>Best for</th></tr></thead>
+          <thead><tr><th>Item</th><th>Price</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td>Basic</td><td>{fmtPKR(p.basic)}</td><td>You have your documents; we check and file</td></tr>
-            <tr><td>Standard</td><td>{fmtPKR(p.standard)}</td><td>Full file: form, cover letter, bookings{online(c) ? "" : ", appointment"}</td></tr>
-            <tr><td>Premium</td><td>{fmtPKR(p.premium)}</td><td>Everything, plus priority handling{c.interview ? " and interview coaching" : ""}</td></tr>
-            <tr><td>Official {n} fee</td><td>{feeText(c.fee)}</td><td>Paid to the {n} authorities or visa centre, separately</td></tr>
+            <tr><td><b>{priceKind(p)}</b></td><td><b>{priceText(p)}</b></td><td>{includesOfficial(p) ? `Embassy fee and our processing fee in one price` : `Form, cover letter, bookings${online(c) ? "" : ", appointment"} and file check`}</td></tr>
+            {p.options?.map((o) => <tr key={o.name}><td>{o.name}</td><td>{o.pkr ? fmtPKR(o.pkr) : o.usd ? `USD ${o.usd}` : o.note}</td><td>{includesOfficial(p) ? "All-inclusive" : ""}</td></tr>)}
+            <tr><td>Official {n} fee</td><td>{feeText(c.fee)}</td><td>{includesOfficial(p) ? "Already included in our price" : `Paid to the ${n} authorities or visa centre, separately`}</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -118,7 +117,7 @@ function Local({ c }: { c: Country }) {
         <h2 className="mt0">Why Islamabad applicants choose us for {n}</h2>
         <ul>
           <li><b>A real office:</b> {SITE.address.street}, open {SITE.hours}.</li>
-          <li><b>Published prices:</b> the fee above is the fee you pay; the official {n} fee is shown separately.</li>
+          <li><b>Published prices:</b> the price above is the price you pay{includesOfficial(p) ? `, with the official ${n} fee already included` : `; the official ${n} fee is shown separately`}.</li>
           <li><b>Your account, your name:</b> every form uses your own email, so you keep control.</li>
           <li><b>Honest advice:</b> if your profile is weak for {n} right now, we tell you before you spend money.</li>
         </ul>
@@ -132,7 +131,7 @@ function Best({ c }: { c: Country }) {
   const n = c.name;
   const criteria = [
     ["Physical office you can visit", "Check the address on Google Maps and visit before paying."],
-    ["Published, written fees", `The official ${n} fee (${feeText(c.fee)}) must be shown separately from the service fee.`],
+    ["Published, written fees", `The quote should be in writing and say whether the official ${n} fee (${feeText(c.fee)}) is included.`],
     ["Files in your own name", "The application account should use your email, not the agent's."],
     [`Knows ${n}'s specific rules`, sch(c) ? "Main-destination rule, EUR 30,000 insurance, 90/180 days." : `Route (${ROUTE_LABEL[c.route].toLowerCase()}), processing time (${c.processing.toLowerCase()}) and stay (${c.stay.toLowerCase()}).`],
     ["Verifiable bookings only", "Real reservations with a checkable reference, never edited PDFs."],
@@ -197,7 +196,7 @@ function Best({ c }: { c: Country }) {
           <thead><tr><th></th><th>Apply yourself</th><th>With a consultant</th></tr></thead>
           <tbody>
             <tr><td>Official fee</td><td>{feeText(c.fee)}</td><td>{feeText(c.fee)} (same)</td></tr>
-            <tr><td>Service fee</td><td>None</td><td>From {fmtPKR(pkgFor(c).basic)} with us</td></tr>
+            <tr><td>Service fee</td><td>None</td><td>{priceText(priceFor(c))} with us{includesOfficial(priceFor(c)) ? " (embassy fee included)" : ""}</td></tr>
             <tr><td>Best for</td><td>{online(c) ? "Experienced travellers with simple finances" : "Frequent travellers who know the process"}</td><td>First-time applicants, families, past refusals, business owners</td></tr>
             <tr><td>Main risk</td><td>Inconsistent documents or the wrong visa type</td><td>Choosing an agent who over-promises</td></tr>
           </tbody>
@@ -207,7 +206,7 @@ function Best({ c }: { c: Country }) {
       <div className="block glass">
         <h2 className="mt0">Where Visa Consultancy fits</h2>
         <p>
-          We're a Blue Area, Islamabad consultancy with published prices (from {fmtPKR(pkgFor(c).basic)} for {n}), applications filed in your own name, and no guarantees.
+          We're a Blue Area, Islamabad consultancy with published prices ({priceText(priceFor(c)).replace(/^From/, "from")} for {n}), applications filed in your own name, and no guarantees.
           {isDropbox(c.slug) && <> For {n}, files go through {DROPBOX.company}, an authorised drop box.</>}
           {" "}Ask us anything on the checklist above before you pay.
         </p>
@@ -277,7 +276,7 @@ export function ConsultantPage({ c, kind }: { c: Country; kind: ConsultantKind }
         "@context": "https://schema.org", "@type": "Service",
         name: t.raw, serviceType: `${n} visa consultancy`, areaServed: kind === "local" ? "Islamabad, Rawalpindi" : "Pakistan",
         provider: { "@id": `${SITE.url}/#business` },
-        offers: { "@type": "Offer", priceCurrency: "PKR", price: pkgFor(c).basic, description: `${n} visa service, Basic package` },
+        offers: { "@type": "Offer", priceCurrency: "PKR", price: priceFor(c).pkr, description: `${n} visa, ${priceKind(priceFor(c)).toLowerCase()}` },
       }} />
       <JsonLd data={pageLd({ path: consultantHref(c, kind), name: t.raw, description: lead })} />
     </>

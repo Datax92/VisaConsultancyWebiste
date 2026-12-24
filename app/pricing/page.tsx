@@ -1,47 +1,80 @@
 import { seoTitle, seoDescription, ogFor, twFor } from "@/lib/seo";
 import Link from "next/link";
-import { countryHref, articleHref } from "@/lib/routes";
-import { PACKAGES, PACKAGE_FEATURES, fmtPKR, SITE } from "@/lib/site";
-import { COUNTRIES, pageSlug } from "@/lib/countries";
+import { countryHref } from "@/lib/routes";
+import { PACKAGES, fmtPKR, SITE } from "@/lib/site";
+import { COUNTRIES, type Country } from "@/lib/countries";
 import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
-import { Prices } from "@/components/ui";
+import { priceFor, priceText, INCLUDES, type Price } from "@/lib/prices";
 
 export const metadata = {
-  title: seoTitle("Visa Consultant Fees in Pakistan — Fixed Prices by Country | VisaConsultancy.pk"),
-  description: seoDescription("Our fixed visa service prices for every country, from PKR 4,500 for eVisas to full USA, Canada and Australia files. Official fees shown separately."),
+  title: seoTitle("Visa Prices in Pakistan — One All-Inclusive Price per Country | VisaConsultancy.pk"),
+  description: seoDescription("One fixed visa price per country, embassy fee included: Thailand PKR 18,000, Malaysia PKR 13,000, Vietnam PKR 15,000 and more. No packages, no hidden charges."),
   alternates: { canonical: "/pricing" },
   openGraph: ogFor("/pricing"),
   twitter: twFor(),
 };
 
 const faqs = [
-  { q: "Are official visa fees included in your prices?", a: "No. Official fees are paid to the embassy or portal at cost and shown separately on every country page." },
-  { q: "Why do prices differ by country?", a: "An eVisa takes a fraction of the work of a full Schengen or Canada file with appointments, letters and interview preparation." },
-  { q: "Do children pay the full service fee?", a: "Children usually pay a reduced service fee when travelling with a parent on the same file." },
+  { q: "Is the embassy fee included in your price?", a: "Yes, for visa countries such as Thailand, Malaysia, Vietnam, Singapore, Indonesia, Nepal and Azerbaijan: one price covers the embassy fee and our processing fee. For Schengen, UK, USA, Canada, Australia and New Zealand files, our price is for file processing and the embassy or visa-centre fee is paid separately." },
+  { q: "Do you have Basic, Standard or Premium packages?", a: "No. Each country has one price that covers the full service. Some countries have options, such as urgent processing or a longer stay, and those are listed with their own price." },
+  { q: "Do children pay the same?", a: "It depends on the country. For Malaysia, a visa for a minor costs more than an adult's. We confirm the price for every traveller in writing before you pay." },
   { q: "When do I pay?", a: "50% on starting the file and 50% before submission, with a receipt for each payment." },
   ...pickBank(["money", "agency"], 20, "pricing"),
 ];
 
+type Row = { c: Country; p: Price };
+
+function PriceTable({ rows, allIn }: { rows: Row[]; allIn: boolean }) {
+  return (
+    <div className="tbl-wrap"><table className="tbl">
+      <thead><tr><th>Country</th><th>{allIn ? "All-inclusive price" : "File processing"}</th><th>Options</th><th>Processing</th></tr></thead>
+      <tbody>{rows.map(({ c, p }) => (
+        <tr key={c.slug}>
+          <td><Link href={countryHref(c)}>{c.name}</Link></td>
+          <td><b>{priceText(p)}</b></td>
+          <td className="small">{p.options ? p.options.map((o) => `${o.name}: ${o.pkr ? fmtPKR(o.pkr) : o.usd ? `USD ${o.usd}` : o.note}`).join(" · ") : "—"}</td>
+          <td className="small">{p.detail?.processing ?? "Ask us"}</td>
+        </tr>
+      ))}</tbody>
+    </table></div>
+  );
+}
+
 export default function Pricing() {
+  const rows = COUNTRIES.filter((c) => !c.advisory).map((c) => ({ c, p: priceFor(c) })).sort((a, b) => a.c.name.localeCompare(b.c.name));
+  const allIn = rows.filter((r) => r.p.kind === "all-in");
+  const files = rows.filter((r) => r.p.kind === "file");
+  const other = rows.filter((r) => r.p.kind === "service");
   const tiers = Object.entries(PACKAGES) as [keyof typeof PACKAGES, (typeof PACKAGES)["A"]][];
   return (
-    <CorePage answer={`Our service fee depends on the country: eVisa and arrival-visa countries start low, while Schengen, UK, US, Canada and Australia files cost more because they need full document review and appointments. Every country page shows our exact price and, separately, the official embassy fee, which we pass on at cost with no mark-up.`} crumb="Pricing" eyebrow="Fixed & published" h1="Our prices — written down, before you pay" lead={`Four price bands cover all ${COUNTRIES.length} countries. Official fees are separate, at cost, and listed on each country page.`} faqs={faqs}>
-      {tiers.map(([t, p]) => (
-        <div key={t} className="block glass">
-          <h2 className="mt0">{p.label}</h2>
-          <p>{p.note}. Countries: {COUNTRIES.filter((c) => c.tier === t).map((c, i) => <span key={c.slug}>{i > 0 && ", "}<Link href={countryHref(c)}>{c.name}</Link></span>)}.</p>
-          <Prices tier={t} compact />
-        </div>
-      ))}
+    <CorePage answer={`We charge one fixed price per country, with no Basic, Standard or Premium packages. For visa countries the price includes the embassy fee and our processing fee: Thailand ${priceText(priceFor({ slug: "thailand", tier: "A" }))}, Malaysia ${priceText(priceFor({ slug: "malaysia", tier: "A" }))}, Vietnam ${priceText(priceFor({ slug: "vietnam", tier: "A" }))}. For Schengen, UK, USA and Canada we charge for file processing, and the embassy fee is paid separately.`} crumb="Pricing" eyebrow="Fixed & published" h1="Visa prices: one price per country, embassy fee included" lead="No packages and no hidden charges. The price below is what you pay us, and for visa countries it already includes the embassy fee." faqs={faqs}>
       <div className="block glass">
-        <h2 className="mt0">What each package includes</h2>
-        <div className="tbl-wrap"><table className="tbl"><thead><tr><th>Basic</th><th>Standard</th><th>Premium</th></tr></thead><tbody>
-          {Array.from({ length: Math.max(PACKAGE_FEATURES.basic.length, PACKAGE_FEATURES.standard.length, PACKAGE_FEATURES.premium.length) }).map((_, i) => (
-            <tr key={i}><td>{PACKAGE_FEATURES.basic[i] ?? ""}</td><td>{PACKAGE_FEATURES.standard[i] ?? ""}</td><td>{PACKAGE_FEATURES.premium[i] ?? ""}</td></tr>
-          ))}
-        </tbody></table></div>
-        <p className="small muted" style={{ marginTop: 10 }}>From {fmtPKR(PACKAGES.A.basic)}. Ask on WhatsApp ({SITE.whatsapp}) for a written quote.</p>
+        <h2 className="mt0">All-inclusive visa prices</h2>
+        <p>One payment covers the embassy / visa fee and our processing fee.</p>
+        <PriceTable rows={allIn} allIn />
+        <h3>Every all-inclusive price covers</h3>
+        <ul>{INCLUDES["all-in"].map((f) => <li key={f}>{f}</li>)}</ul>
+      </div>
+
+      <div className="block glass">
+        <h2 className="mt0">Visa file processing: Schengen, UK, USA, Canada, Australia</h2>
+        <p>Our price for preparing and lodging the full file. The embassy or visa-centre fee is paid separately, at cost, and is shown on each country page.</p>
+        <PriceTable rows={files} allIn={false} />
+        <h3>File processing covers</h3>
+        <ul>{INCLUDES.file.map((f) => <li key={f}>{f}</li>)}</ul>
+      </div>
+
+      <div className="block glass">
+        <h2 className="mt0">Other countries</h2>
+        <p>For countries not listed above, our service fee starts at the price below and we send an exact written quote on WhatsApp ({SITE.whatsapp}). The embassy fee is extra.</p>
+        {tiers.map(([t, b]) => {
+          const list = other.filter((r) => r.c.tier === t);
+          if (!list.length) return null;
+          return (
+            <p key={t}><b>{b.label}: from {fmtPKR(b.from)}.</b> {list.map((r, i) => <span key={r.c.slug}>{i > 0 && ", "}<Link href={countryHref(r.c)}>{r.c.name}</Link></span>)}.</p>
+          );
+        })}
       </div>
     </CorePage>
   );

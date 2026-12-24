@@ -2,7 +2,7 @@ import { seoTitle, seoDescription, ogFor, twFor } from "@/lib/seo";
 import Link from "next/link";
 import { CorePage } from "@/components/CorePage";
 import { ProfileAssessment } from "@/components/tools";
-import { liteCountries, packagePrices } from "@/lib/lite";
+import { liteCountries } from "@/lib/lite";
 import { pickBank, QA } from "@/lib/faqs";
 import { SITE } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";

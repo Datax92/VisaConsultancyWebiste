@@ -6,9 +6,8 @@ export type LiteCountry = {
   slug: string; name: string; code: string; href: string; region: string;
   route: string; routeLabel: string; fee: string; feePKR: number; processing: string; stay: string;
   applyAt: string; portal: string; tier: string; advisory: boolean; verify: boolean;
-  price: { basic: number; standard: number; premium: number };
+  price: { pkr: number; from: boolean; allIn: boolean };
 };
-type Prices = Record<string, { basic: number; standard: number; premium: number; label: string }>;
 const pkr = (n: number) => `PKR ${Math.round(n).toLocaleString("en-US")}`;
 const wa = (base: string, text: string) => `${base}?text=${encodeURIComponent(text)}`;
 
@@ -156,33 +155,34 @@ export function SchengenCalculator() {
 }
 
 /* ── 5. Trip & visa cost calculator ─────────── */
-export function VisaCostTool({ list, prices, whatsapp }: { list: LiteCountry[]; prices: Prices; whatsapp: string }) {
+export function VisaCostTool({ list, whatsapp }: { list: LiteCountry[]; whatsapp: string }) {
   const [slug, setSlug] = useState("malaysia");
-  const [pkg, setPkg] = useState<"basic" | "standard" | "premium">("standard");
-  const [adults, setAdults] = useState(1);
-  const [kids, setKids] = useState(0);
+  const [people, setPeople] = useState(1);
   const c = list.find((x) => x.slug === slug);
-  const p = c ? { ...prices[c.tier], ...c.price } : null;
-  const people = adults + kids;
-  const official = c ? c.feePKR * people : 0;
-  const service = p ? p[pkg] * adults + Math.round(p[pkg] * 0.6) * kids : 0;
+  const p = c?.price;
+  const official = c && p && !p.allIn ? c.feePKR * people : 0;
+  const service = p ? p.pkr * people : 0;
   return (
     <div className="tool glass calc">
       <CountrySelect list={list.filter((x) => !x.advisory)} value={slug} onChange={setSlug} />
       <div className="row3">
-        <label>Package<select className="field" value={pkg} onChange={(e) => setPkg(e.target.value as typeof pkg)}><option value="basic">Basic</option><option value="standard">Standard</option><option value="premium">Premium</option></select></label>
-        <label>Adults<input className="field" type="number" min={1} max={12} value={adults} onChange={(e) => setAdults(Math.max(1, +e.target.value || 1))} /></label>
-        <label>Children<input className="field" type="number" min={0} max={12} value={kids} onChange={(e) => setKids(Math.max(0, +e.target.value || 0))} /></label>
+        <label>Travellers<input className="field" type="number" min={1} max={12} value={people} onChange={(e) => setPeople(Math.max(1, +e.target.value || 1))} /></label>
       </div>
       {c && p && (
         <div className="result r-ok">
           <dl className="kv">
-            <dt>Official {c.name} fees ({people} {people > 1 ? "people" : "person"})</dt><dd>{c.feePKR ? `≈ ${pkr(official)}` : c.fee === "Free" ? "Free" : "Confirmed when you apply"}</dd>
-            <dt>Our {pkg} service</dt><dd>{pkr(service)}</dd>
-            <dt>Estimated total</dt><dd><b>{c.feePKR || c.fee === "Free" ? pkr(official + service) : `${pkr(service)} + official fee`}</b></dd>
+            {p.allIn ? <>
+              <dt>Our all-inclusive {c.name} price ({people} {people > 1 ? "people" : "person"})</dt><dd>{p.from ? "from " : ""}{pkr(service)}</dd>
+              <dt>Embassy fee</dt><dd>Included</dd>
+              <dt>Estimated total</dt><dd><b>{pkr(service)}</b></dd>
+            </> : <>
+              <dt>Official {c.name} fees ({people} {people > 1 ? "people" : "person"})</dt><dd>{c.feePKR ? `≈ ${pkr(official)}` : c.fee === "Free" ? "Free" : "Confirmed when you apply"}</dd>
+              <dt>Our fee</dt><dd>{p.from ? "from " : ""}{pkr(service)}</dd>
+              <dt>Estimated total</dt><dd><b>{c.feePKR || c.fee === "Free" ? pkr(official + service) : `${pkr(service)} + official fee`}</b></dd>
+            </>}
           </dl>
-          <p className="small muted">Children are charged at 60% of our adult fee. Official fees use indicative exchange rates.</p>
-          <a className="btn btn-wa" href={wa(whatsapp, `Hi, please confirm a quote: ${c.name}, ${pkg} package, ${adults} adult(s), ${kids} child(ren).`)}>Get an exact quote</a>
+          <p className="small muted">{p.allIn ? "One price per person: embassy fee and our processing fee included." : "Official fees use indicative exchange rates."} Prices for children, longer stays or urgent visas can differ.</p>
+          <a className="btn btn-wa" href={wa(whatsapp, `Hi, please confirm a quote: ${c.name}, ${people} traveller(s).`)}>Get an exact quote</a>
         </div>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { COUNTRIES, Country, feeText } from "./countries";
 import { DROPBOX, dropboxList, fmtPKR } from "./site";
-import { pkgFor } from "./prices";
+import { priceFor, priceText, includesOfficial } from "./prices";
 import { EU_GUIDES } from "./europe";
 import { QA, hubFaqs, pickBank, FAQ_BANK } from "./faqs";
 
@@ -59,7 +59,7 @@ const HUBS: Article[] = [
     slug: "schengen-visa-from-pakistan", kind: "hub", eyebrow: "Europe · 29 countries",
     title: "Schengen Visa from Pakistan 2026 — Fee €90, Documents & Country Guides",
     h1: "Schengen visa from Pakistan: all 29 countries, one guide",
-    description: "Schengen visit visa for Pakistanis: €90 fee, documents, bank balance, insurance and which embassy to apply to. Country-by-country guides and fixed service packages.",
+    description: "Schengen visit visa for Pakistanis: €90 fee, documents, bank balance, insurance and which embassy to apply to. Country-by-country guides and fixed, published prices.",
     lead: "One Schengen visa opens 29 European countries for up to 90 days. The trick is applying to the right country, with a file that tells one consistent story.",
     countries: by((c) => c.region === "schengen"),
     sections: [
@@ -726,8 +726,8 @@ const CITIES: Article[] = [
     h1: "Best visa consultants in Islamabad: Blue Area office, published prices",
     description: `Visa consultants and agents in Blue Area, Islamabad: published PKR fees, walk-ins welcome, authorised drop box for ${DROPBOX.countries.length} countries.`,
     more: [
-      { h: "Our visa consultancy fees in Islamabad", p: ["Our service fee is published and the official embassy fee is always shown separately. These are the starting prices for our most requested destinations:"],
-        table: { head: ["Destination", "Our fee from", "Official fee"], rows: ["malaysia", "thailand", "japan", "germany", "italy", "united-kingdom", "united-states", "canada"].map((s) => COUNTRIES.find((c) => c.slug === s)!).map((c) => [c.name, fmtPKR(pkgFor(c).basic), feeText(c.fee)]) } },
+      { h: "Our visa consultancy fees in Islamabad", p: ["One published price per country, with no packages. For visa countries such as Malaysia and Thailand the price includes the embassy fee; for Schengen, UK, USA and Canada files the embassy fee is paid separately. Our most requested destinations:"],
+        table: { head: ["Destination", "Our price", "Embassy fee"], rows: ["malaysia", "thailand", "japan", "germany", "italy", "united-kingdom", "united-states", "canada"].map((s) => COUNTRIES.find((c) => c.slug === s)!).map((c) => [c.name, priceText(priceFor(c)), includesOfficial(priceFor(c)) ? "Included" : `${feeText(c.fee)}, paid separately`]) } },
       { h: "Authorised drop box in Islamabad", p: [`Through our sister company ${DROPBOX.company} we work as an authorised visa drop box for ${dropboxList()}. We check the file at our Blue Area office before it is lodged. For other countries you submit at the visa centre or embassy yourself, and we book the appointment.`] },
       { h: "How to find us", p: ["We are on Fazal-e-Haq Road in Blue Area, in Aaly Plaza, Block E, Office # 3. Our Visit us page has the map and a button for turn-by-turn directions from wherever you are. Message us on WhatsApp before you leave so a consultant is free when you arrive."] },
       { h: "How to choose the best visa agent in Islamabad", list: ["Visit the office before paying anything", "Ask for the service fee and the embassy fee in writing, separately", "Check that forms are filed in your own name and email", "Read the agency's reviews on Google Maps", "Walk away from anyone who guarantees a visa or offers to arrange a bank statement"] },
@@ -740,7 +740,7 @@ const CITIES: Article[] = [
     faqs: [
       { q: "Where is your Islamabad office?", a: "Office # 3, Aaly Plaza, Fazal-e-Haq Road, Block E, G-6/2 Blue Area, Islamabad." },
       { q: "Can I enter the Diplomatic Enclave myself?", a: "Access is controlled; you'll usually need an appointment letter or use the shuttle service. We'll tell you exactly how for your embassy." },
-      { q: "Do you offer document pickup in Islamabad?", a: "Yes, for Premium clients in Islamabad and Rawalpindi." },
+      { q: "Do you offer document pickup in Islamabad?", a: "Yes, on request in Islamabad and Rawalpindi. Ask on WhatsApp." },
     ],
   }),
   city({
@@ -748,7 +748,7 @@ const CITIES: Article[] = [
     lead: "Rawalpindi residents are served by the Islamabad embassies and visa centres — about 30 minutes from Saddar or Bahria Town to our Blue Area office.",
     centres: [["Islamabad Diplomatic Enclave", "Embassy visa sections and interviews"], ["VFS / TLS / BLS Islamabad", "UK, Canada, France, Spain and others"], ["CVASC Islamabad", "China"]],
     airport: "Islamabad International Airport (ISB) is the closest — around 30 minutes from Rawalpindi's motorway side.",
-    extra: { h: "Pindi-specific tips", list: ["Avoid peak traffic on Murree Road when travelling to appointments", "The metro bus to Islamabad's Blue Area stops near our office", "Pickup available for Premium clients across Rawalpindi Cantt and Bahria Town"] },
+    extra: { h: "Pindi-specific tips", list: ["Avoid peak traffic on Murree Road when travelling to appointments", "The metro bus to Islamabad's Blue Area stops near our office", "Document pickup on request across Rawalpindi Cantt and Bahria Town"] },
     faqs: [
       { q: "Is there a visa centre in Rawalpindi?", a: "Most international visa centres are in Islamabad; Rawalpindi residents use those." },
       { q: "How do I get to your office from Saddar?", a: "Take the Metro Bus to the Blue Area stops; our office is a short walk away." },

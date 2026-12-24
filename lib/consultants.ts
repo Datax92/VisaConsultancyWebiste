@@ -9,8 +9,8 @@
 // programmatic-SEO guidance (publish in batches and watch indexing before expanding).
 // To cover every country, set CONSULTANT_ROLLOUT to "all".
 import { COUNTRIES, Country, ROUTE_LABEL, feeText, feePKR, lcFirst } from "./countries";
-import { pkgFor, priceNote } from "./prices";
-import { PACKAGES, SITE, fmtPKR, isDropbox, DROPBOX } from "./site";
+import { priceFor, priceText, includesOfficial } from "./prices";
+import { SITE, fmtPKR, isDropbox, DROPBOX } from "./site";
 import { an, type QA } from "./faqs";
 import { schengenRatio, SCHENGEN_PK_TOTAL } from "./europe";
 
@@ -73,7 +73,7 @@ export function searchFaqs(c: Country): QA[] {
     },
     {
       q: `What is the ${n} ${visaWord(c)} price from Pakistan?`,
-      a: `The official fee is ${feeLine(c)}. Our service fee is fixed: ${fmtPKR(pkgFor(c).basic)} (Basic), ${fmtPKR(pkgFor(c).standard)} (Standard) or ${fmtPKR(pkgFor(c).premium)} (Premium).${c.feeExtra ? ` ${c.feeExtra}` : ""}`,
+      a: `The official fee is ${feeLine(c)}. ${includesOfficial(priceFor(c)) ? `Our all-inclusive price is ${priceText(priceFor(c)).replace(/^From/, "from")}, with the embassy fee already in it.` : `Our fee is fixed: ${priceText(priceFor(c)).replace(/^From/, "from")}, plus the official fee.`}${c.feeExtra ? ` ${c.feeExtra}` : ""}`,
     },
     {
       q: `What is the ${n} visa ratio from Pakistan in 2026?`,
@@ -104,7 +104,7 @@ export function bestFaqs(c: Country): QA[] {
   const n = c.name;
   return [
     { q: `Who is the best ${n} visa consultant in Pakistan?`, a: `The best one for you publishes its fees, files in your own name, explains ${n}'s rules in detail and never promises a guaranteed visa. Use the checklist on this page to compare any agent, including us.` },
-    { q: `How much do ${n} visa agents charge in Pakistan?`, a: `Agency fees vary widely, so always ask for a written quote that separates the official fee (${feeLine(c)}) from the service fee. Ours is published: from ${fmtPKR(pkgFor(c).basic)}.` },
+    { q: `How much do ${n} visa agents charge in Pakistan?`, a: `Agency fees vary widely, so always ask for a written quote that separates the official fee (${feeLine(c)}) from the service fee. Ours is published: ${priceText(priceFor(c)).replace(/^From/, "from")}${includesOfficial(priceFor(c)) ? ", embassy fee included" : ""}.` },
     { q: `Do I need an agent for ${an(n)} visa?`, a: online(c) ? `Not necessarily: ${n} is ${ROUTE_LABEL[c.route].toLowerCase()}, and many travellers apply alone. An agent mainly helps with consistent bookings and documents.` : `It isn't required, but ${n} files are judged as a whole. A good consultant helps you avoid the document and consistency mistakes behind most refusals.` },
     { q: `Can any agent guarantee ${an(n)} visa?`, a: `No. Only the ${n} authorities decide. "Guaranteed" or "100% visa" claims are a red flag.` },
     ...searchFaqs(c),

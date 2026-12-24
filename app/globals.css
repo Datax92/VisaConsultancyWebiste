@@ -1440,3 +1440,16 @@ img[src^="/flags/"] { object-fit: cover; }          /* crop flags to their box i
 .ft-credit { flex: 1 0 100%; max-width: none !important; margin: 6px 0 0; text-align: center; font-size: .85rem; color: var(--ink-2); }
 .ft-credit a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 4px 2px; }
 @media (max-width: 760px) { .ft-bottom > p:first-child { flex: none; } .ft-credit { flex: none; width: 100%; } }
+
+/* One price per country */
+.price-one { padding: 24px; display: grid; gap: 18px; margin: 14px 0 18px; }
+.price-one .po-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.price-one .amt { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 2px; }
+.price-one h3 { font-size: 1rem; margin: 0 0 10px; }
+.po-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.po-facts div { display: grid; gap: 2px; }
+.po-facts small { color: var(--ink-2); }
+.po-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.po-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 7px; }
+.po-list li { color: var(--ink-2); font-size: .93rem; padding-left: 24px; position: relative; }
+.po-list li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }

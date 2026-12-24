@@ -1,13 +1,13 @@
 import { GBP_RATING } from "@/lib/reviews";
 import { MapEmbed } from "./MapEmbed";
 import Link from "next/link";
-import { pkgFor, priceNote, type Pkg } from "@/lib/prices";
+import { priceFor, priceText, priceKind, priceNote, INCLUDES, type Price } from "@/lib/prices";
 import { countryHref, articleHref } from "@/lib/routes";
 import { LogoImage, LogoIcon } from "./Logo";
 import { SocialIcon, Icon } from "./Icon";
 import { OpenStatus, NavLink, SectionMark, MenuBehaviour, ThemeToggle, SearchPalette } from "./header-client";
 import { TOOLS } from "@/lib/tools";
-import { SITE, NETWORK, PACKAGES, PACKAGE_FEATURES, fmtPKR, Tier } from "@/lib/site";
+import { SITE, NETWORK, PACKAGES, fmtPKR } from "@/lib/site";
 import { COUNTRIES, Country, feeText, pageSlug, ROUTE_LABEL, ROUTE_SHORT, shortStay } from "@/lib/countries";
 import { HUBS, SERVICES, GUIDES, CITIES } from "@/lib/pages";
 import type { QA } from "@/lib/faqs";
@@ -90,7 +90,7 @@ export function Header() {
                   </div>
                   <div className="mega-side">
                     <h4>Pricing</h4>
-                    <p className="small">Fixed packages from <b>{fmtPKR(PACKAGES.A.basic)}</b>. Official fees are shown separately on every country page.</p>
+                    <p className="small">One fixed price per country, from <b>{fmtPKR(PACKAGES.A.from)}</b>. Most visa prices include the embassy fee.</p>
                     <Link href="/pricing" className="btn btn-primary btn-sm">See all prices</Link>
                     <Link href="/services" className="more">All services →</Link>
                     <h4 style={{ marginTop: 16 }}>For travel agents</h4>
@@ -204,7 +204,7 @@ export function Footer() {
         {/* 2. trust strip */}
         <ul className="ft-trust">
           <li><b>{COUNTRIES.length}</b><span>destinations covered</span></li>
-          <li><b>{fmtPKR(PACKAGES.A.basic)}</b><span>fixed service fee from</span></li>
+          <li><b>{fmtPKR(PACKAGES.A.from)}</b><span>fixed visa prices from</span></li>
           <li><b>Authorised</b><span>drop box: {drop.map((c) => c.name.replace(/ \(.*\)/, "")).join(", ")}</span></li>
           <li><b>Mon–Sat</b><span>{SITE.hours.replace(/^Mon\s*[–-]\s*Sat\s*·?\s*/, "")}</span></li>
         </ul>
@@ -373,31 +373,44 @@ export function CountryCard({ c }: { c: Country }) {
   );
 }
 
-export function Prices({ tier, pkg, compact = false }: { tier: Tier; pkg?: Pkg; compact?: boolean }) {
-  const p: Pkg = pkg ?? PACKAGES[tier];
-  const rows = [
-    { k: "basic", name: "Basic", amt: p.basic },
-    { k: "standard", name: "Standard", amt: p.standard, hot: true },
-    { k: "premium", name: "Premium", amt: p.premium },
-  ] as const;
+export function Prices({ name, p }: { name: string; p: Price }) {
+  const d = p.detail;
+  const facts = [["Processing", d?.processing], ["Validity", d?.validity], ["Stay", d?.stay]].filter((x) => x[1]) as [string, string][];
   return (
-    <div className="prices">
-      {rows.map((r) => (
-        <div key={r.k} className={`price glass ${"hot" in r && r.hot ? "hot" : ""}`}>
-          {"hot" in r && r.hot && <span className="ribbon">MOST CHOSEN</span>}
-          <b>{r.name}</b>
-          <div className="amt">{fmtPKR(r.amt)}</div>
+    <div className="price-one glass">
+      <div className="po-head">
+        <div>
+          <span className="tag">{priceKind(p)}</span>
+          <div className="amt">{priceText(p)}</div>
           <div className="muted small">{priceNote(p)}</div>
-          {!compact && (
-            <ul>
-              {PACKAGE_FEATURES[r.k].map((f) => <li key={f}>{f}</li>)}
-            </ul>
-          )}
-          <a className={`btn ${"hot" in r && r.hot ? "btn-primary" : "btn-ghost"}`} href={`${SITE.whatsappHref}?text=${encodeURIComponent(`Hi, I'm interested in the ${r.name} package (${p.label}).`)}`}>
-            Choose {r.name}
-          </a>
         </div>
-      ))}
+        <a className="btn btn-primary" href={`${SITE.whatsappHref}?text=${encodeURIComponent(`Hi, I want a ${name} visa (${priceText(p)}).`)}`}>Start my {name} visa</a>
+      </div>
+      {p.options && (
+        <div className="tbl-wrap"><table className="tbl">
+          <thead><tr><th>{name} visa option</th><th>Price</th></tr></thead>
+          <tbody>{p.options.map((o) => (
+            <tr key={o.name}><td>{o.name}</td><td>{o.pkr ? fmtPKR(o.pkr) : o.usd ? `USD ${o.usd}` : o.note}</td></tr>
+          ))}</tbody>
+        </table></div>
+      )}
+      {facts.length > 0 && <div className="po-facts">{facts.map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div>}
+      <div className="po-cols">
+        <div>
+          <h3>What the price includes</h3>
+          <ul className="po-list">{INCLUDES[p.kind].map((f) => <li key={f}>{f}</li>)}</ul>
+          {d?.notes?.map((n) => <p key={n} className="small mb0">{n}</p>)}
+        </div>
+        {d?.docs && (
+          <div>
+            <h3>Documents we need from you</h3>
+            <ul className="po-list">{d.docs.map((f) => <li key={f}>{f}</li>)}</ul>
+            {d.business && <><b className="small">Business owners, also:</b><ul className="po-list">{d.business.map((f) => <li key={f}>{f}</li>)}</ul></>}
+            {d.job && <><b className="small">Employed, also:</b><ul className="po-list">{d.job.map((f) => <li key={f}>{f}</li>)}</ul></>}
+          </div>
+        )}
+      </div>
+      {p.options?.some((o) => o.usd) && <p className="small muted mb0">USD prices are paid in PKR at the day's rate.</p>}
     </div>
   );
 }
@@ -490,10 +503,10 @@ export function NetworkCard() {
   );
 }
 
-/** Lowest and highest published service fee, e.g. "PKR 4,500 - PKR 105,000". */
+/** Lowest and highest published price, e.g. "PKR 4,500 - PKR 130,000". */
 function priceRange() {
-  const p = COUNTRIES.filter((c) => !c.advisory).map((c) => pkgFor(c));
-  return `${fmtPKR(Math.min(...p.map((x) => x.basic)))} - ${fmtPKR(Math.max(...p.map((x) => x.premium)))}`;
+  const p = COUNTRIES.filter((c) => !c.advisory).map((c) => priceFor(c).pkr);
+  return `${fmtPKR(Math.min(...p))} - ${fmtPKR(Math.max(...p))}`;
 }
 
 export function businessSchema() {

@@ -1,7 +1,6 @@
 import { COUNTRIES, ROUTE_LABEL, feeText, feePKR } from "./countries";
 import { countryHref } from "./routes";
-import { PACKAGES } from "./site";
-import { pkgFor } from "./prices";
+import { priceFor, includesOfficial } from "./prices";
 import type { LiteCountry } from "@/components/tools";
 
 export const liteCountries = (): LiteCountry[] =>
@@ -9,10 +8,8 @@ export const liteCountries = (): LiteCountry[] =>
     slug: c.slug, name: c.name, code: c.code, href: countryHref(c), region: c.region, route: c.route, routeLabel: ROUTE_LABEL[c.route],
     fee: feeText(c.fee), feePKR: feePKR(c.fee), processing: c.processing, stay: c.stay, applyAt: c.applyAt, portal: c.portal, tier: c.tier,
     advisory: !!c.advisory, verify: !!c.verify,
-    price: (({ basic, standard, premium }) => ({ basic, standard, premium }))(pkgFor(c)),
+    price: (({ pkr, from }) => ({ pkr, from, allIn: includesOfficial(priceFor(c)) }))(priceFor(c)),
   }));
-
-export const packagePrices = () => PACKAGES as unknown as Record<string, { basic: number; standard: number; premium: number; label: string }>;
 
 /** Lite list plus each country's own extra documents, for the checklist builder. */
 export const docsCountries = () => {

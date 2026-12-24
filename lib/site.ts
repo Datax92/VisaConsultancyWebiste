@@ -92,48 +92,17 @@ export const NETWORK = [
 ];
 
 // ─────────────────────────────────────────────────────────────
-// SERVICE PACKAGES — OUR fee, on top of the official embassy fee.
-// REVIEW: these are suggested starting prices. Set your real prices here.
+// PRICE BANDS — starting service fee for countries NOT on our price list
+// (lib/prices.ts holds the one price for every listed country).
 // Tier is assigned per country in lib/countries.ts.
 // ─────────────────────────────────────────────────────────────
 export type Tier = "A" | "B" | "C" | "D";
 
-export const PACKAGES: Record<
-  Tier,
-  { label: string; basic: number; standard: number; premium: number; note: string }
-> = {
-  // Online visas / visa on arrival — mostly paperwork
-  A: { label: "eVisa & arrival-visa countries", basic: 4500, standard: 8500, premium: 15000, note: "Online applications and arrival-visa preparation" },
-  // Embassy visas with simple files (Asia, Gulf sponsor visas, Central Asia)
-  B: { label: "Embassy visas — standard file", basic: 12000, standard: 22000, premium: 38000, note: "Sticker visas with a standard document file" },
-  // Schengen, UK, Ireland, Japan, Korea etc. — full file + appointment
-  C: { label: "Schengen, UK & premium embassy visas", basic: 25000, standard: 45000, premium: 75000, note: "Full file, appointment, cover letter and interview prep" },
-  // USA, Canada, Australia, New Zealand — longest, most document-heavy
-  D: { label: "USA, Canada, Australia & New Zealand", basic: 30000, standard: 55000, premium: 95000, note: "Document-heavy files with biometrics or interview" },
-};
-
-export const PACKAGE_FEATURES = {
-  basic: [
-    "Document checklist made for your profile",
-    "Application form filled & reviewed",
-    "Fee payment & submission guidance",
-    "WhatsApp support until decision",
-  ],
-  standard: [
-    "Everything in Basic",
-    "Cover letter & itinerary reviewed",
-    "Genuine, verifiable flight & hotel reservations",
-    "Appointment booking (where required)",
-    "File audit by a senior consultant",
-  ],
-  premium: [
-    "Everything in Standard",
-    "Mock interview / biometrics briefing",
-    "Travel insurance arranged",
-    "Confirmed tickets & hotels at our rates",
-    "Free re-file advice if refused",
-    "Priority handling & doorstep pickup (Islamabad/Rawalpindi)",
-  ],
+export const PACKAGES: Record<Tier, { label: string; from: number; note: string }> = {
+  A: { label: "eVisa & arrival-visa countries", from: 4500, note: "Online applications and arrival-visa preparation" },
+  B: { label: "Embassy visas — standard file", from: 12000, note: "Sticker visas with a standard document file" },
+  C: { label: "Schengen, UK & premium embassy visas", from: 25000, note: "Full file, appointment, cover letter and interview prep" },
+  D: { label: "USA, Canada, Australia & New Zealand", from: 30000, note: "Document-heavy files with biometrics or interview" },
 };
 
 export const fmtPKR = (n: number) => "PKR " + n.toLocaleString("en-PK");

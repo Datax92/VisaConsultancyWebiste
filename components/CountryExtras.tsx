@@ -3,10 +3,10 @@
 // by applicant type, fees by age, processing by type, tips, services, summary,
 // and a regional fee table. All wording and numbers are our own data.
 import Link from "next/link";
-import { pkgFor, priceNote, type Pkg } from "@/lib/prices";
+import { priceFor, priceText, includesOfficial } from "@/lib/prices";
 import { Country, COUNTRIES, REGION_LABEL, ROUTE_LABEL, feeText, feePKR, RATES, lcFirst } from "@/lib/countries";
 import { countryHref } from "@/lib/routes";
-import { PACKAGES, SITE, fmtPKR, DROPBOX, isDropbox } from "@/lib/site";
+import { SITE, fmtPKR, DROPBOX, isDropbox } from "@/lib/site";
 import { hash } from "@/lib/faqs";
 
 const ONLINE = ["evisa", "eta", "voa", "visafree"];
@@ -134,7 +134,7 @@ export function FeesByAge({ c }: { c: Country }) {
           <tbody>{rows.map(([a, b, d]) => <tr key={a}><td>{a}</td><td>{b}</td><td>{d}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="small muted mb0">PKR amounts use an indicative rate (EUR 1 ≈ PKR {eur}). The visa centre adds its own service charge, paid at submission. Our consultancy fee is separate and fixed: from {fmtPKR(pkgFor(c).basic)}.</p>
+      <p className="small muted mb0">PKR amounts use an indicative rate (EUR 1 ≈ PKR {eur}). The visa centre adds its own service charge, paid at submission. Our visa file processing is separate and fixed: {priceText(priceFor(c)).replace(/^From/, "from")}.</p>
     </div>
   );
 }
@@ -247,13 +247,13 @@ export function RegionFees({ c }: { c: Country }) {
       <h2 className="mt0">{REGION_LABEL[c.region]} visas from Pakistan: fees compared</h2>
       <div className="tbl-wrap">
         <table className="tbl">
-          <thead><tr><th>Destination</th><th>Official visa fee</th><th>Our service from</th></tr></thead>
+          <thead><tr><th>Destination</th><th>Official visa fee</th><th>Our price</th></tr></thead>
           <tbody>
             {rows.map((x) => (
               <tr key={x.slug}>
                 <td><Link href={countryHref(x)}>{x.name} {x.region === "schengen" ? "visa" : label} from Pakistan</Link></td>
                 <td>{feeText(x.fee)}</td>
-                <td>{fmtPKR(pkgFor(x).basic)}</td>
+                <td>{priceText(priceFor(x))}{includesOfficial(priceFor(x)) ? " (all-in)" : ""}</td>
               </tr>
             ))}
           </tbody>

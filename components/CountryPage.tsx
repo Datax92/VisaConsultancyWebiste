@@ -1,9 +1,9 @@
 import { countryHref } from "@/lib/routes";
-import { pkgFor, priceNote, type Pkg } from "@/lib/prices";
+import { priceFor, priceText, priceKind, includesOfficial, type Price } from "@/lib/prices";
 import Link from "next/link";
 import { Country, COUNTRIES, feeText, feePKR, pageSlug, REGION_LABEL, ROUTE_LABEL, lcFirst } from "@/lib/countries";
 import { countryFaqs, hash } from "@/lib/faqs";
-import { SITE, PACKAGES, fmtPKR, DROPBOX, isDropbox } from "@/lib/site";
+import { SITE, fmtPKR, DROPBOX, isDropbox } from "@/lib/site";
 import { Crumbs, FaqList, CountryCard, Prices, CtaBand, ContactCard, NetworkCard, JsonLd, flagUrl } from "./ui";
 import { CostCalculator } from "./client";
 import { pageLd } from "@/lib/schema";
@@ -154,7 +154,7 @@ function relatedGuides(c: Country) {
 }
 
 /** 40–60 word direct answer for featured snippets and voice assistants. */
-function quickAnswer(c: Country, ours: number) {
+function quickAnswer(c: Country, ours: Price) {
   if (c.advisory) return `Travel to ${c.name} is under an official advisory for Pakistani citizens. Leisure travel is not advised right now; read the advisory below and the Ministry of Foreign Affairs guidance before making any plans.`;
   const fee = c.fee ? `the official fee is ${feeText(c.fee)}` : "there is no visa fee";
   const HOW: Record<string, string> = {
@@ -162,12 +162,12 @@ function quickAnswer(c: Country, ours: number) {
     visafree: "can enter without a visa", embassy: "need a visa from the embassy", vfs: "need a sticker visa through the visa centre",
     sponsor: "need a visa sponsored by a host or company in the country", conditional: "need a visa, unless they hold a valid US, UK or Schengen visa",
   };
-  return `Pakistani passport holders ${HOW[c.route]} for ${c.name}. ${fee.charAt(0).toUpperCase() + fee.slice(1)}, processing takes ${c.processing.toLowerCase()} and you can stay ${c.stay.toLowerCase()}. You apply through ${lcFirst(c.applyAt)}. Our ${c.name} visa service starts at ${fmtPKR(ours)}.`;
+  return `Pakistani passport holders ${HOW[c.route]} for ${c.name}. ${fee.charAt(0).toUpperCase() + fee.slice(1)}, processing takes ${c.processing.toLowerCase()} and you can stay ${c.stay.toLowerCase()}. You apply through ${lcFirst(c.applyAt)}. ${includesOfficial(ours) ? `Our all-inclusive ${c.name} visa price is ${priceText(ours).replace(/^From/, "from")}, embassy fee included.` : ours.kind === "file" ? `Our ${c.name} visa file processing is ${priceText(ours).replace(/^From/, "from")}, plus the official fee.` : `Our ${c.name} visa service starts at ${fmtPKR(ours.pkr)}, plus the official fee.`}`;
 }
 
 export function CountryPage({ c }: { c: Country }) {
   const faqs = c.advisory ? countryFaqs(c) : [...countryFaqs(c), ...searchFaqs(c), ...serpFaqs(c)].filter((q, i, a) => a.findIndex((x) => x.q === q.q) === i);
-  const p = pkgFor(c);
+  const p = priceFor(c);
   const pkr = feePKR(c.fee);
   const related = COUNTRIES.filter((x) => x.region === c.region && x.slug !== c.slug).slice(0, 4);
   const popularOther = COUNTRIES.filter((x) => x.popular && x.region !== c.region).slice(0, 4);
@@ -218,14 +218,14 @@ export function CountryPage({ c }: { c: Country }) {
             <div className="pass-stub">
               {c.advisory
                 ? <div><small className="muted">STATUS</small><div className="big" style={{ color: "#ff8a8a" }}>Advisory</div></div>
-                : <div><small className="muted">OUR SERVICE FROM</small><div className="big">{fmtPKR(p.basic)}</div></div>}
+                : <div><small className="muted">{priceKind(p).toUpperCase()}{p.from ? " FROM" : ""}</small><div className="big">{fmtPKR(p.pkr)}</div></div>}
               <div className="barcode" aria-hidden />
               <small className="muted">PAK → {c.code.toUpperCase()} · {c.flight.replace("≈ ", "")}</small>
             </div>
           </div>
           <p className="notice" style={{ marginTop: 14 }}>
             Official fees are approximate and were last checked in {SITE.feesCheckedOn}. Always confirm on the official portal:{" "}
-            <a href={c.portal} target="_blank" rel="noopener nofollow">{new URL(c.portal).hostname}</a>. Our service fees are separate and fixed.
+            <a href={c.portal} target="_blank" rel="noopener nofollow">{new URL(c.portal).hostname}</a>. {includesOfficial(p) ? <>Our {c.name} price already includes the embassy fee.</> : <>Our fee is separate and fixed.</>}
           </p>
           {c.advisory && (
             <div className="notice notice-danger" role="alert" style={{ marginTop: 12 }}>
@@ -254,7 +254,7 @@ export function CountryPage({ c }: { c: Country }) {
           <article className="prose">
             <div className="quick-answer" id="quick-answer">
               <span className="qa-tag">Quick answer</span>
-              <p className="mb0">{quickAnswer(c, p.basic)}</p>
+              <p className="mb0">{quickAnswer(c, p)}</p>
             </div>
             {VISA_STATUS[c.slug] && (
               <div className="block glass" id="status">
@@ -373,13 +373,11 @@ export function CountryPage({ c }: { c: Country }) {
                 <table className="tbl">
                   <thead><tr><th>Item</th><th>Amount</th><th>Paid to</th></tr></thead>
                   <tbody>
-                    <tr><td>Official visa fee — {c.fee?.label ?? "entry"}</td><td>{feeText(c.fee)}{pkr ? ` (≈ ${fmtPKR(pkr)})` : ""}</td><td>{c.name} authorities</td></tr>
+                    <tr><td>Official visa fee — {c.fee?.label ?? "entry"}</td><td>{feeText(c.fee)}{pkr ? ` (≈ ${fmtPKR(pkr)})` : ""}</td><td>{!c.advisory && includesOfficial(p) ? "Included in our price" : `${c.name} authorities`}</td></tr>
                     {c.feeExtra && <tr><td>Other official / centre charges</td><td colSpan={2}>{c.feeExtra}</td></tr>}
-{!c.advisory && (<>
-                    <tr><td>Visa Consultancy — Basic</td><td>{fmtPKR(p.basic)}</td><td>Us (service)</td></tr>
-                    <tr><td>Visa Consultancy — Standard</td><td>{fmtPKR(p.standard)}</td><td>Us (service)</td></tr>
-                    <tr><td>Visa Consultancy — Premium</td><td>{fmtPKR(p.premium)}</td><td>Us (service)</td></tr>
-                    </>)}
+{!c.advisory && (
+                    <tr><td><b>Visa Consultancy — {priceKind(p).toLowerCase()}</b></td><td><b>{priceText(p)}</b></td><td>{includesOfficial(p) ? "Us: embassy fee + our processing fee, one payment" : "Us (our fee)"}</td></tr>
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -387,8 +385,8 @@ export function CountryPage({ c }: { c: Country }) {
 
             <FeesByAge c={c} />
 
-            {!c.advisory && <><h2>Choose your {c.name} visa package</h2>
-            <Prices tier={c.tier} pkg={p} /></>}
+            {!c.advisory && <><h2 id="price">{c.name} visa price with Visa Consultancy</h2>
+            <Prices name={nm} p={p} /></>}
 
             <div className="block glass" style={{ marginTop: 18 }}>
               <h2 className="mt0">Our consultant's tip for {c.name}</h2>
@@ -446,7 +444,7 @@ export function CountryPage({ c }: { c: Country }) {
               <p>
                 {c.route === "evisa" || c.route === "eta" || c.route === "voa" || c.route === "visafree"
                   ? `${c.name} is a ${ROUTE_LABEL[c.route].toLowerCase()} destination, so many travellers can manage alone — we'll say so honestly. Where we add value is consistency: bookings, funds and dates that match exactly, checked by someone who files these every week.`
-                  : `For a ${ROUTE_LABEL[c.route].toLowerCase()} like ${c.name}, the file is judged as a whole. Our service fee is fixed and published (${fmtPKR(p.basic)}–${fmtPKR(p.premium)}), the official fee is shown separately, and every application is filed in your own name and email from our Blue Area office.`}
+                  : `For a ${ROUTE_LABEL[c.route].toLowerCase()} like ${c.name}, the file is judged as a whole. Our price is fixed and published (${priceText(p)}${includesOfficial(p) ? ", embassy fee included" : ", official fee shown separately"}), and every application is filed in your own name and email from our Blue Area office.`}
               </p>
               <p className="small mb0">
                 Our sister sites{" "}
@@ -503,7 +501,7 @@ export function CountryPage({ c }: { c: Country }) {
           </article>
 
           <aside className="aside">
-            {!c.advisory && <CostCalculator name={c.name} officialPKR={pkr} prices={{ basic: p.basic, standard: p.standard, premium: p.premium }} whatsapp={SITE.whatsappHref} feeNote={c.fee?.cur === "VAR" ? "set by the embassy" : undefined} />}
+            {!c.advisory && <CostCalculator name={c.name} officialPKR={pkr} price={p.pkr} allIn={includesOfficial(p)} whatsapp={SITE.whatsappHref} feeNote={c.fee?.cur === "VAR" ? "set by the embassy" : undefined} />}
             <ContactCard />
             <NetworkCard />
           </aside>
@@ -520,7 +518,7 @@ export function CountryPage({ c }: { c: Country }) {
       </section>
 
       <CtaBand title={c.advisory ? `Planning travel in the region?` : `Ready to apply for ${c.name}?`} seed={c.slug} />
-      <JsonLd data={pageLd({ path: countryHref(c), name: `${c.name} visit visa from Pakistan`, description: quickAnswer(c, p.basic) })} />
+      <JsonLd data={pageLd({ path: countryHref(c), name: `${c.name} visit visa from Pakistan`, description: quickAnswer(c, p) })} />
 
       <JsonLd
         data={{
@@ -531,13 +529,13 @@ export function CountryPage({ c }: { c: Country }) {
           url,
           areaServed: { "@type": "Country", name: "Pakistan" },
           provider: { "@id": `${SITE.url}/#business` },
-          offers: c.advisory ? undefined : (["basic", "standard", "premium"] as const).map((k) => ({
+          offers: c.advisory ? undefined : {
             "@type": "Offer",
-            name: `${k[0].toUpperCase() + k.slice(1)} package`,
-            price: p[k],
+            name: `${c.name} visa, ${priceKind(p).toLowerCase()}`,
+            price: p.pkr,
             priceCurrency: "PKR",
             url,
-          })),
+          },
         }}
       />
     </>

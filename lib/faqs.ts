@@ -1,6 +1,6 @@
 import { Country, feeText, feePKR, ROUTE_LABEL, REGION_LABEL, COUNTRIES, pageSlug, lcFirst } from "./countries";
-import { pkgFor, priceNote } from "./prices";
-import { DROPBOX, isDropbox, SITE, PACKAGES, fmtPKR } from "./site";
+import { priceFor, priceText, includesOfficial } from "./prices";
+import { DROPBOX, isDropbox, SITE, fmtPKR } from "./site";
 
 export type QA = { q: string; a: string };
 
@@ -32,7 +32,7 @@ function feeLine(c: Country) {
 /** Country-specific FAQs: every answer uses this country's own data. */
 function specific(c: Country): QA[] {
   const n = c.name;
-  const p = pkgFor(c);
+  const p = priceFor(c);
   const nb = neighbours(c);
   const out: QA[] = [
     {
@@ -44,14 +44,16 @@ function specific(c: Country): QA[] {
     { q: `What is the ${n} visit visa price (fee) from Pakistan in 2026-27?`, a: feeLine(c) },
     { q: `How much does Visa Consultancy charge for ${an(n)} visa?`, a: c.advisory
       ? `Nothing: we don't file leisure visas for ${n} while the travel advisory applies. If you have an urgent family or official reason to travel, message us and we'll point you to the right official channel.`
-      : `For ${n} (our "${p.label}" band): Basic ${fmtPKR(p.basic)}, Standard ${fmtPKR(p.standard)}, Premium ${fmtPKR(p.premium)}. These are our fees only; the official ${c.fee ? (c.fee.cur === "VAR" ? "fee (set by the embassy)" : `fee of about ${feeText(c.fee)}`) : "entry costs"} is paid separately.` },
+      : includesOfficial(p)
+        ? `${priceText(p)} for ${n}, all-inclusive: the embassy fee and our processing fee are both in this one price, with no separate packages.${p.options ? ` Other options: ${p.options.filter((o) => o.pkr || o.usd).map((o) => `${o.name} ${o.pkr ? fmtPKR(o.pkr) : `USD ${o.usd}`}`).join("; ")}.` : ""}`
+        : `${priceText(p)} for ${n}. ${p.kind === "file" ? "This is our visa file processing price" : "This is our service fee"}; the official ${c.fee ? (c.fee.cur === "VAR" ? "fee (set by the embassy)" : `fee of about ${feeText(c.fee)}`) : "entry costs"} is paid separately.` },
     { q: `How long does ${an(n)} visa take from Pakistan?`, a: `Typical processing: ${c.processing}. For ${n} we suggest starting ${c.tier === "D" ? "10–12 weeks" : c.tier === "C" ? "6–8 weeks" : c.tier === "B" ? "4–5 weeks" : "2–3 weeks"} before your flight${c.bestTime ? `, earlier for the busy ${c.bestTime.split(/[;,(]/)[0].trim()} season` : ""}.` },
     { q: `How long can Pakistanis stay in ${n}?`, a: `${c.stay}. Overstaying in ${n} can bring fines, deportation and refusals elsewhere — immigration systems share travel history.` },
     { q: `Where do Pakistanis apply for ${an(n)} visa?`, a: `${c.applyAt}. Official portal: ${c.portal}` },
     { q: `How much bank balance is needed for ${an(n)} visit visa?`, a: `There's rarely an official minimum; our working guide for ${n} is ${c.funds}. Officers look at the pattern — regular income and normal spending — not just the closing balance.` },
     {
       q: `Is there an interview or biometrics for ${n}?`,
-      a: `${c.interview ? `Yes, ${n} interviews most Pakistani applicants — our Premium package includes a mock interview.` : `Usually no interview for ${n}.`} ${c.biometrics ? "Fingerprints and a photo are taken when you submit." : "No biometrics are needed before travel."}`,
+      a: `${c.interview ? `Yes, ${n} interviews most Pakistani applicants — ask us for a mock interview before yours.` : `Usually no interview for ${n}.`} ${c.biometrics ? "Fingerprints and a photo are taken when you submit." : "No biometrics are needed before travel."}`,
     },
     {
       q: `Can I apply for ${an(n)} visa online?`,
@@ -171,7 +173,7 @@ function generic(c: Country): QA[] {
       q: `Do I need a confirmed ticket and hotel for ${n}?`,
       a: pick([
         "A confirmed reservation is enough for the application — buy the actual ticket once the visa is issued.",
-        "For the file, verifiable reservations work. Our Standard package includes them.",
+        "For the file, verifiable reservations work, and we arrange them as part of your file.",
       ], s + "tkt"),
     },
     {

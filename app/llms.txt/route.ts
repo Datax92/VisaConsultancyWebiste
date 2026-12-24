@@ -4,7 +4,7 @@ import { ARTICLES } from "@/lib/pages";
 import { countryHref, articleHref } from "@/lib/routes";
 import { TOOLS } from "@/lib/tools";
 import { SITE, DROPBOX } from "@/lib/site";
-import { pkgFor } from "@/lib/prices";
+import { priceFor, priceText, includesOfficial } from "@/lib/prices";
 
 import { B2B_CITIES, SINCE } from "@/lib/b2b";
 import { REQUIREMENT_COUNTRIES, requirementsHref, plainName } from "@/lib/requirements";
@@ -25,10 +25,10 @@ export function GET() {
     `- Phone: ${SITE.phone}. WhatsApp: ${SITE.whatsapp}. Email: ${SITE.email}.`,
     `- Services: tourist, family-visit and short business visas only. No work permits or study visas.`,
     `- Authorised drop box via ${DROPBOX.company} for ${DROPBOX.countries.map((c) => c[0].toUpperCase() + c.slice(1)).join(", ")}.`,
-    "- Prices: official visa fees are shown separately from our service fee on every country page.",
+    "- Prices: one fixed price per country, no packages. For most visa countries the price includes the embassy fee; for Schengen, UK, USA, Canada, Australia and New Zealand files the embassy fee is paid separately.",
     "",
     "## Most requested visas",
-    ...popular.map((c) => `- [${c.name} visa from Pakistan](${u(countryHref(c))}): ${ROUTE_LABEL[c.route]}; official fee ${feeText(c.fee)}; processing ${c.processing}; our service from PKR ${pkgFor(c).basic.toLocaleString("en-US")}`),
+    ...popular.map((c) => `- [${c.name} visa from Pakistan](${u(countryHref(c))}): ${ROUTE_LABEL[c.route]}; official fee ${feeText(c.fee)}; processing ${c.processing}; our price ${priceText(priceFor(c))}${includesOfficial(priceFor(c)) ? " (embassy fee included)" : ""}`),
     "",
     "## Visa requirements (document checklists) by country",
     `- [Visa requirements for Pakistanis by country](${u("/requirements")}): hub for ${REQUIREMENT_COUNTRIES.length} countries in Asia and Europe.`,

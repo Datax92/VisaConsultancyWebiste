@@ -2,7 +2,7 @@
 import { COUNTRIES, ROUTE_LABEL, REGION_LABEL, feeText } from "@/lib/countries";
 import { countryHref } from "@/lib/routes";
 import { SITE } from "@/lib/site";
-import { pkgFor } from "@/lib/prices";
+import { priceFor, priceText, includesOfficial } from "@/lib/prices";
 
 export const dynamic = "force-static";
 
@@ -23,7 +23,7 @@ export function GET() {
     `- Stay: ${c.stay}`,
     `- Apply at: ${c.applyAt}`,
     `- Official portal: ${c.portal}`,
-    c.advisory ? "" : `- Our service: from PKR ${pkgFor(c).basic.toLocaleString("en-US")}`,
+    c.advisory ? "" : `- Our price: ${priceText(priceFor(c))}${includesOfficial(priceFor(c)) ? " (embassy fee included)" : " (official fee extra)"}`,
     "",
   ].filter((l, i, a) => l !== "" || i === a.length - 1).join("\n"));
   return new Response([...head, ...body].join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

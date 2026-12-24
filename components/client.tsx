@@ -52,45 +52,27 @@ export function CountryExplorer({ items, regions }: { items: Lite[]; regions: [s
   );
 }
 
-export function CostCalculator({ name, officialPKR, prices, whatsapp, feeNote }: { name: string; officialPKR: number; prices: { basic: number; standard: number; premium: number }; whatsapp: string; feeNote?: string }) {
-  const [pkg, setPkg] = useState<"basic" | "standard" | "premium">("standard");
-  const [adults, setAdults] = useState(1);
-  const [kids, setKids] = useState(0);
-  const people = adults + kids;
-  // children usually pay a reduced service fee; official fee charged per person (estimate)
-  const service = prices[pkg] * adults + Math.round(prices[pkg] * 0.6) * kids;
-  const official = officialPKR * people;
+export function CostCalculator({ name, officialPKR, price, allIn, whatsapp, feeNote }: { name: string; officialPKR: number; price: number; allIn: boolean; whatsapp: string; feeNote?: string }) {
+  const [people, setPeople] = useState(1);
+  const service = price * people;
+  const official = allIn ? 0 : officialPKR * people;
   const total = service + official;
   const fmt = (n: number) => "PKR " + n.toLocaleString("en-PK");
-  const msg = `Hi! Estimate for ${name}: ${pkg} package, ${adults} adult(s), ${kids} child(ren). Total shown: ${fmt(total)}.`;
+  const msg = `Hi! Estimate for ${name}: ${people} traveller(s). Total shown: ${fmt(total)}.`;
   return (
     <div className="glass card calc">
-      <h3>Trip cost estimator</h3>
-      <label htmlFor="pkg">Package</label>
-      <select id="pkg" value={pkg} onChange={(e) => setPkg(e.target.value as typeof pkg)}>
-        <option value="basic">Basic</option>
-        <option value="standard">Standard</option>
-        <option value="premium">Premium</option>
-      </select>
-      <div className="grid g2" style={{ gap: 10 }}>
-        <div>
-          <label htmlFor="ad">Adults</label>
-          <input id="ad" type="number" min={1} max={20} value={adults} onChange={(e) => setAdults(Math.max(1, +e.target.value || 1))} />
-        </div>
-        <div>
-          <label htmlFor="ch">Children</label>
-          <input id="ch" type="number" min={0} max={20} value={kids} onChange={(e) => setKids(Math.max(0, +e.target.value || 0))} />
-        </div>
-      </div>
+      <h3>Visa cost estimator</h3>
+      <label htmlFor="ppl">Travellers</label>
+      <input id="ppl" type="number" min={1} max={20} value={people} onChange={(e) => setPeople(Math.max(1, +e.target.value || 1))} />
       <div className="total">
         <span className="muted small">Estimated total</span>
         <b>{fmt(total)}</b>
-        <span className="small muted">{feeNote ? `Service ${fmt(service)} + official fee (${feeNote})` : `Service ${fmt(service)} + official ≈ ${fmt(official)}`}</span>
+        <span className="small muted">{allIn ? `${fmt(price)} per person, embassy fee included` : feeNote ? `Our fee ${fmt(service)} + official fee (${feeNote})` : `Our fee ${fmt(service)} + official ≈ ${fmt(official)}`}</span>
       </div>
       <a className="btn btn-wa" style={{ marginTop: 12, width: "100%", justifyContent: "center" }} href={`${whatsapp}?text=${encodeURIComponent(msg)}`}>
         Get exact quote
       </a>
-      <p className="small muted mb0" style={{ marginTop: 10 }}>Estimate only. Official fees change with exchange rates; child fees vary by country.</p>
+      <p className="small muted mb0" style={{ marginTop: 10 }}>Estimate only. Prices for children, longer stays or urgent visas can differ; we confirm in writing.</p>
     </div>
   );
 }
