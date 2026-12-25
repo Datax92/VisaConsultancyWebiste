@@ -1,9 +1,11 @@
 "use client";
-// "Travel Guide": the site's AI assistant. The full page (/travel-guide) and the floating
-// button share one conversation, kept in sessionStorage for the browser session.
+// "Travel Guide": the site's visa assistant. No AI service: answers come from the site's own data
+// (/travel-guide.json, see components/guide-engine.ts). The full page and the floating button share
+// one conversation, kept in sessionStorage for the browser session.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { answer, loadGuide } from "./guide-engine";
 
 type Msg = { role: "user" | "assistant"; content: string; error?: boolean };
 
@@ -32,23 +34,18 @@ const busyListeners = new Set<() => void>();
 const setBusy = (b: boolean) => { busy = b; busyListeners.forEach((l) => l()); };
 
 async function send(text: string) {
-  const q = text.trim().slice(0, 1500);
+  const q = text.trim().slice(0, 500);
   if (!q || busy) return;
-  const next: Msg[] = [...read(), { role: "user", content: q }];
-  write(next);
+  const before = read();
+  write([...before, { role: "user", content: q }]);
   setBusy(true);
   try {
-    const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: next.filter((m) => !m.error).slice(-12).map(({ role, content }) => ({ role, content })) }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.reply) throw new Error(data.error || "failed");
-    write([...read(), { role: "assistant", content: data.reply }]);
-  } catch (e) {
-    const msg = e instanceof Error && /Too many/.test(e.message) ? e.message : "Sorry, I couldn't reach the Travel Guide just now. Please try again, or message our visa desk on WhatsApp.";
-    write([...read(), { role: "assistant", content: msg, error: true }]);
+    const data = await loadGuide();
+    const history = before.filter((m) => m.role === "user").map((m) => m.content).slice(-4);
+    await new Promise((r) => setTimeout(r, 250)); // a short pause reads better than an instant wall of text
+    write([...read(), { role: "assistant", content: answer(q, data, history) }]);
+  } catch {
+    write([...read(), { role: "assistant", content: "Sorry, I couldn't load our visa data just now. Please try again, or message our visa desk on WhatsApp.", error: true }]);
   } finally {
     setBusy(false);
   }
@@ -92,11 +89,11 @@ function Rich({ text }: { text: string }) {
 }
 
 const STARTERS = [
-  "Thailand visa price and documents?",
-  "Why was my UK visa refused under V 4.2?",
-  "Which Schengen country is easiest for Pakistanis?",
-  "USA visa: what does 214(b) mean?",
-  "Malaysia visa کے لیے کون سے کاغذات چاہئیں؟",
+  "Thailand visa price and documents",
+  "UK visa refused, how to fix it?",
+  "Germany visa process and processing time",
+  "Dubai visa bank balance",
+  "Malaysia visa کے لیے کاغذات",
 ];
 
 export function TravelGuideChat({ full = false }: { full?: boolean }) {
@@ -112,7 +109,7 @@ export function TravelGuideChat({ full = false }: { full?: boolean }) {
       <div className="tg-log" aria-live="polite">
         {messages.length === 0 && (
           <div className="tg-hello">
-            <p><b>Assalam-o-Alaikum! I&apos;m your Travel Guide.</b> Ask me about visa prices, documents, processing times or why a visa was refused. I answer from this website&apos;s own information, in English, Urdu or Roman Urdu.</p>
+            <p><b>Assalam-o-Alaikum! I&apos;m your Travel Guide.</b> Ask me about visa prices, documents, processing times or why a visa was refused. I answer from this website&apos;s own published prices and requirements. You can ask in English, Roman Urdu or Urdu.</p>
             <div className="tg-starters">
               {STARTERS.map((s) => <button key={s} type="button" className="tg-chip" onClick={() => send(s)} dir="auto">{s}</button>)}
             </div>
@@ -133,14 +130,14 @@ export function TravelGuideChat({ full = false }: { full?: boolean }) {
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
           placeholder="Ask about any visa…"
           rows={1}
-          maxLength={1500}
+          maxLength={500}
           dir="auto"
           aria-label="Your question"
         />
         <button type="submit" className="btn btn-primary" disabled={loading || !text.trim()}>Send</button>
       </form>
       <p className="tg-foot small muted">
-        AI answers from our published information; official rules can change. Confirm before you pay or book.
+        Answers come from our published prices and requirements; official rules can change. Confirm before you pay or book.
         {messages.length > 0 && <> · <button type="button" className="tg-link" onClick={reset}>New chat</button></>}
       </p>
     </div>
@@ -164,14 +161,14 @@ export function TravelGuideFab() {
         <div className="tg-panel glass" role="dialog" aria-label="Travel Guide chat">
           <div className="tg-head">
             <b>Travel Guide</b>
-            <span className="small muted">AI visa assistant</span>
+            <span className="small muted">Visa assistant</span>
             <Link href="/travel-guide" className="tg-link small" onClick={() => setOpen(false)}>Full page</Link>
             <button type="button" className="tg-x" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </div>
           <TravelGuideChat />
         </div>
       )}
-      <button type="button" className="tg-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close Travel Guide" : "Open Travel Guide, AI visa assistant"}>
+      <button type="button" className="tg-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Close Travel Guide" : "Open Travel Guide, visa assistant"}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.2 21l3.7-1.9c1.3.4 2.7.6 4.1.6 5.5 0 10-3.9 10-8.7S17.5 3 12 3Zm-4 10a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 8 13Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg>
         <span>Travel Guide</span>
       </button>

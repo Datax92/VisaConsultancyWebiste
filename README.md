@@ -1,7 +1,7 @@
 # Visa Consultancy (visaconsultancy.pk)
 
 Visit-visa consultancy website for Pakistani travellers, based in Blue Area, Islamabad.
-Built with Next.js on Vercel. Every page is prerendered to static HTML at build time; the only server code is `/api/chat`, the Travel Guide AI assistant.
+Built with Next.js as a static export: every page is plain HTML in `out/`, ready for Vercel or any static host.
 
 **572 pages in the sitemap**, all linked internally (at least 3 links each):
 
@@ -28,8 +28,8 @@ One price per country, with no Basic / Standard / Premium packages. Source: the 
 ## Commands
 
 - `npm run dev`: local dev server
-- `npm run build`: production build (all pages prerendered)
-- `npm start`: run the production build locally
+- `npm run build`: static export to `out/`
+- `npm start`: serve `out/` locally
 - `npm run check`: content quality gate (word counts, FAQ counts, duplicates, similarity)
 
 ## Where to edit
@@ -58,9 +58,9 @@ One price per country, with no Basic / Standard / Premium packages. Source: the 
 5. Authorised drop box (O.S Travels & Tours): Malaysia, Thailand, Indonesia, Vietnam, Singapore (`DROPBOX` in `lib/site.ts`).
 6. Search Console: submit `https://www.visaconsultancy.pk/sitemap.xml` and watch the Pages report.
 
-## Travel Guide (AI assistant)
+## Travel Guide (visa assistant)
 
 - Full page `/travel-guide` plus a floating "Travel Guide" button on every page; both share one conversation (browser session only).
-- `app/api/chat/route.ts` calls Gemini 2.5 Flash. `lib/knowledge.ts` builds its knowledge from the site's own data (countries, prices, guides, refusal reasons) and sends only the parts that match the question.
-- It answers only from that data, declines work and study visas, and replies in English, Urdu or Roman Urdu.
-- **Setup:** add `GEMINI_API_KEY` in Vercel → Project → Settings → Environment Variables (Production), then redeploy. Until the key is set, the floating button is hidden and the page shows a WhatsApp note. Never put the key in the repo.
+- No AI service and no API key. `lib/guide-data.ts` builds `/travel-guide.json` at build time from the site's own data: every country's price, what it includes, documents, official fee, processing time, stay, bank balance, refusal ground and reasons, plus the guides.
+- `components/guide-engine.ts` answers in the browser: it finds the country (English, Roman Urdu or Urdu names) and the topic (price, documents, process, time, refusal, bank balance, contact) and builds the answer from that data, with a link to the page.
+- To teach it a new name for a country, add it to `ALIASES` in `lib/guide-data.ts`; new words for a topic go in `INTENTS` in `components/guide-engine.ts`. Prices and documents update automatically from `lib/prices.ts` and `lib/countries.ts`.
