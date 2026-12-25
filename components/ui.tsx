@@ -67,7 +67,7 @@ export function Header() {
       <header className="site">
         <nav className="navbar" aria-label="Main">
           <Link href="/" className="brand" aria-label={`${SITE.name} home`}>
-            <LogoImage height={40} priority />
+            <LogoImage height={52} priority />
           </Link>
 
           <ul className="nav-l">
@@ -212,7 +212,7 @@ export function Footer() {
         {/* 3. link columns */}
         <div className="ft-grid">
           <div className="ft-brand">
-            <Link href="/" className="logo" aria-label={`${SITE.name} home`}><LogoImage height={52} /></Link>
+            <Link href="/" className="logo" aria-label={`${SITE.name} home`}><LogoImage height={68} /></Link>
             <p className="ft-tagline"><em>Honest</em> visit-visa advice for Pakistani passport holders, from one office in Blue Area, Islamabad.</p>
             <ul className="ft-contact">
               <li><Icon name="pin" size={16} /><span>{SITE.address.street}, {SITE.address.city} {SITE.address.postal}</span></li>
@@ -517,7 +517,7 @@ export function businessSchema() {
     name: SITE.name,
     alternateName: "VisaConsultancy.pk",
     url: SITE.url,
-    logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 738, height: 306 },
+    logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 794, height: 490 },
     image: `${SITE.url}/og-default.png`,
     description: "Visit-visa consultancy in Blue Area, Islamabad for Pakistani passport holders: requirements, official fees, document checks and appointments for 192 destinations.",
     telephone: SITE.phoneHref.replace("tel:", ""), // international format

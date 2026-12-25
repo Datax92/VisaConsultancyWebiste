@@ -31,12 +31,12 @@ export function LogoMark({ size = 38, id = "vc" }: { size?: number; id?: string 
     </svg>
   );
 }
-/** The brand logo (public/logo.png, from the client's logo.jpeg), on a white chip so it reads on dark glass. */
+/** The brand logo (public/logo.png, the client's "Visa Consultancy" swoosh logo, Dec 2026), on a white chip so the navy reads on dark glass. */
 export function LogoImage({ height = 44, priority = false }: { height?: number; priority?: boolean }) {
   return (
     <span className="logo-chip">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo-header.webp" alt="VisaConsultancy.pk" width={Math.round(height * 738 / 306)} height={height} fetchPriority={priority ? "high" : undefined} />
+      <img src="/logo-header.webp" alt="VisaConsultancy.pk" width={Math.round(height * 794 / 490)} height={height} fetchPriority={priority ? "high" : undefined} />
     </span>
   );
 }
