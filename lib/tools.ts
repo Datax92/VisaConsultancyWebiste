@@ -1,5 +1,6 @@
 // Interactive tools + data pages shown in the "Tools" menu.
 export const TOOLS = [
+  { href: "/travel-guide", name: "Travel Guide (AI assistant)", blurb: "Ask about prices, documents and refusals. Answers from our own site, in English or Urdu.", icon: "chat", color: "#f97316" },
   { href: "/tools/visa-checker", name: "Visa requirement checker", blurb: "Pick a country: visa type, official fee and stay for a Pakistani passport.", icon: "search", color: "#3b82f6" },
   { href: "/tools/profile-assessment", name: "Free profile assessment", blurb: "7 quick steps, a score out of 100 and what to fix before you apply.", icon: "chart", color: "#22c55e" },
   { href: "/tools/rejection-assessment", name: "Refusal reason decoder", blurb: "Tick the reasons on your refusal letter and see what to fix first.", icon: "alert", color: "#f43f5e" },

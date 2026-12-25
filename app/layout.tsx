@@ -9,6 +9,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "700"], 
 import { SITE } from "@/lib/site";
 import { OG_IMAGE } from "@/lib/seo";
 import { Aurora, Header, Footer, JsonLd, businessSchema } from "@/components/ui";
+import { TravelGuideFab } from "@/components/TravelGuide";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        {process.env.GEMINI_API_KEY ? <TravelGuideFab /> : null /* shown once the Gemini key is set on Vercel */}
         <JsonLd data={[businessSchema(), { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, alternateName: "VisaConsultancy.pk", url: SITE.url, inLanguage: "en-PK", publisher: { "@id": `${SITE.url}/#business` } }]} />
       </body>
     </html>
