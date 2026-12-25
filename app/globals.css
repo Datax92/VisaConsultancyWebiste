@@ -1496,3 +1496,144 @@ img[src^="/flags/"] { object-fit: cover; }          /* crop flags to their box i
 [data-theme="light"] .tg-form textarea { background: #fff; border-color: #cbd5e1; }
 @media (max-width: 560px) { .tg-fab { right: 84px; bottom: 24px; padding: 10px 13px; } .tg-fab span { display: none; } .tg-panel { right: 12px; bottom: 86px; } }
 @media print { .tg-fab, .tg-panel { display: none !important; } }
+
+/* ═══════════════════════════════════════════════════════════════
+   Sky theme: light blue + white. This is the default look (layout.tsx sets
+   data-theme="light"); the header button still switches to the dark theme.
+   Text colours are kept at 4.5:1 or better on white and on the pale blues.
+   WhatsApp green and red/amber/green result states keep their meaning.
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --sky-50: #f2faff; --sky-100: #e3f4fe; --sky-200: #c7e9fd; --sky-300: #93d5fa; --sky-500: #0ea5e9; --sky-600: #0778b3; --sky-700: #0369a1;
+  --bg: var(--sky-50); --bg-2: #ffffff;
+  --ink: #0c2b45; --ink-2: #35546d; --ink-3: #507089;
+  --line: rgba(7, 120, 179, .15); --line-2: rgba(7, 120, 179, .28);
+  --border: rgba(7, 120, 179, .2); --border-soft: rgba(7, 120, 179, .12);
+  --glass: rgba(255, 255, 255, .8); --glass-2: #ffffff;
+  --teal: var(--sky-700); --violet: var(--sky-600); --amber: var(--sky-700); --accent: var(--sky-600); --green: #15803d;
+  --shadow: 0 20px 48px -26px rgba(3, 105, 161, .35), inset 0 1px 0 #fff;
+  --elev-raised: 0 20px 50px -20px rgba(14, 165, 233, .45);
+  --focus-ring: 0 0 0 4px rgba(14, 165, 233, .4);
+  --nav-bg: rgba(255, 255, 255, .96); --nav-ink: #0c2b45; --nav-ink-2: #35546d; --nav-line: rgba(7, 120, 179, .18); --nav-accent: var(--sky-700); --nav-soft: var(--sky-100);
+}
+
+/* page background */
+[data-theme="light"] .aurora { background:
+  radial-gradient(1000px 620px at 92% -6%, #c9eafe 0%, transparent 62%),
+  radial-gradient(1000px 680px at -6% -10%, #d6effe 0%, transparent 60%),
+  linear-gradient(180deg, #e8f6ff 0%, #f8fcff 45%, #eef8ff 100%); }
+[data-theme="light"] .hero-sky { background:
+  radial-gradient(40% 48% at 80% 36%, rgba(125, 211, 252, .5), transparent 70%),
+  linear-gradient(180deg, transparent 50%, rgba(186, 230, 253, .55) 100%); }
+[data-theme="light"] .sk-alps { fill: rgba(14, 165, 233, .1); }
+[data-theme="light"] .sk-city { fill: rgba(7, 120, 179, .2); }
+
+/* header */
+[data-theme="light"] .topbar { background: rgba(255, 255, 255, .8); }
+[data-theme="light"] .tb-pill { background: var(--sky-100); border-color: var(--sky-300); }
+[data-theme="light"] .tb-pill:hover { background: var(--sky-200); }
+[data-theme="light"] .status.off { color: #a34a06; }
+[data-theme="light"] .navbar { box-shadow: 0 16px 40px -24px rgba(3, 105, 161, .5), 0 0 0 1px rgba(14, 165, 233, .18); }
+[data-theme="light"] .nl.active { background: var(--sky-100); border-color: var(--sky-200); box-shadow: none; }
+[data-theme="light"] .badge { background: var(--sky-100); color: var(--sky-700); }
+[data-theme="light"] .searchbox { background: var(--sky-50); color: var(--ink-3); }
+[data-theme="light"] .mega-side { background: linear-gradient(160deg, var(--sky-100), #fff); }
+[data-theme="light"] .mega { box-shadow: 0 30px 60px -24px rgba(3, 105, 161, .45) !important; }
+[data-theme="light"] .mega h4, [data-theme="light"] .palette-list .pg, [data-theme="light"] .palette-foot { color: var(--ink-3) !important; }
+[data-theme="light"] .emblem { background: radial-gradient(circle at 35% 30%, #fff, var(--sky-200)); box-shadow: 0 8px 22px -8px rgba(3, 105, 161, .5), 0 0 0 1px var(--sky-200); }
+[data-theme="light"] .logo-chip { box-shadow: 0 4px 16px rgba(3, 105, 161, .14), inset 0 0 0 1px var(--sky-100); }
+
+/* buttons */
+[data-theme="light"] .btn-primary, [data-theme="light"] .btn-apply, [data-theme="light"] .cta-main {
+  color: #fff; background: linear-gradient(135deg, var(--sky-600), var(--sky-700)); text-shadow: none; box-shadow: 0 14px 28px -14px rgba(3, 105, 161, .8), inset 0 1px 0 rgba(255, 255, 255, .3); }
+[data-theme="light"] .btn-ghost { background: #fff; }
+[data-theme="light"] .cta-main::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); }
+[data-theme="light"] .cta-wa { background: linear-gradient(135deg, #178a4c, #0f7a43); }
+[data-theme="light"] :is(.cta-main, .cta-wa, .cta-soft):focus-visible { outline-color: var(--sky-500); }
+@media (hover: hover) {
+  [data-theme="light"] .cta-main:hover { box-shadow: 0 20px 36px -14px rgba(3, 105, 161, .85), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  [data-theme="light"] .cta-soft:hover { background: var(--sky-100); box-shadow: inset 0 0 0 1px var(--sky-500); }
+}
+[data-theme="light"] :is(.price .ribbon, .filters button[aria-pressed="true"]) { color: #fff; }
+
+/* hero */
+[data-theme="light"] .hero-eyebrow { background: #fff; }
+[data-theme="light"] .hero-eyebrow i { background: var(--sky-500); box-shadow: 0 0 0 4px rgba(14, 165, 233, .2); }
+[data-theme="light"] .hero-travel .hl { background: linear-gradient(92deg, var(--sky-700), #0a86c9); -webkit-background-clip: text; background-clip: text; }
+[data-theme="light"] .hero-auth { background: #fff; border-color: var(--sky-200); }
+[data-theme="light"] .ha-flags a { background: var(--sky-50); }
+[data-theme="light"] .ha-flags a:hover { border-color: var(--sky-500); }
+[data-theme="light"] :is(.ha-seal, .db-seal) { color: #fff; background: linear-gradient(135deg, var(--sky-600), var(--sky-700)); box-shadow: 0 0 0 4px rgba(14, 165, 233, .18); }
+[data-theme="light"] .dest-chip { background: #fff; }
+[data-theme="light"] .dest-chip:hover { border-color: var(--sky-500); background: var(--sky-100); }
+[data-theme="light"] :is(.feat .fi, .eq-icon) { background: var(--sky-100); color: var(--sky-700); box-shadow: inset 0 0 0 1px var(--sky-200); }
+[data-theme="light"] .tv-route { color: rgba(7, 120, 179, .6); }
+[data-theme="light"] .tv-plane path { fill: var(--sky-700); }
+[data-theme="light"] .tv-dot-dest { fill: var(--sky-500); }
+[data-theme="light"] .tv-passport { color: var(--ink); background: repeating-radial-gradient(circle at 30% 40%, rgba(14, 165, 233, .08) 0 2px, transparent 2px 9px), linear-gradient(160deg, #fff, #dff2fe);
+  box-shadow: 0 30px 60px -26px rgba(3, 105, 161, .55), 0 0 0 1px var(--sky-200), inset 0 0 0 1.4cqi rgba(255, 255, 255, .5); }
+[data-theme="light"] .tv-pp-head { color: var(--sky-700); border-color: var(--sky-300); }
+[data-theme="light"] .tv-pass { box-shadow: 0 30px 54px -22px rgba(3, 105, 161, .55), 0 0 0 1px var(--sky-100); }
+[data-theme="light"] .tv-pass-top { color: var(--sky-700); }
+[data-theme="light"] .tv-fly { color: var(--sky-500); }
+[data-theme="light"] .tv-pass-stub { background: linear-gradient(180deg, #38b6f1, var(--sky-600)); }
+
+/* cards and sections */
+[data-theme="light"] .eyebrow { background: var(--sky-100); border-color: var(--sky-200); }
+[data-theme="light"] .ccard::before { background: radial-gradient(400px 120px at var(--x, 20%) 0%, rgba(14, 165, 233, .16), transparent 60%); }
+[data-theme="light"] :is(.ccard, .eu-card, .network a):hover { border-color: var(--sky-500); }
+[data-theme="light"] .tag { background: var(--sky-50); }
+[data-theme="light"] :is(.tag.t-evisa, .tag.t-eta, .tag.t-embassy, .tag.t-vfs, .tag.t-sponsor, .tag.t-conditional) { border-color: var(--sky-200); }
+[data-theme="light"] .eu-bar { background: var(--sky-100); }
+[data-theme="light"] .eu-bar span { background: linear-gradient(90deg, #38bdf8, var(--sky-600)); }
+[data-theme="light"] .qe-band { background: linear-gradient(135deg, #fff 30%, var(--sky-100)); }
+[data-theme="light"] .qe .field:focus { border-color: var(--sky-500); box-shadow: 0 0 0 3px rgba(14, 165, 233, .22); }
+[data-theme="light"] .dropbox-strip, [data-theme="light"] .dropbox-badge { border-color: var(--sky-200) !important; background: linear-gradient(135deg, var(--sky-100), #fff); }
+[data-theme="light"] .db-flag { background: #fff; }
+[data-theme="light"] .db-flag:hover { border-color: var(--sky-500); background: var(--sky-50); }
+[data-theme="light"] .flag-list a { background: var(--sky-50); }
+[data-theme="light"] :is(.prose ul li, .step, .faq details) { background: #fff; }
+[data-theme="light"] .prose :is(.price, .price-one) ul li, [data-theme="light"] .prose ul.plain li { background: none; }
+[data-theme="light"] .step::before { -webkit-text-stroke-color: var(--sky-500); }
+[data-theme="light"] .faq details[open] { border-color: var(--sky-300); background: var(--sky-50); }
+[data-theme="light"] .cta-band { background: linear-gradient(135deg, var(--sky-200), #fff 75%); }
+[data-theme="light"] .price.hot { border-color: var(--sky-500); box-shadow: 0 0 0 1px var(--sky-300), 0 30px 60px -30px rgba(3, 105, 161, .5); }
+[data-theme="light"] .pass-stub { background: linear-gradient(180deg, var(--sky-100), var(--sky-200)); }
+[data-theme="light"] .barcode { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px); }
+[data-theme="light"] .calc .total, [data-theme="light"] .quick-answer { background: var(--sky-100); border-color: var(--sky-200); }
+[data-theme="light"] .tbl { background: #fff; }
+[data-theme="light"] .tbl th { background: var(--sky-100); }
+[data-theme="light"] .tbl tr:nth-child(even) td { background: var(--sky-50); }
+[data-theme="light"] .vs-tbl td.vs-us { background: var(--sky-100); }
+[data-theme="light"] .b2b-rates { border-color: var(--sky-300); }
+[data-theme="light"] :is(.rv-card, .b2b-proof > div, .b2b-svc, .result) { background: #fff; }
+
+/* tools: tracks and state text were drawn for the dark theme */
+[data-theme="light"] :is(.meter, .pa-bar, .pa-cat-bar, .t2-pbar, .pa-dot) { background: var(--sky-200); }
+[data-theme="light"] .meter span { background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e); }
+[data-theme="light"] :is(.t2-step button, .t2-swap, .t2-seg) { background: var(--sky-100); }
+[data-theme="light"] .t2-swap:hover { background: var(--accent); color: #fff; }
+[data-theme="light"] .pa-steps li.on button { color: var(--sky-700); }
+[data-theme="light"] :is(.pa-chip.good, .pa-box.good h4, .t2-alert.good), [data-theme="light"] .prose .pa-box.good ul li::before { color: #166534; }
+[data-theme="light"] :is(.pa-chip.warn, .pa-box.warn h4, .t2-alert.warn, .pa-help), [data-theme="light"] .prose .pa-box.warn ul li::before { color: #8a4204; }
+[data-theme="light"] :is(.pa-chip.bad, .t2-alert.bad) { color: #9f1239; }
+
+/* footer */
+[data-theme="light"] footer.ft { background: linear-gradient(180deg, var(--sky-100), #d3edfd); }
+[data-theme="light"] footer.ft::before { background: linear-gradient(90deg, transparent, var(--sky-300), transparent); }
+[data-theme="light"] .ft-cta { background: linear-gradient(135deg, #a9defb, #d9f1fe 60%, #fff); box-shadow: 0 26px 54px -30px rgba(3, 105, 161, .6), inset 0 0 0 1px #fff; }
+[data-theme="light"] .ft-cta::after { border-color: rgba(14, 165, 233, .12); }
+[data-theme="light"] :is(.ft-kicker, .ft-display em) { color: #075985; }
+[data-theme="light"] .ft-display { color: var(--ink); }
+[data-theme="light"] .ft-cta p { color: #274a66; }
+[data-theme="light"] .ft-cta-btns .btn-ghost { background: #fff; border-color: var(--sky-300); color: var(--ink); }
+[data-theme="light"] footer.ft { --ink-3: #456379; }
+
+/* Travel Guide chat */
+[data-theme="light"] .tg-fab { background: linear-gradient(135deg, var(--sky-600), var(--sky-700)); box-shadow: 0 12px 28px -8px rgba(3, 105, 161, .6); }
+[data-theme="light"] .tg-user { background: var(--sky-700); }
+[data-theme="light"] :is(.tg-bot, .tg-chip) { background: var(--sky-50); border-color: var(--sky-200); }
+[data-theme="light"] .tg-chip:hover { border-color: var(--sky-500); }
+[data-theme="light"] :is(.tg-head, .tg-form, .tg-full) { border-color: var(--line); }
+[data-theme="light"] .tg-full { background: #fff; }
+[data-theme="light"] .tg-panel { box-shadow: 0 24px 60px -16px rgba(3, 105, 161, .5); }

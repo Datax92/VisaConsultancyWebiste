@@ -21,13 +21,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#060a18", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#e6f5ff", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${playfair.variable} ${outfit.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${poppins.variable} ${playfair.variable} ${outfit.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='dark')delete document.documentElement.dataset.theme}catch(e){}" }} />
       </head>
       <body>
         <a href="#main" className="sr">Skip to content</a>
