@@ -448,7 +448,7 @@ export function CtaBand({ title, text, seed = "" }: { title?: string; text?: str
 
 export function SectionBlock({ s }: { s: import("@/lib/pages").Section }) {
   return (
-    <div className="block glass">
+    <div className="block glass" id={s.id}>
       <h2 className="mt0">{s.h}</h2>
       {s.p?.map((t, i) => <p key={i}>{t}</p>)}
       {s.list && <ul>{s.list.map((t) => <li key={t}>{t}</li>)}</ul>}

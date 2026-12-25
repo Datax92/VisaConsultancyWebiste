@@ -16,6 +16,7 @@ import { GUIDES } from "@/lib/pages";
 import { hasRequirementsPage, requirementsHref } from "@/lib/requirements";
 import { VISA_STATUS, STATUS_CHECKED } from "@/lib/status";
 import { articleHref } from "@/lib/routes";
+import { isStrict, isAsian, STRICT_REASONS, ASIAN_REASONS, groundFor } from "@/lib/refusals";
 
 const STRICT = ["schengen", "europe", "americas", "oceania", "east-asia"];
 
@@ -136,6 +137,14 @@ const REFUSALS = [
 ];
 
 export function refusals(c: Country) {
+  // Strict countries and Asian sticker visas use the reasons from our own refusal cases (lib/refusals.ts).
+  if (isStrict(c)) {
+    const g = groundFor(c);
+    const out = [...(g ? [`${g.letter}: ${g.means.split(/(?<=\.)\s/)[0].replace(/\.$/, "")}`] : []), ...STRICT_REASONS];
+    if (c.region === "schengen") out.push("Applying to a Schengen state that isn't the main destination");
+    return out;
+  }
+  if (isAsian(c) && !["voa", "visafree"].includes(c.route)) return [...ASIAN_REASONS, ...(c.interview ? ["Long, rehearsed or inconsistent interview answers"] : [])];
   const k = hash(c.slug);
   const out = [0, 1, 2, 3].map((i) => REFUSALS[(k + i * 3) % REFUSALS.length]);
   if (c.interview) out.push("Long, rehearsed or inconsistent interview answers");
@@ -410,7 +419,8 @@ export function CountryPage({ c }: { c: Country }) {
               <ul>
                 {refusals(c).map((r) => <li key={r}>{r}</li>)}
               </ul>
-              <p className="small muted mb0">Refused before? You can reapply once the reason is fixed. Our <Link href="/services/visa-refusal-review">refusal review</Link> checks the file first.</p>
+              {groundFor(c) && <p><b>How to fix it:</b> {groundFor(c)!.fix}</p>}
+              <p className="small muted mb0">Refused before? You can reapply once the reason is fixed. Read <Link href={`/blog/visa-rejection-reasons${groundFor(c) ? `#${groundFor(c)!.anchor}` : ""}`}>{`why ${isStrict(c) ? `${groundFor(c)?.country ?? c.name} ` : ""}visas get refused`}</Link>, or let our <Link href="/services/visa-refusal-review">refusal review</Link> check the file first.</p>
             </div>
 
             <ProTips c={c} />

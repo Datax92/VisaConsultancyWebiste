@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 import { Crumbs, FaqList, CountryCard, CtaBand, ContactCard, NetworkCard, SectionBlock, JsonLd } from "./ui";
 import { Icon } from "./Icon";
 import { pageLd } from "@/lib/schema";
+import { URDU_VERSIONS } from "@/lib/meta";
 
 const KIND_CRUMB: Record<Article["kind"], { name: string; href: string }> = {
   hub: { name: "Countries", href: "/countries" },
@@ -46,6 +47,7 @@ export function ArticlePage({ a }: { a: Article }) {
           <div className="btn-row">
             <a className="btn btn-wa" href={SITE.whatsappHref}>Ask on WhatsApp</a>
             <a className="btn btn-ghost" href="#faq">{a.faqs.length} FAQs</a>
+            {URDU_VERSIONS[a.slug] && <Link className="btn btn-ghost" href={URDU_VERSIONS[a.slug]} hrefLang="ur" lang="ur">اردو میں پڑھیں</Link>}
           </div>
         </div>
       </section>

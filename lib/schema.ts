@@ -3,7 +3,7 @@ import { SITE } from "./site";
 
 export const UPDATED_ISO = "2026-12-19";
 
-export function pageLd({ path, name, description, type = "WebPage", speakable = ["h1", ".quick-answer", ".lead"] }: { path: string; name: string; description: string; type?: "WebPage" | "Article" | "CollectionPage"; speakable?: string[] }) {
+export function pageLd({ path, name, description, type = "WebPage", speakable = ["h1", ".quick-answer", ".lead"], lang = "en-PK" }: { path: string; name: string; description: string; type?: "WebPage" | "Article" | "CollectionPage"; speakable?: string[]; lang?: string }) {
   const url = `${SITE.url}${path}`;
   const base = {
     "@context": "https://schema.org",
@@ -13,7 +13,7 @@ export function pageLd({ path, name, description, type = "WebPage", speakable = 
     name,
     headline: name,
     description,
-    inLanguage: "en-PK",
+    inLanguage: lang,
     isPartOf: { "@id": `${SITE.url}/#website` },
     publisher: { "@id": `${SITE.url}/#business` },
     dateModified: UPDATED_ISO,

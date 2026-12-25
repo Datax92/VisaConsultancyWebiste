@@ -4,7 +4,7 @@ import { pickBank } from "@/lib/faqs";
 import { CorePage } from "@/components/CorePage";
 
 export const metadata = {
-  title: "Our Websites: OS Consultants, OS Travel, Book My Flight & VisaConsultancy.pk",
+  title: "Our Websites: OS Consultants, OS Travel & Book My Flight",
   description: seoDescription("Our network: osconsultants.pk for consultancy, ostravels.com and ostravel.pk for tickets, hotels, tours and Umrah, and bookmyflight.pk for online flight booking."),
   alternates: { canonical: "/our-websites" },
   openGraph: ogFor("/our-websites"),

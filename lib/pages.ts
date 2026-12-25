@@ -1,11 +1,14 @@
 import { COUNTRIES, Country, feeText } from "./countries";
 import { DROPBOX, dropboxList, fmtPKR } from "./site";
 import { priceFor, priceText, includesOfficial } from "./prices";
-import { EU_GUIDES } from "./europe";
+import { EU_GUIDES, SCHENGEN_PK_TOTAL } from "./europe";
 import { QA, hubFaqs, pickBank, FAQ_BANK } from "./faqs";
+import { GROUNDS, STRICT_REASONS, ASIAN_REASONS } from "./refusals";
 
 export type Section = {
   h: string;
+  /** Optional anchor id, so other pages can link straight to this section. */
+  id?: string;
   p?: string[];
   list?: string[];
   steps?: { t: string; d: string }[];
@@ -442,20 +445,35 @@ const GUIDES: Article[] = [
     related: ["sponsorship-letter-for-visa", "visa-rejection-reasons"],
   }),
   g({
-    slug: "visa-rejection-reasons", eyebrow: "Guide · Refusals",
-    title: "Top Visa Rejection Reasons for Pakistanis — and How to Fix Them",
-    h1: "Why visas get refused — and what to do about each reason",
-    description: "The most common visa refusal reasons for Pakistani applicants (UK, Schengen, USA, Canada, Gulf) with practical fixes for each.",
-    lead: "Most refusals come down to a handful of reasons. Every one has a practical fix.",
+    slug: "visa-rejection-reasons", eyebrow: "Guide · Refusals · USA, UK, Schengen, Canada",
+    title: "Visa Rejection Reasons: USA, UK, Schengen, Canada",
+    h1: "Why USA, UK, Schengen, Canada and Australia visas get refused, and how to fix each reason",
+    description: "Visa refusal reasons for Pakistanis, country by country: US 214(b), UK V 4.2, Schengen refusal grounds, Canada 179(b), Australia. What each one means and how to fix it.",
+    lead: "Refusals from the strict countries follow a pattern. The letter names a legal ground; behind it is almost always travel history, ties to Pakistan or money that doesn't add up.",
+    countries: ["united-states", "united-kingdom", "canada", "australia", "germany", "france", "italy", "spain"].map((x) => COUNTRIES.find((c) => c.slug === x)!).filter(Boolean),
     sections: [
-      { h: "The big eight", table: { head: ["Reason", "Fix"], rows: [["Unexplained funds", "Show the source: sale deed, gift deed, salary arrears"], ["Weak employment proof", "Letter on letterhead with salary, leave dates and return date"], ["Unclear purpose", "Specific itinerary and cover letter"], ["Weak ties to Pakistan", "Family, job, property, studies — documented"], ["Inconsistent details", "Same dates and names across every document"], ["Previous overstay", "Declare it, explain it, show compliance since"], ["Poor photos / forms", "Follow each country's exact spec"], ["Applying to wrong Schengen state", "Apply where you spend the most nights"]] } },
+      { h: "What we see in refused files from Pakistan", p: ["Most refused files we review for the USA, UK, Schengen, Canada and Australia are not missing a document. They fail because the officer can't see why the applicant will come back, or where the money came from.", "These are the five reasons that come up again and again:"], list: STRICT_REASONS },
+      { h: "What the refusal letter says, country by country", table: { head: ["Country", "Ground on the letter", "What it means", "How to fix it"], rows: Object.values(GROUNDS).map((g) => [g.country, g.letter, g.means, g.fix]) } },
+      { id: "usa", h: "USA: refused under 214(b)", p: [GROUNDS["united-states"].means, "A 221(g) slip is different: it means administrative processing or a missing document, not a final refusal. Send what was asked for and wait.", GROUNDS["united-states"].fix] },
+      { id: "uk", h: "UK: refused under V 4.2", p: [GROUNDS["united-kingdom"].means, "UK officers read every page. A deposit of a few lakh a week before applying, with no sale deed, gift deed or invoice behind it, is enough on its own to refuse.", GROUNDS["united-kingdom"].fix] },
+      { id: "schengen", h: "Schengen: the refusal form", p: [GROUNDS.schengen.means, `Across all Schengen states, ${SCHENGEN_PK_TOTAL.refusal}% of short-stay applications lodged in Pakistan were refused in 2025 (European Commission data), so a careful file matters more here than anywhere.`, GROUNDS.schengen.fix] },
+      { id: "canada", h: "Canada: refused under 179(b)", p: [GROUNDS.canada.means, "Canada visitor refusals list check-boxes rather than a story. The GCMS notes, which you can order online, show what the officer actually wrote, and they often point to one fixable gap.", GROUNDS.canada.fix] },
+      { id: "australia", h: "Australia and New Zealand: genuine visitor", p: [GROUNDS.australia.means, GROUNDS.australia.fix, `New Zealand: ${GROUNDS["new-zealand"].means} ${GROUNDS["new-zealand"].fix}`] },
+      { id: "ireland", h: "Ireland: appeal within two months", p: [GROUNDS.ireland.means, GROUNDS.ireland.fix] },
+      { id: "travel-history", h: "Fresh passport? Build travel history first", p: ["The single most common pattern we see: a first-ever application to the USA, UK, Canada or Australia on a new passport. Officers have no proof you have ever travelled and returned.", "Before a strict-country application, make five or six trips to easier destinations and come back on time each time. Keep every old passport and boarding pass."], steps: [{ t: "Start with eVisas", d: "Azerbaijan, Malaysia, Sri Lanka, Uzbekistan." }, { t: "Then sticker visas", d: "Thailand, Türkiye, the Gulf, China." }, { t: "Then a strong visa", d: "Schengen, Japan or South Korea." }, { t: "Then long-haul", d: "USA, UK, Canada, Australia." }] },
+      { id: "asian-visas", h: "Asian visas: a different set of reasons", p: ["Malaysia, Thailand, China, Japan, Korea and other Asian sticker visas rarely refuse on ties. They refuse on paperwork. The four reasons we see most:"], list: ASIAN_REASONS },
+      { h: "After a refusal: what to do in the first 30 days", steps: [{ t: "Read the letter", d: "Note every ground the officer ticked or quoted." }, { t: "Get the full reasons", d: "GCMS notes for Canada; the refusal form for Schengen; the letter itself for the UK." }, { t: "Fix, then reapply", d: "Answer each ground with a document. Reapplying with the same file gets the same answer." }, { t: "Declare it", d: "Every future form asks about refusals. Always answer yes." }] },
     ],
     faqs: [
-      { q: "Does a refusal stay on my record?", a: "Yes. Countries share data, and forms ask about past refusals. Always declare them." },
-      { q: "Can a refusal be reversed?", a: "Rarely for visitor visas. A new, stronger application is the realistic route." },
+      { q: "Does a refusal stay on my record?", a: "Yes. The USA, UK, Canada, Australia and Schengen states share data, and every form asks about past refusals. Always declare them: hiding one is treated as deception." },
+      { q: "Can a refusal be reversed?", a: "Rarely for visitor visas. Schengen and Ireland allow an appeal; the UK, USA and Canada visitor routes mean a new, stronger application." },
+      { q: "How long should I wait before reapplying after a US 214(b) refusal?", a: "There is no fixed waiting period, but reapplying with nothing changed usually ends the same way. Reapply when your job, income, family situation or travel history has genuinely changed." },
+      { q: "What are GCMS notes for a Canada refusal?", a: "They are the officer's own notes on your file. You can order them online, and they usually explain the refusal far better than the letter does." },
+      { q: "I have never travelled. Can I still get a UK or US visa?", a: "It is possible, but a fresh passport is the most common reason we see for refusals. Five or six trips to easier countries first make a strong-country application much more convincing." },
+      { q: "Why was my Malaysia or Thailand visa refused?", a: "Asian sticker visas are usually refused on paperwork: a bank statement that doesn't meet the embassy's rule, missing salary slips or NOC, no NTN or tax returns for business owners, or a flagged passport." },
     ],
     bank: ["general", "money"],
-    related: ["visa-refusal-review", "cover-letter-for-visa"],
+    related: ["visa-refusal-review", "travel-history-for-visa", "bank-statement-for-visa-pakistan", "cover-letter-for-visa", "us-visa-ds-160-guide-pakistan", "uk-visit-visa-checklist-pakistan"],
   }),
   g({
     slug: "visa-interview-tips", eyebrow: "Guide · Interviews",
@@ -542,7 +560,7 @@ const GUIDES: Article[] = [
     title: "How Travel History Helps Your Visa — Build It the Smart Way",
     h1: "Building travel history the smart way",
     description: "Why travel history matters for UK, Schengen, US and Canada visas — and which easy-visa trips build a strong record for Pakistanis.",
-    lead: "A passport with stamps from countries you visited and returned from is one of the strongest signals you can give an officer.",
+    lead: "A passport with stamps from countries you visited and returned from is one of the strongest signals you can give an officer. Before applying to the USA, UK, Canada or Australia, aim for five or six trips to easier countries.",
     sections: [
       { h: "A sensible ladder", steps: [{ t: "Start close", d: "Azerbaijan, Malaysia, Sri Lanka, Uzbekistan." }, { t: "Then broaden", d: "Thailand, Türkiye, the Gulf." }, { t: "Then strong visas", d: "Schengen, UK, Japan." }, { t: "Then long-haul", d: "USA, Canada, Australia." }] },
       { h: "Keep proof", p: ["Keep old passports, boarding passes and visa copies. Attach them to every new application."] },
